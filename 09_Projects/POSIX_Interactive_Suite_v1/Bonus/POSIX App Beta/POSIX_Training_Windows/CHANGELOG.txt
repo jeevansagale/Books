@@ -1,0 +1,34 @@
+CHANGELOG
+=========
+
+Version 3.0 (2026-02-04)
+------------------------
+- Initial Windows release
+- Embedded Alpine Linux support via WSL2
+- Docker backend support as fallback
+- All 18 chapters included
+- Interactive exercises for each chapter
+- Live code execution
+- Progress tracking system
+- Dark mode UI
+- Quiz system
+- Reference guides
+
+Features:
+- POSIX shell script execution
+- C program compilation and execution
+- Real-time output display
+- Solution checking
+- Hint system
+- Chapter completion tracking
+
+Known Issues:
+- WSL2 requires Windows 10 1903+
+- First launch may take time to setup backend
+- Large C programs may timeout (5s limit)
+
+Roadmap:
+- Additional exercises
+- Video tutorials integration
+- Cloud synchronization
+- Mobile companion app

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOT_ACCESS // ULTIMATE_CORE_DUMP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --neon-amber: #ffb000;
+            --neon-red: #ff3131;
+            --bg-black: #050505;
+            --panel-bg: rgba(20, 20, 20, 0.8);
+            --border-glow: rgba(0, 255, 65, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+        }
+
+        /* CRT Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+            z-index: 1000;
+            pointer-events: none;
+            background-size: 100% 2px, 3px 100%;
+        }
+
+        .cyber-header {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .cyber-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-green);
+            box-shadow: inset 0 0 15px var(--border-glow);
+            position: relative;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 100%, 0% 100%);
+        }
+
+        .cyber-panel::after {
+            content: "ID: " attr(data-id);
+            position: absolute;
+            top: -10px; right: 20px;
+            background: var(--bg-black);
+            padding: 0 5px;
+            font-size: 10px;
+            color: var(--neon-green);
+        }
+
+        .cyber-button {
+            border: 1px solid var(--neon-green);
+            background: transparent;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-button:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .cyber-button.active {
+            background: var(--neon-green);
+            color: black;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            filter: hue-rotate(90deg) brightness(1.2);
+        }
+
+        .glitch-text:hover {
+            animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .terminal-scroll {
+            height: 400px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-green) transparent;
+        }
+
+        /* Nav-specific styling */
+        .nav-item {
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--neon-green);
+            white-space: nowrap;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--neon-green); } }
+    </style>
+    <!-- Chosen Palette: "Ghost in the Machine" - Black (#050505), Cyber Green (#00ff41), Warning Amber (#ffb000), Glitch Red (#ff3131). -->
+    
+    <!-- Application Structure Plan:
+         Designed as a Forensic System Investigator. 
+         - PERSISTENT HUD: Identity, CPU Load (Fake), and Encryption Status.
+         - CORE SECTIONS: 
+           - LOG_01: Chronological reconstruction of the system crash and kernel rewrite.
+           - DATA_02: Quantitative output analysis using Chart.js.
+           - FILES_03: The ROOT_ACCESS Link Archive.
+           - PSYCHE_04: Comparison of Legacy Life vs. Architect protocols.
+         Why: The user is investigating the "survivor logs" of Guillaume Lessard. The UI must feel like a declassified file dump.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Line Chart: System Health vs. Creative Output (The Crash/Reboot arc).
+         - Polar Area Chart: Content distribution (Books/Apps/Music).
+         - Custom Grid: Files organized by risk level/type.
+         - Radar Chart: The transformation of the personality "Kernel".
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="p-2 md:p-6">
+
+    <!-- HUD / TOP NAV -->
+    <header class="mb-6 grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <div class="cyber-panel p-4 col-span-1 lg:col-span-2" data-id="IDENTITY_01">
+            <h1 class="cyber-header text-2xl font-black mb-1 italic">SYSTEM_RECOVERY: GUILLAUME_LESSARD</h1>
+            <div class="flex items-center space-x-4 text-xs">
+                <span class="text-neon-amber font-bold animate-pulse">● SIGNAL_ACQUIRED</span>
+                <span class="opacity-50">UID: ARCHITECT-001</span>
+                <span class="opacity-50">LOCATION: ST_LAWRENCE_EDGE</span>
+            </div>
+        </div>
+        <div class="cyber-panel p-4 flex flex-col justify-center" data-id="HARDWARE_STATUS">
+            <div class="flex justify-between text-[10px] mb-1">
+                <span>RECOVERY_PROGRESS</span>
+                <span>98.2%</span>
+            </div>
+            <div class="w-full bg-gray-900 h-2 border border-green-900">
+                <div class="bg-green-500 h-full w-[98%] shadow-[0_0_10px_#00ff41]"></div>
+            </div>
+        </div>
+        <div class="cyber-panel p-4 flex items-center justify-around" data-id="NETWORK_METRICS">
+            <div class="text-center">
+                <div class="text-xl font-black">150+</div>
+                <div class="text-[8px] opacity-50">EBOOKS</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xl font-black">70</div>
+                <div class="text-[8px] opacity-50">TRACKS</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xl font-black">15</div>
+                <div class="text-[8px] opacity-50">APP_NODES</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="flex flex-wrap gap-2 mb-6">
+        <button onclick="nav('log')" id="btn-log" class="nav-item cyber-button active px-8 py-2 font-black text-sm">[01] SYSTEM_LOGS</button>
+        <button onclick="nav('data')" id="btn-data" class="nav-item cyber-button px-8 py-2 font-black text-sm">[02] DATA_VAULT</button>
+        <button onclick="nav('archive')" id="btn-archive" class="nav-item cyber-button px-8 py-2 font-black text-sm">[03] THE_ARCHIVE</button>
+        <button onclick="nav('kernel')" id="btn-kernel" class="nav-item cyber-button px-8 py-2 font-black text-sm">[04] KERNEL_MAP</button>
+    </nav>
+
+    <!-- MAIN VIEWPORT -->
+    <div id="viewport" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- View 1: LOGS (Primary) -->
+        <section id="view-log" class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="cyber-panel p-6 lg:col-span-1" data-id="NARRATIVE_SOURCE">
+                <h3 class="cyber-header text-neon-amber mb-4">CRASH_CONTEXT</h3>
+                <div class="terminal-scroll text-sm leading-relaxed space-y-4 pr-2">
+                    <p class="text-neon-amber border-l-2 border-neon-amber pl-2 italic">
+                        "Between June 2023 and Feb 2026, the OS of my life suffered a critical, unrecoverable failure. Not a glitch. A total format."
+                    </p>
+                    <p>
+                        <span class="font-bold underline text-white">01.A // BIOLOGICAL_SHUTDOWN:</span> 
+                        Managed access control for high-traffic events. The hardware failed. A catastrophic loss of power. System routed traffic around the dead node.
+                    </p>
+                    <p>
+                        <span class="font-bold underline text-white">01.B // DELETION_PROTOCOLS:</span>
+                        45 days of absolute silence. Network vanished. Broken components are not repaired; they are discarded. Eviction protocols executed.
+                    </p>
+                    <p>
+                        <span class="font-bold underline text-white">01.C // GHOST_IN_THE_MACHINE:</span>
+                        To be homeless is to become a ghost. Invisibility as a survival tactic.
+                    </p>
+                    <div class="bg-green-900/20 p-2 text-[10px] font-mono border border-green-900/50">
+                        DECRYPTION COMPLETE: SUBJECT REWROTE THE KERNEL FROM THE EDGE OF THE MAP.
+                    </div>
+                </div>
+            </div>
+
+            <div class="cyber-panel p-6 lg:col-span-2" data-id="TIMELINE_VISUALIZER">
+                <h3 class="cyber-header mb-6">RECONSTRUCTION_TIMELINE</h3>
+                <div class="space-y-6 relative border-l border-green-900 ml-4 pl-8" id="timeline-box">
+                    <!-- Timeline Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: DATA VAULT (Charts) -->
+        <section id="view-data" class="lg:col-span-12 hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="cyber-panel p-6" data-id="INTEGRITY_INDEX">
+                <h3 class="cyber-header mb-4">SYSTEM_INTEGRITY_VS_OUTPUT</h3>
+                <div class="chart-container">
+                    <canvas id="healthChart"></canvas>
+                </div>
+                <div class="mt-4 text-[10px] text-neon-amber">
+                    WARN: INVERSE CORRELATION DETECTED. BIOLOGICAL FAILURE TRIGGERED HYPER-CREATIVE OVERCLOCKING.
+                </div>
+            </div>
+            <div class="cyber-panel p-6" data-id="ASSET_MAP">
+                <h3 class="cyber-header mb-4">DEPLOYED_ASSET_DENSITY</h3>
+                <div class="chart-container">
+                    <canvas id="densityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 3: ARCHIVE (Links) -->
+        <section id="view-archive" class="lg:col-span-12 hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="cyber-header text-xl">THE_ROOT_ACCESS_ARCHIVE</h3>
+                <div class="flex gap-2">
+                    <button onclick="filterFiles('all')" class="cyber-button px-3 py-1 text-[10px]">ALL</button>
+                    <button onclick="filterFiles('book')" class="cyber-button px-3 py-1 text-[10px]">TEXT</button>
+                    <button onclick="filterFiles('audio')" class="cyber-button px-3 py-1 text-[10px]">AUDIO</button>
+                    <button onclick="filterFiles('code')" class="cyber-button px-3 py-1 text-[10px]">CODE</button>
+                </div>
+            </div>
+            <div id="file-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Links Injected by JS -->
+            </div>
+        </section>
+
+        <!-- View 4: KERNEL (Psych) -->
+        <section id="view-kernel" class="lg:col-span-12 hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1 cyber-panel p-6" data-id="NEURAL_DIFFERENTIAL">
+                <h3 class="cyber-header mb-4">KERNEL_REWRITE_LOG</h3>
+                <div class="terminal-block bg-black/50 p-4 border border-green-900 rounded text-xs space-y-4">
+                    <div>
+                        <span class="text-neon-amber">[INIT_LOG]</span> "The janitor phase was the 'Safe Mode'. Teaching woodworking was the recovery environment. But the rewrite happened in the code editor."
+                    </div>
+                    <div class="border-t border-green-900/30 pt-4">
+                        <span class="text-neon-amber">[MUSE_SIGNAL]</span> "Found Steph. Real-world Jess Damaged. The final synchronization between fiction and reality."
+                    </div>
+                    <div class="border-t border-green-900/30 pt-4 text-emerald-300">
+                        <span class="text-white">CONCLUSION:</span> The architect no longer requires external validation nodes.
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-2 cyber-panel p-6" data-id="PERSONALITY_MATRIX">
+                <h3 class="cyber-header mb-4">BEHAVIORAL_COMPARISON</h3>
+                <div class="chart-container">
+                    <canvas id="kernelChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER HUD -->
+    <footer class="mt-8 cyber-panel p-4 flex flex-col md:flex-row justify-between items-center text-[10px] space-y-2 md:space-y-0" data-id="IO_STREAM">
+        <div>
+            ROOT_ACCESS // VERSION: 2.026.4 // STATUS: FULLY_DEPLOYED
+        </div>
+        <div class="flex space-x-4">
+            <span class="text-neon-amber animate-pulse">CONNECTION_STABLE</span>
+            <span>PACKETS_RECEIVED: 10/10</span>
+            <span class="text-white">OPERATOR: THE_ARCHITECT</span>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA DECRYPTION ---
+        const ARCHIVE_FILES = [
+            { id: "JD-01", title: "PORTFOLIO HUB", type: "code", url: "https://id01t.itch.io", desc: "Core hub: Games, tools, and the Jess Damaged trilogy." },
+            { id: "JD-02", title: "OFFICIAL AUDIO", type: "audio", url: "https://soundcloud.com/dj-id01t", desc: "Official industrial/techno noise dump." },
+            { id: "JD-03", title: "SYNTAX_ERROR", type: "book", url: "https://id01t.itch.io/syntax-error", desc: "Digital remains of the first encounter." },
+            { id: "JD-04", title: "BRUTE_FORCE", type: "book", url: "https://id01t.itch.io/brute-force", desc: "Human-AI war manifesto." },
+            { id: "JD-05", title: "ROOT_ACCESS_BOOK", type: "book", url: "https://id01t.itch.io/root-access-ebook", desc: "The final system dump." },
+            { id: "JD-06", title: "GITHUB REPO", type: "code", url: "https://github.com/iD01t", desc: "Raw code for the new kernel." },
+            { id: "JD-07", title: "ARTIST HUB", type: "code", url: "https://id01t.github.io/", desc: "Decentralized main node." },
+            { id: "JD-08", title: "THE MUSE", type: "audio", url: "https://www.instagram.com/reel/DUCibedFABQ/", desc: "Verification of the 'Jess Damaged' entity." }
+        ];
+
+        const TIMELINE = [
+            { epoch: "2010-2022", event: "LEGACY_NODE", desc: "Chaos Booker. Society functioning correctly.", state: "STABLE" },
+            { epoch: "JUNE 2023", event: "SYSTEM_FORMAT", desc: "Total biological shutdown. Eviction protocols.", state: "CRITICAL" },
+            { epoch: "WINTER 2023", event: "GHOST_MODE", desc: "Homelessness. Invisibility. Survival silence.", state: "SAFE_MODE" },
+            { epoch: "2024", event: "KERNEL_REWRITE", desc: "Self-taught coding on the river edge.", state: "ACTIVE" },
+            { epoch: "DEC 2025", event: "SYNC_SIGNAL", desc: "Encountered 'The Muse'. Signal verified.", state: "SYNCED" },
+            { epoch: "2026", event: "FULL_DEPLOYMENT", desc: "200+ Assets live. Server stable.", state: "ROOT" }
+        ];
+
+        // --- NAVIGATION ENGINE ---
+        function nav(target) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`view-${target}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btn-${target}`).classList.add('active');
+
+            // Trigger chart refresh if needed
+            if(target === 'data') initDataCharts();
+            if(target === 'kernel') initKernelCharts();
+        }
+
+        function filterFiles(type) {
+            renderFiles(type);
+        }
+
+        // --- RENDER ENGINES ---
+        function renderTimeline() {
+            const box = document.getElementById('timeline-box');
+            box.innerHTML = TIMELINE.map(item => `
+                <div class="relative mb-6 group cursor-crosshair">
+                    <div class="absolute -left-[41px] top-1 h-5 w-5 bg-black border border-green-500 rounded-sm flex items-center justify-center text-[8px] font-bold group-hover:bg-green-500 group-hover:text-black transition-colors">
+                        ${item.state === 'CRITICAL' ? '!' : '>'}
+                    </div>
+                    <div class="text-[10px] text-neon-amber font-bold mb-1">${item.epoch} // STATUS: ${item.state}</div>
+                    <div class="text-lg font-black tracking-tighter group-hover:pl-2 transition-all">${item.event}</div>
+                    <div class="text-xs opacity-60 max-w-lg">${item.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderFiles(filter = 'all') {
+            const grid = document.getElementById('file-grid');
+            const data = filter === 'all' ? ARCHIVE_FILES : ARCHIVE_FILES.filter(f => f.type === filter);
+            
+            grid.innerHTML = data.map(f => `
+                <a href="${f.url}" target="_blank" class="cyber-panel p-4 group hover:border-neon-amber transition-colors" data-id="${f.id}">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] bg-green-900/50 px-1 text-neon-green">${f.type.toUpperCase()}</span>
+                        <span class="text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">EXTERN_LINK↗</span>
+                    </div>
+                    <div class="font-black text-sm mb-1 group-hover:text-neon-amber">${f.title}</div>
+                    <div class="text-[10px] opacity-60 leading-tight">${f.desc}</div>
+                </a>
+            `).join('');
+        }
+
+        // --- CHARTING SYSTEMS ---
+        let charts = {};
+
+        function initDataCharts() {
+            if(charts.health) return;
+            
+            const ctx1 = document.getElementById('healthChart').getContext('2d');
+            charts.health = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['2015', '2019', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [
+                        {
+                            label: 'BIO_INTEGRITY',
+                            data: [90, 85, 80, 5, 20, 50, 95],
+                            borderColor: '#ff3131',
+                            backgroundColor: 'rgba(255, 49, 49, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'CODE_OUTPUT',
+                            data: [5, 5, 5, 2, 60, 90, 100],
+                            borderColor: '#00ff41',
+                            backgroundColor: 'rgba(0, 255, 65, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#00ff41', font: { family: 'JetBrains Mono' } } } },
+                    scales: {
+                        x: { grid: { color: '#111' }, ticks: { color: '#00ff41' } },
+                        y: { grid: { color: '#111' }, ticks: { color: '#00ff41' } }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('densityChart').getContext('2d');
+            charts.density = new Chart(ctx2, {
+                type: 'polarArea',
+                data: {
+                    labels: ['EBOOKS', 'TRACKS', 'APPS', 'PHYSICAL_ART'],
+                    datasets: [{
+                        data: [150, 70, 15, 20],
+                        backgroundColor: [
+                            'rgba(0, 255, 65, 0.5)',
+                            'rgba(255, 176, 0, 0.5)',
+                            'rgba(255, 49, 49, 0.5)',
+                            'rgba(0, 100, 255, 0.5)'
+                        ],
+                        borderColor: '#00ff41'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { r: { grid: { color: '#222' }, ticks: { display: false } } },
+                    plugins: { legend: { position: 'bottom', labels: { color: '#00ff41' } } }
+                }
+            });
+        }
+
+        function initKernelCharts() {
+            if(charts.kernel) return;
+            const ctx3 = document.getElementById('kernelChart').getContext('2d');
+            charts.kernel = new Chart(ctx3, {
+                type: 'radar',
+                data: {
+                    labels: ['SOCIAL_DEPENDENCY', 'TECHNICAL_AUTONOMY', 'RESILIENCE', 'CREATIVE_VELOCITY', 'VALIDATION_NEED'],
+                    datasets: [
+                        {
+                            label: 'LEGACY_KERNEL',
+                            data: [90, 20, 40, 30, 80],
+                            borderColor: '#ff3131',
+                            backgroundColor: 'rgba(255, 49, 49, 0.2)'
+                        },
+                        {
+                            label: 'ARCHITECT_KERNEL',
+                            data: [10, 100, 100, 95, 5],
+                            borderColor: '#00ff41',
+                            backgroundColor: 'rgba(0, 255, 65, 0.2)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            grid: { color: '#222' },
+                            angleLines: { color: '#222' },
+                            pointLabels: { color: '#00ff41', font: { family: 'JetBrains Mono', size: 10 } },
+                            ticks: { display: false, suggestedMin: 0, suggestedMax: 100 }
+                        }
+                    },
+                    plugins: { legend: { labels: { color: '#00ff41' } } }
+                }
+            });
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            renderTimeline();
+            renderFiles();
+            // Start with LOG view
+            nav('log');
+            
+            console.log("ROOT_ACCESS: INITIALIZED. SYSTEM_READY.");
+        };
+
+    </script>
+</body>
+</html>
