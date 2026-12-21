@@ -1,0 +1,352 @@
+/* CUDA Field Guide — editorial print system adapted from create_pdf.zip.
+   Warm paper + graphite ink, CUDA-green execution accent, amber profiling accent. */
+@font-face {
+  font-family: "InterLocal";
+  src: url("file:///usr/share/fonts/opentype/inter/Inter-Regular.otf") format("opentype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: url("file:///usr/share/fonts/opentype/inter/Inter-Bold.otf") format("opentype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "EBGaramondLocal";
+  src: url("file:///usr/share/fonts/truetype/ebgaramond/EBGaramond08-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "EBGaramondLocal";
+  src: url("file:///usr/share/fonts/truetype/ebgaramond/EBGaramond08-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "DejaVuMonoLocal";
+  src: url("file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf") format("truetype");
+  font-weight: 400;
+}
+
+:root {
+  --paper: #f7f5ef;
+  --paper-bright: #fffdf8;
+  --ink: #202522;
+  --ink-soft: #404842;
+  --muted: #69716b;
+  --rule: #d9d9cf;
+  --surface: #ecefe8;
+  --surface-strong: #e1e7dc;
+  --cuda: #66833c;
+  --cuda-dark: #405b28;
+  --cuda-soft: #e7eddf;
+  --amber: #b88436;
+  --amber-soft: #f3ead8;
+  --rust: #a64e36;
+  --code-bg: #202722;
+  --code-ink: #f0f2e9;
+  --code-muted: #aeb7a9;
+  --body-font: "InterLocal", "Inter", sans-serif;
+  --display-font: "EBGaramondLocal", "EB Garamond", Georgia, serif;
+  --mono-font: "DejaVuMonoLocal", "DejaVu Sans Mono", monospace;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 17mm 18mm 19mm 18mm;
+  @top-left {
+    content: "CUDA FIELD GUIDE  /  CUDA C++";
+    font-family: "InterLocal", sans-serif;
+    font-size: 7.7pt;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: #69716b;
+    border-bottom: .6pt solid #d9d9cf;
+    padding-bottom: 3mm;
+  }
+  @top-right {
+    content: "COMPUTE CAPABILITY 12.0  ·  REFERENCE EDITION";
+    font-family: "InterLocal", sans-serif;
+    font-size: 7.7pt;
+    letter-spacing: .03em;
+    color: #66833c;
+    border-bottom: .6pt solid #d9d9cf;
+    padding-bottom: 3mm;
+  }
+  @bottom-left {
+    content: "CUDA TOOLKIT 13.5  ·  ARCH LINUX";
+    font-family: "InterLocal", sans-serif;
+    font-size: 7.7pt;
+    letter-spacing: .04em;
+    color: #69716b;
+    border-top: .6pt solid #d9d9cf;
+    padding-top: 3mm;
+  }
+  @bottom-right {
+    content: counter(page, decimal-leading-zero);
+    font-family: "DejaVuMonoLocal", monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #405b28;
+    border-top: .6pt solid #d9d9cf;
+    padding-top: 3mm;
+  }
+}
+@page:first {
+  margin: 0;
+  @top-left { content: none; border: 0; }
+  @top-right { content: none; border: 0; }
+  @bottom-left { content: none; border: 0; }
+  @bottom-right { content: none; border: 0; }
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 10.0pt/1.45 var(--body-font);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+main { width: 100%; }
+p { max-width: 72ch; margin: 0 0 6pt; orphans: 3; widows: 3; }
+strong { font-weight: 700; color: #283328; }
+em { font-family: var(--display-font); }
+a { color: var(--cuda-dark); text-decoration: none; }
+small, .muted { color: var(--muted); }
+
+/* Cover archetype */
+.cover {
+  position: relative;
+  isolation: isolate;
+  min-height: 297mm;
+  margin: 0;
+  padding: 27mm 22mm 23mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #f5f4eb;
+  background: #202722;
+  break-after: page;
+  page-break-after: always;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -40mm;
+  top: 31mm;
+  width: 142mm;
+  height: 142mm;
+  border: 1.1pt solid rgba(201, 222, 175, .35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 17mm rgba(102,131,60,.13), 0 0 0 34mm rgba(184,132,54,.09), 0 0 0 51mm rgba(255,255,255,.025);
+}
+.cover::after {
+  content: "FIELD NOTES  /  01 — GPU EXECUTION  /  02 — MEMORY  /  03 — PERFORMANCE";
+  color: #b4bdb0;
+  letter-spacing: .11em;
+  font-size: 7.2pt;
+  border-top: 1px solid rgba(255,255,255,.24);
+  padding-top: 5mm;
+}
+.cover h1 {
+  max-width: 8.6em;
+  margin: 0 0 7mm;
+  color: #f5f4eb;
+  font: 400 42pt/0.98 var(--display-font);
+  letter-spacing: -.025em;
+  border: 0;
+}
+.cover h2 {
+  max-width: 29em;
+  margin: 0 0 18mm;
+  color: #cbd2c4;
+  font: 400 17pt/1.3 var(--display-font);
+}
+.cover p { max-width: 60ch; margin: 0 0 4pt; color: #dce1d8; font-size: 8.7pt; }
+.cover strong { display: inline-block; min-width: 116pt; color: #f0c978; }
+.cover p:last-of-type { margin-bottom: 0; }
+.cover .cover-kicker {
+  color: #bad39a;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* Contents */
+nav#TOC {
+  min-height: 235mm;
+  margin: 0;
+  padding: 12mm 1mm 10mm;
+  border-bottom: 1px solid var(--rule);
+  break-after: page;
+  page-break-after: always;
+}
+nav#TOC h2 {
+  margin: 0 0 10mm;
+  color: var(--ink);
+  font: 400 31pt/1 var(--display-font);
+}
+nav#TOC ul { list-style: none; padding: 0; margin: 0; }
+nav#TOC > ul > li { margin: 0 0 3.5mm; padding-bottom: 2mm; border-bottom: .5pt solid #e4e2d8; }
+nav#TOC ul ul { margin: 1.4mm 0 0 5mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+nav#TOC ul ul li { margin: 0 0 1.1mm; }
+nav#TOC a { color: var(--ink-soft); font-size: 8.1pt; }
+nav#TOC > ul > li > a { color: var(--cuda-dark); font-size: 10pt; font-weight: 700; }
+nav#TOC a::after { content: leader(".") target-counter(attr(href), page); color: #8a9188; font: 7.5pt var(--mono-font); }
+
+/* Module openers and section hierarchy */
+h1, h2, h3, h4 { color: var(--ink); break-after: avoid; page-break-after: avoid; }
+h1.module-title {
+  margin: 0 0 9mm;
+  padding: 11mm 0 6mm;
+  border-top: 4pt solid var(--cuda);
+  color: var(--ink);
+  font: 400 31pt/1.05 var(--display-font);
+  letter-spacing: -.025em;
+  break-before: auto;
+  page-break-before: auto;
+}
+.module-opener h1.module-title { break-before: auto; page-break-before: auto; }
+.chapter-kicker {
+  margin: 0 0 3mm;
+  color: var(--cuda-dark);
+  font: 700 8pt/1.2 var(--body-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+h1:not(.module-title) { font: 400 26pt/1.08 var(--display-font); margin: 13mm 0 6mm; }
+h2 { font: 700 16pt/1.2 var(--body-font); letter-spacing: -.015em; margin: 7mm 0 2.5mm; }
+h3 { font: 700 11pt/1.25 var(--body-font); margin: 6mm 0 2.5mm; color: #435a38; }
+h4 { font: 700 9.8pt/1.28 var(--body-font); margin: 4mm 0 2mm; }
+h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+
+/* Module outcome / notes */
+blockquote {
+  margin: 0 0 7mm;
+  padding: 3.5mm 5mm;
+  color: #3f493d;
+  background: var(--cuda-soft);
+  border-left: 2.7pt solid var(--cuda);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0; max-width: none; }
+blockquote strong { color: var(--cuda-dark); }
+
+/* Code / inline syntax */
+code, kbd, samp { font-family: var(--mono-font); }
+code { font-size: .88em; color: #35552b; background: #e9eee3; padding: .1em .25em; border-radius: 1mm; }
+pre {
+  margin: 3mm 0 4mm;
+  padding: 4mm 4.5mm;
+  color: var(--code-ink);
+  background: var(--code-bg);
+  border: 1px solid #343f35;
+  border-left: 3pt solid var(--cuda);
+  border-radius: 1.7mm;
+  font: 8.3pt/1.40 var(--mono-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+pre code { color: inherit; background: transparent; padding: 0; font-size: inherit; }
+.sourceCode .kw, .sourceCode .cf { color: #a9cf78; font-weight: 700; }
+.sourceCode .dt, .sourceCode .bu, .sourceCode .fu { color: #8cc9bd; }
+.sourceCode .st, .sourceCode .ch { color: #e6c27a; }
+.sourceCode .dv, .sourceCode .bn, .sourceCode .fl { color: #e7a66c; }
+.sourceCode .co { color: #a4aea0; font-style: italic; }
+.sourceCode .op { color: #d8dfd2; }
+
+/* Figures and tables */
+figure { margin: 4mm 0 5mm; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img, figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figcaption { margin: 2mm auto 0; max-width: 66ch; color: var(--muted); text-align: left; font-size: 8pt; }
+figcaption strong { color: var(--ink); }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 8.4pt; break-inside: auto; }
+thead { display: table-header-group; }
+tfoot { display: table-footer-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th { padding: 1.9mm 2.5mm; color: #f5f4eb; background: #303a31; text-align: left; font: 700 8.1pt/1.25 var(--body-font); }
+td { padding: 1.8mm 2.5mm; vertical-align: top; border-bottom: .6pt solid #d9ddd2; }
+td code, th code { font-size: .96em; }
+tbody tr:nth-child(even) td { background: rgba(225,231,220,.48); }
+
+/* Page-level details */
+hr { border: 0; height: .7pt; background: var(--rule); margin: 7mm 0; }
+.lede { color: #485148; font: 400 13pt/1.42 var(--display-font); max-width: 54ch; }
+.callout, .definition, .key-idea, .worked-example, .exercise, .caution {
+  margin: 5mm 0;
+  padding: 3.5mm 4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.definition { background: var(--surface); border-left: 2.5pt solid #61775c; }
+.key-idea { background: var(--cuda-soft); border-left: 2.5pt solid var(--cuda); }
+.worked-example { background: var(--paper-bright); border: .7pt solid var(--rule); }
+.exercise { background: var(--paper-bright); border-top: 1pt solid var(--amber); border-bottom: 1pt solid var(--amber); }
+.caution { background: var(--amber-soft); border-left: 2.5pt solid var(--amber); }
+
+@media print {
+  html, body { background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  img, svg, figure { break-inside: avoid; page-break-inside: avoid; }
+  table { break-inside: auto; }
+  pre { break-inside: auto; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  a { color: inherit; }
+}
+
+/* A module opener is a distinct page archetype, not a heading tacked below the prior module. */
+.module-opener {
+  break-before: page;
+  page-break-before: always;
+  padding-top: 11mm;
+  margin: 0 0 8mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.module-opener h1 {
+  max-width: 17em;
+  margin: 0 0 8mm;
+  color: var(--ink);
+  font: 400 31pt/1.05 var(--display-font);
+  letter-spacing: -.025em;
+}
+.module-opener blockquote {
+  margin: 0;
+  padding: 3.5mm 5mm;
+  background: var(--cuda-soft);
+  border-left: 2.7pt solid var(--cuda);
+}
+
+/* Keep a compact module recap together, and allow it to fit in the prior page. */
+.module-recap {
+  margin-top: 2mm;
+  padding-top: 1mm;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+.module-recap p { margin: 1.2mm 0; }
+.module-recap table { margin: 1.5mm 0 2mm; font-size: 8pt; }
+.module-recap th, .module-recap td { padding: 1.2mm 2mm; }
+
+/* Keep the first worked image kernel with its checks and the Module 1 recap. */
+h2#code-2d-image-inversion {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Keep section labels attached to their opening explanation and compact tables. */
+h2 + p, h3 + p, h4 + p { break-inside: avoid; page-break-inside: avoid; }
+h2 + p + table, h3 + p + table { break-inside: avoid; page-break-inside: avoid; }

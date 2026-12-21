@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">A triangle transformed from object space into a raster grid</title>
+  <desc id="desc">Three stages show a wireframe triangle in local coordinates, the transformed triangle in clip and normalized device space, and covered pixel samples on a raster grid.</desc>
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#c8c2b8" stroke-width="1"/></pattern>
+    <pattern id="pixel" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="url(#grid)"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c65332"/></marker>
+    <style>
+      .panel{fill:#fffdf8;stroke:#d8d1c6;stroke-width:2}
+      .label{font:600 20px 'Inter',sans-serif;fill:#23282d;letter-spacing:.6px}
+      .small{font:15px 'Lato',sans-serif;fill:#697078}
+      .axis{stroke:#1c8b8e;stroke-width:3;fill:none}
+      .tri{stroke:#c65332;stroke-width:5;fill:#e9855b;fill-opacity:.14;stroke-linejoin:round}
+      .node{fill:#c65332;stroke:#fffdf8;stroke-width:3}
+      .arrow{stroke:#c65332;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="22" fill="#f3eee5"/>
+  <g transform="translate(28 30)">
+    <rect class="panel" width="340" height="360" rx="14"/>
+    <text class="label" x="26" y="40">01 / OBJECT SPACE</text>
+    <text class="small" x="26" y="66">Vertex positions before the model transform</text>
+    <path class="axis" d="M80 285H286M80 285V105"/>
+    <path d="M276 278l10 7-10 7M73 115l7-10 7 10" fill="none" stroke="#1c8b8e" stroke-width="3"/>
+    <text class="small" x="291" y="291">x</text><text class="small" x="62" y="101">y</text>
+    <path class="tri" d="M115 258L172 112L262 237Z"/>
+    <circle class="node" cx="115" cy="258" r="7"/><circle class="node" cx="172" cy="112" r="7"/><circle class="node" cx="262" cy="237" r="7"/>
+    <text class="small" x="95" y="284">v₀</text><text class="small" x="177" y="105">v₁</text><text class="small" x="270" y="238">v₂</text>
+  </g>
+  <path class="arrow" d="M382 210H431"/>
+  <g transform="translate(440 30)">
+    <rect class="panel" width="340" height="360" rx="14"/>
+    <text class="label" x="26" y="40">02 / CLIP → NDC</text>
+    <text class="small" x="26" y="66">Homogeneous divide maps visible geometry</text>
+    <rect x="48" y="108" width="244" height="206" rx="4" fill="#f8f5ee" stroke="#bdb6aa" stroke-width="2" stroke-dasharray="7 6"/>
+    <path class="axis" d="M170 108V314M48 211H292"/>
+    <path class="tri" d="M76 256L159 132L262 251Z"/>
+    <circle class="node" cx="76" cy="256" r="7"/><circle class="node" cx="159" cy="132" r="7"/><circle class="node" cx="262" cy="251" r="7"/>
+    <text class="small" x="52" y="335">clip coordinates ÷ w → normalized device coordinates</text>
+  </g>
+  <path class="arrow" d="M794 210H843"/>
+  <g transform="translate(852 30)">
+    <rect class="panel" width="320" height="360" rx="14"/>
+    <text class="label" x="24" y="40">03 / RASTER SAMPLES</text>
+    <text class="small" x="24" y="66">Coverage becomes discrete fragment samples</text>
+    <rect x="34" y="99" width="252" height="222" fill="url(#pixel)" stroke="#bdb6aa" stroke-width="2"/>
+    <path d="M55 278L148 124L263 272Z" fill="#e9855b" fill-opacity=".18" stroke="#c65332" stroke-width="4"/>
+    <g fill="#c65332" stroke="#fffdf8" stroke-width="1.5">
+      <circle cx="68" cy="264" r="5"/><circle cx="94" cy="264" r="5"/><circle cx="120" cy="264" r="5"/><circle cx="146" cy="264" r="5"/><circle cx="172" cy="264" r="5"/><circle cx="198" cy="264" r="5"/><circle cx="224" cy="264" r="5"/>
+      <circle cx="94" cy="238" r="5"/><circle cx="120" cy="238" r="5"/><circle cx="146" cy="238" r="5"/><circle cx="172" cy="238" r="5"/><circle cx="198" cy="238" r="5"/><circle cx="224" cy="238" r="5"/>
+      <circle cx="120" cy="212" r="5"/><circle cx="146" cy="212" r="5"/><circle cx="172" cy="212" r="5"/><circle cx="198" cy="212" r="5"/>
+      <circle cx="146" cy="186" r="5"/><circle cx="172" cy="186" r="5"/>
+      <circle cx="146" cy="160" r="5"/>
+    </g>
+    <text class="small" x="34" y="343">sample coverage · interpolation · depth · shading</text>
+  </g>
+</svg>

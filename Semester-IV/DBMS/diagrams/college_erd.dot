@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.70", ranksep="0.62", splines=polyline, fontname="DejaVu Sans", label="COLLEGE REGISTRATION - RELATIONAL ER MODEL", labelloc=t, fontsize=18, fontcolor="#162B4D"];
+  node [shape=record, style="filled", fillcolor="#E8F5F4", color="#0F8B8D", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#162B4D", margin="0.10,0.08"];
+  edge [color="#54718C", penwidth=1.35, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9, fontcolor="#364A63"];
+  Department [label="{DEPARTMENT|PK dept_id\ldept_name UNIQUE\l}"];
+  Student [label="{STUDENT|PK student_id\lfull_name\lemail UNIQUE\lFK dept_id\l}"];
+  Instructor [label="{INSTRUCTOR|PK instructor_id\linstructor_name\lFK dept_id\l}"];
+  Course [label="{COURSE|PK course_id\ltitle, credits\lFK dept_id\lFK instructor_id\l}"];
+  Enrollment [label="{ENROLLMENT|PK/FK student_id\lPK/FK course_id\lPK term\lgrade\l}", fillcolor="#DCEAF6", color="#2B5A86"];
+  {rank=min; Department}
+  {rank=same; Student; Instructor}
+  {rank=same; Course}
+  {rank=max; Enrollment}
+  Department -> Student [label="1 : N"];
+  Department -> Instructor [label="1 : N"];
+  Department -> Course [label="1 : N"];
+  Instructor -> Course [label="1 : N"];
+  Student -> Enrollment [label="1 : N"];
+  Course -> Enrollment [label="1 : N"];
+}

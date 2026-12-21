@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.32", ranksep="0.42", splines=polyline, fontname="Inter", label="ELF FILE VIEW → LOADED PROCESS VIEW", labelloc=t, fontsize=17, fontcolor="#28342e"];
+  node [shape=box, style="rounded,filled", fillcolor="#e8eee9", color="#4e685f", penwidth=1.4, fontname="Inter", fontsize=10.5, fontcolor="#232725", margin="0.18,0.13", width=5.8];
+  edge [color="#66776e", penwidth=1.4, arrowsize=0.78, fontname="Inter", fontsize=9.5, fontcolor="#46564d"];
+  file [label="ELF FILE ON DISK\nELF header  ·  Program header table  ·  Section header table\n.text / .rodata / .data / .bss  ·  Symbols + relocations", fillcolor="#e7edf2", color="#526b7f"];
+  loader [label="KERNEL + DYNAMIC LOADER\nMap PT_LOAD segments with required permissions\nSections are not independently mapped one by one", fillcolor="#f3eedf", color="#a9823f"];
+  process [label="PROCESS ADDRESS SPACE\nRX: executable text  ·  R: read-only data  ·  RW: data + BSS\nHeap  ·  mapped libraries  ·  stack", fillcolor="#e8eee9", color="#4e685f"];
+  file -> loader [label="parse headers + map segments"];
+  loader -> process [label="create runtime mappings"];
+}

@@ -1,0 +1,10 @@
+SQLite portable-query cross-check: PASS
+Fixture counts: {'students': 4, 'courses': 3, 'enrollments': 5}
+GROUP BY counts: {'CS201': 3, 'CS202': 1, 'EC201': 1}
+HAVING count >= 2: [('CS201', 3)]
+INNER JOIN rows: 5; LEFT JOIN rows: 5
+EXISTS students: [101, 102, 103, 104]; NOT EXISTS students: []
+UNION CS201 ∪ CS202 student IDs: [101, 102, 104]
+Courses above average credits: ['CS201', 'CS202']
+Simple view row count: 4
+All SQLite assertions: PASS

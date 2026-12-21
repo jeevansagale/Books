@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.32",ranksep="0.42",fontname="DejaVu Sans",label="STAR SCHEMA FOR RETAIL SALES ANALYSIS",labelloc=t,fontsize=18,fontcolor="#162B4D"];
+ node [shape=record,style="filled",fillcolor="#E8F5F4",color="#0F8B8D",penwidth=1.4,fontname="DejaVu Sans",fontsize=10,fontcolor="#162B4D",margin="0.10,0.08"];
+ edge [color="#54718C",penwidth=1.3,arrowsize=0.75,fontname="DejaVu Sans",fontsize=9,fontcolor="#364A63"];
+ Sales [label="{FACT_SALES|PK sale_key\lFK date_key\lFK product_key\lFK store_key\lFK customer_key\lquantity\lsales_amount\lcost_amount\l}",fillcolor="#DCEAF6",color="#2B5A86"];
+ Date [label="{DIM_DATE|PK date_key\lday, month\lquarter, year\l}"];
+ Product [label="{DIM_PRODUCT|PK product_key\lproduct_name\lcategory\lbrand\l}"];
+ Store [label="{DIM_STORE|PK store_key\lstore_name\lregion\lchannel\l}"];
+ Customer [label="{DIM_CUSTOMER|PK customer_key\lsegment\lcity\l}"];
+ {rank=same; Date; Product}
+ {rank=same; Store; Customer}
+ Date -> Sales [dir=both,arrowtail=none,label="1 : N"];
+ Product -> Sales [dir=both,arrowtail=none,label="1 : N"];
+ Store -> Sales [dir=both,arrowtail=none,label="1 : N"];
+ Customer -> Sales [dir=both,arrowtail=none,label="1 : N"];
+}

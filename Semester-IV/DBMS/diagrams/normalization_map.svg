@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390" role="img" aria-labelledby="title desc">
+<title id="title">Normalization decomposition of a registration table</title><desc id="desc">A flat registration relation is decomposed into student, department, course, instructor and enrollment relations connected by primary and foreign keys.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#58746c"/></marker></defs>
+<rect width="1100" height="390" rx="18" fill="#f8f6f0"/>
+<text x="550" y="36" text-anchor="middle" font-family="Inter,Arial" font-size="23" font-weight="700" fill="#23302d">From repeated registration facts to related relations</text>
+<rect x="28" y="102" width="230" height="176" rx="12" fill="#fffdf8" stroke="#b95c43" stroke-width="3"/>
+<text x="143" y="132" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="700" fill="#803f30">REGISTRATION_FLAT</text>
+<text x="48" y="166" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#293431">student_id</text>
+<text x="48" y="189" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#293431">student_name, dept_name</text>
+<text x="48" y="212" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#293431">course_id, course_title</text>
+<text x="48" y="235" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#293431">instructor_id, term, grade</text>
+<text x="143" y="258" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#803f30">repeated facts / anomalies</text>
+<path d="M258 190 H330" stroke="#58746c" stroke-width="3" marker-end="url(#arr)"/>
+<text x="294" y="176" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#58746c">decompose</text>
+<g font-family="Inter,Arial">
+<rect x="355" y="80" width="205" height="78" rx="10" fill="#e7efeb" stroke="#58746c" stroke-width="2"/><text x="457" y="109" text-anchor="middle" font-size="17" font-weight="700" fill="#23302d">STUDENT</text><text x="457" y="134" text-anchor="middle" font-size="12" fill="#3e5951">PK student_id · FK dept_id</text>
+<rect x="355" y="177" width="205" height="78" rx="10" fill="#e7efeb" stroke="#58746c" stroke-width="2"/><text x="457" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#23302d">COURSE</text><text x="457" y="231" text-anchor="middle" font-size="12" fill="#3e5951">PK course_id · FK instructor_id</text>
+<rect x="355" y="274" width="205" height="78" rx="10" fill="#e7efeb" stroke="#58746c" stroke-width="2"/><text x="457" y="303" text-anchor="middle" font-size="17" font-weight="700" fill="#23302d">INSTRUCTOR</text><text x="457" y="328" text-anchor="middle" font-size="12" fill="#3e5951">PK instructor_id · FK dept_id</text>
+<rect x="735" y="113" width="205" height="78" rx="10" fill="#f2ead9" stroke="#b18a4b" stroke-width="2"/><text x="837" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="#433823">DEPARTMENT</text><text x="837" y="167" text-anchor="middle" font-size="12" fill="#665537">PK dept_id · UNIQUE dept_name</text>
+<rect x="735" y="235" width="205" height="78" rx="10" fill="#f2ead9" stroke="#b18a4b" stroke-width="2"/><text x="837" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#433823">ENROLLMENT</text><text x="837" y="289" text-anchor="middle" font-size="12" fill="#665537">PK (student, course, term)</text>
+</g>
+<g fill="none" stroke="#58746c" stroke-width="2.4" marker-end="url(#arr)">
+<path d="M560 119 H650 V151 H735"/><path d="M560 216 H665 V274 H735"/><path d="M560 313 H680 V274 H735"/>
+<path d="M560 119 H620 V274 H735"/>
+</g>
+<text x="550" y="374" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#68736e">Keys preserve identity and relationships; losslessness and dependency preservation must still be checked.</text>
+</svg>

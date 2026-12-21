@@ -1,0 +1,12 @@
+digraph Paradigms {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.5, label="Algorithm design paradigms: how they reduce search", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", color="#0f8b8d", fillcolor="#eaf4f4", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.10"];
+  root [label="Problem + input constraints", fillcolor="#eaf1f8", color="#285579"];
+  dc [label="Divide & Conquer\nSplit independent subproblems\ncombine their answers"];
+  gr [label="Greedy\nMake a locally best feasible choice\nprove the choice is safe"];
+  dp [label="Dynamic Programming\nReuse overlapping subproblems\nstore optimal subproblem values"];
+  bb [label="Branch & Bound\nExplore state-space nodes\nprune using valid bounds"];
+  bt [label="Backtracking\nBuild a candidate incrementally\nprune infeasible prefixes"];
+  root -> dc; root -> gr; root -> dp; root -> bb; root -> bt;
+  {rank=same; dc;gr;dp;bb;bt}
+}

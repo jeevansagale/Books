@@ -1,0 +1,8 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.30", nodesep="0.50", ranksep="0.60", fontname="DejaVu Sans", label="WAIT-FOR GRAPH - CYCLE INDICATES DEADLOCK", labelloc=t, fontsize=17, fontcolor="#162B4D"];
+  node [shape=circle, style="filled", fillcolor="#FFF5E6", color="#C17A19", penwidth=2, fontname="DejaVu Sans", fontsize=14, fontcolor="#6B4711", width=0.85, fixedsize=true];
+  edge [color="#B5473C", penwidth=2.2, arrowsize=0.9, fontname="DejaVu Sans", fontsize=10, fontcolor="#B5473C"];
+  T1 -> T2 [label="waits for lock"];
+  T2 -> T3 [label="waits for lock"];
+  T3 -> T1 [label="waits for lock"];
+}

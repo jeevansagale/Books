@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans", label="HOW TO READ A RUST PATH", labelloc=t, fontsize=17, fontcolor="#242925"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4E6DF", color="#B9533F", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#242925", margin="0.14,0.10"];
+  edge [color="#7A756D", penwidth=1.2, arrowsize=0.7];
+  crate [label="std\nstandard-library crate", fillcolor="#EAE9E1", color="#5E6C61"];
+  module [label="collections\nmodule"];
+  type [label="HashMap\ntype / struct"];
+  methods [label="new(), insert(), get()\nassociated functions / methods", fillcolor="#F2EAD9", color="#B48B43"];
+  crate -> module -> type -> methods;
+}

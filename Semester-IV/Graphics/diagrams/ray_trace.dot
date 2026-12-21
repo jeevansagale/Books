@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.28", nodesep="0.24", ranksep="0.28", fontname="Lato", label="RAY TRACING / PATH TRACING LOOP", labelloc=t, fontsize=22, fontcolor="#24282b"];
+  node [shape=box, style="rounded,filled", fillcolor="#e5f1ef", color="#147f83", penwidth=1.5, fontname="Lato", fontsize=17, fontcolor="#24282b", margin="0.17,0.11", width=5.7];
+  edge [color="#68757a", penwidth=1.45, arrowsize=0.8, fontname="Lato", fontsize=17, fontcolor="#51595d"];
+  pixel [label="PIXEL + SAMPLE\nchoose a subpixel sample position"];
+  ray [label="GENERATE CAMERA RAY\norigin + direction from inverse camera transform"];
+  hit [label="INTERSECT THE SCENE\nfind the nearest valid surface hit"];
+  miss [label="MISS\nadd environment radiance", fillcolor="#eee9df", color="#a59d91"];
+  material [label="HIT\norient the surface normal and read material", fillcolor="#f7e9e1", color="#b94f30"];
+  scatter [label="SCATTER THE RAY\ndiffuse / metal / dielectric response", fillcolor="#f7e9e1", color="#b94f30"];
+  accum [label="ACCUMULATE RADIANCE\nupdate throughput and accumulated light"];
+  stop [shape=diamond, width=4.2, label="DEPTH LIMIT OR RUSSIAN ROULETTE?", fillcolor="#f5efdf", color="#a9782f"];
+  output [label="AVERAGE SAMPLES\nwrite linear radiance → tone map / display transfer", fillcolor="#eee9df", color="#a59d91"];
+  pixel -> ray -> hit;
+  hit -> miss [label="no hit"];
+  hit -> material [label="hit"];
+  material -> scatter -> accum -> stop;
+  miss -> output;
+  stop -> output [label="stop"];
+  stop -> ray [label="continue path", constraint=false, minlen=2];
+}

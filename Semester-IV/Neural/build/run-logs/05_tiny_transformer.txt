@@ -1,0 +1,7 @@
+step=000 train_loss=3.2024 val_loss=2.9884
+step=100 train_loss=0.2134 val_loss=0.2493
+step=200 train_loss=0.1200 val_loss=0.1362
+step=300 train_loss=0.1060 val_loss=0.1226
+input_shape=(32, 24) logits_shape=(32, 24, 22) vocab=22
+sample: neural networks learn patterns from examples. attention mixes information. tokens are 
+Assertions: PASS

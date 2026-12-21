@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.18", ranksep="0.22", fontname="DejaVu Sans", label="LOCAL ret2win PAYLOAD LAYOUT (THIS BUILD ONLY)", labelloc=t, fontsize=16, fontcolor="#162B4D"];
+ node [shape=box, style="filled", fillcolor="#E8F5F4", color="#0F8B8D", penwidth=1.2, fontname="DejaVu Sans", fontsize=10, fontcolor="#162B4D", width=4.5, height=0.36];
+ edge [style=invis];
+ addr [label="Saved return address: local win() address", fillcolor="#FCE8E6", color="#B5473C"];
+ rbp [label="Saved RBP: 8 bytes", fillcolor="#FFF5E6", color="#C17A19"];
+ padding [label="Buffer: 32 bytes ('A' × 32)", fillcolor="#DCEAF6", color="#2B5A86"];
+ start [label="Input starts at buffer[0]"];
+ start -> padding -> rbp -> addr;
+}

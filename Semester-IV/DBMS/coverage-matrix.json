@@ -1,0 +1,1069 @@
+{
+  "subject": "Database Management Systems - BCE24PC08",
+  "scope_source": "User-supplied DBMS prompt containing full BCE24PC08 syllabus, labs, course outcomes and references; supplementary Context_1 syllabus transcription",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "B01",
+      "title": "DBMS purpose, applications and database-system components",
+      "learning_objective": "Explain why DBMS software is used and distinguish a database, DBMS and database system.",
+      "depth": [
+        "explain"
+      ],
+      "section": "1. DBMS fundamentals",
+      "status": "covered",
+      "pdf_pages": [
+        6
+      ],
+      "evidence": "Section '1. DBMS fundamentals' appears on PDF page(s) 6; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B02",
+      "title": "Views of data and data independence",
+      "learning_objective": "Explain external, conceptual and internal levels and compare logical and physical data independence.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "1. DBMS fundamentals",
+      "status": "covered",
+      "pdf_pages": [
+        6
+      ],
+      "evidence": "Section '1. DBMS fundamentals' appears on PDF page(s) 6; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B03",
+      "title": "DBMS languages and system structure",
+      "learning_objective": "Classify DDL, DML, DCL and TCL and explain the query/storage/recovery components.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "2. Data models, DBMS languages and system structure",
+      "status": "covered",
+      "pdf_pages": [
+        7
+      ],
+      "evidence": "Section '2. Data models, DBMS languages and system structure' appears on PDF page(s) 7; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B04",
+      "title": "Data models",
+      "learning_objective": "Compare hierarchical, network, relational, ER, object, document, key-value, graph and wide-column models.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "2. Data models, DBMS languages and system structure",
+      "status": "covered",
+      "pdf_pages": [
+        7
+      ],
+      "evidence": "Section '2. Data models, DBMS languages and system structure' appears on PDF page(s) 7; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B05",
+      "title": "ER entities, attributes, relationships, constraints and keys",
+      "learning_objective": "Design an ER model with correct entity sets, attributes, keys, cardinalities and participation constraints.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "3. ER modelling: entities, attributes, relationships and keys",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Section '3. ER modelling: entities, attributes, relationships and keys' appears on PDF page(s) 9; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B06",
+      "title": "ER design process and design issues",
+      "learning_objective": "Translate a narrative requirement into a conceptual model and justify modelling choices.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "3. ER modelling: entities, attributes, relationships and keys",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Section '3. ER modelling: entities, attributes, relationships and keys' appears on PDF page(s) 9; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B07",
+      "title": "Extended ER features",
+      "learning_objective": "Explain specialisation/generalisation, inheritance, disjoint/overlap and total/partial constraints.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "4. ER/EER features and conversion to relations",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Section '4. ER/EER features and conversion to relations' appears on PDF page(s) 9; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B08",
+      "title": "ER/EER-to-relational mapping",
+      "learning_objective": "Map strong/weak entities, multivalued attributes and 1:1, 1:N and M:N relationships into relations.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "4. ER/EER features and conversion to relations",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Section '4. ER/EER features and conversion to relations' appears on PDF page(s) 9; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B09",
+      "title": "Self-study: Codd relational paper",
+      "learning_objective": "Summarise the relational-model motivation and distinguish original model principles from later SQL products.",
+      "depth": [
+        "explain"
+      ],
+      "section": "5. Self-study: Codd's relational paper",
+      "status": "covered",
+      "pdf_pages": [
+        10
+      ],
+      "evidence": "Section '5. Self-study: Codd's relational paper' appears on PDF page(s) 10; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B10",
+      "title": "SQL characteristics and advantages",
+      "learning_objective": "Explain declarative querying, portability, data definition/manipulation and integrity support.",
+      "depth": [
+        "explain"
+      ],
+      "section": "6. SQL: characteristics and advantages",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section '6. SQL: characteristics and advantages' appears on PDF page(s) 11; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B11",
+      "title": "SQL data types and literals",
+      "learning_objective": "Choose suitable numeric, character, date/time and NULL representations in MySQL.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "7. Data types, literals and operators",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section '7. Data types, literals and operators' appears on PDF page(s) 11; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B12",
+      "title": "DDL, DML, DCL and TCL",
+      "learning_objective": "Classify and use schema, row, privilege and transaction statements.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "8. DDL, DML, DCL and TCL",
+      "status": "covered",
+      "pdf_pages": [
+        12
+      ],
+      "evidence": "Section '8. DDL, DML, DCL and TCL' appears on PDF page(s) 12; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B13",
+      "title": "Table creation, modification, deletion and row updates",
+      "learning_objective": "Create and alter tables; compare DELETE, TRUNCATE and DROP safely.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "8. DDL, DML, DCL and TCL",
+      "status": "covered",
+      "pdf_pages": [
+        12
+      ],
+      "evidence": "Section '8. DDL, DML, DCL and TCL' appears on PDF page(s) 12; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B14",
+      "title": "SQL operators and predicates",
+      "learning_objective": "Use arithmetic, comparison, logical, pattern, range, membership and NULL predicates.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "7. Data types, literals and operators",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section '7. Data types, literals and operators' appears on PDF page(s) 11; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B15",
+      "title": "SELECT and query clauses",
+      "learning_objective": "Construct SELECT queries with filtering, projection, sorting, grouping and limiting.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9. SELECT, filtering, joins and ordering",
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "evidence": "Section '9. SELECT, filtering, joins and ordering' appears on PDF page(s) 13; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B16",
+      "title": "Joins and tuple variables",
+      "learning_objective": "Write inner and outer joins using table aliases and correct join predicates.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9. SELECT, filtering, joins and ordering",
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "evidence": "Section '9. SELECT, filtering, joins and ordering' appears on PDF page(s) 13; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B17",
+      "title": "Set operations, set membership and set comparisons",
+      "learning_objective": "Use UNION, INTERSECT and EXCEPT in MySQL 8.4 and explain membership/subquery comparisons.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9. SELECT, filtering, joins and ordering",
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "evidence": "Section '9. SELECT, filtering, joins and ordering' appears on PDF page(s) 13; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B18",
+      "title": "Views and view update restrictions",
+      "learning_objective": "Create, query and drop views and explain when a MySQL view is updatable.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "11. Views, indexes and query plans",
+      "status": "covered",
+      "pdf_pages": [
+        16
+      ],
+      "evidence": "Section '11. Views, indexes and query plans' appears on PDF page(s) 16; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B19",
+      "title": "Aggregate functions and grouping",
+      "learning_objective": "Use COUNT, SUM, AVG, MIN and MAX with GROUP BY and HAVING.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "10. Aggregate functions and grouping",
+      "status": "covered",
+      "pdf_pages": [
+        15
+      ],
+      "evidence": "Section '10. Aggregate functions and grouping' appears on PDF page(s) 15; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B20",
+      "title": "SQL scalar functions",
+      "learning_objective": "Apply string, numeric, date/time, conversion and NULL-handling functions.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "10. Aggregate functions and grouping",
+      "status": "covered",
+      "pdf_pages": [
+        15
+      ],
+      "evidence": "Section '10. Aggregate functions and grouping' appears on PDF page(s) 15; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B21",
+      "title": "Nested, correlated and set-comparison queries",
+      "learning_objective": "Construct scalar, IN, EXISTS, NOT EXISTS, ANY/ALL and correlated queries.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9. SELECT, filtering, joins and ordering",
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "evidence": "Section '9. SELECT, filtering, joins and ordering' appears on PDF page(s) 13; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B22",
+      "title": "Self-study: e-commerce database platform",
+      "learning_objective": "Map an online shopping workflow to customers, products, orders, order items, payments and shipments.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "12. Self-study: online shopping and why SQL survived",
+      "status": "covered",
+      "pdf_pages": [
+        16
+      ],
+      "evidence": "Section '12. Self-study: online shopping and why SQL survived' appears on PDF page(s) 16; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B23",
+      "title": "Self-study: why SQL survived",
+      "learning_objective": "Explain durability of relational ideas alongside changing storage engines, distributed systems and application needs.",
+      "depth": [
+        "explain"
+      ],
+      "section": "12. Self-study: online shopping and why SQL survived",
+      "status": "covered",
+      "pdf_pages": [
+        16
+      ],
+      "evidence": "Section '12. Self-study: online shopping and why SQL survived' appears on PDF page(s) 16; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B24",
+      "title": "Relational model, attributes and domains",
+      "learning_objective": "Define relation, tuple, attribute, domain, degree, cardinality and relational keys.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "13. Relational model: formal vocabulary",
+      "status": "covered",
+      "pdf_pages": [
+        17
+      ],
+      "evidence": "Section '13. Relational model: formal vocabulary' appears on PDF page(s) 17; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B25",
+      "title": "Codd's 12 rules",
+      "learning_objective": "Describe the intent and limitations of the twelve relational-system rules.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "14. Codd's rules and good relational design",
+      "status": "covered",
+      "pdf_pages": [
+        17
+      ],
+      "evidence": "Section '14. Codd's rules and good relational design' appears on PDF page(s) 17; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B26",
+      "title": "Domain, entity, referential and enterprise integrity",
+      "learning_objective": "Distinguish and enforce domain, key, entity, referential and business constraints.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "13. Relational model: formal vocabulary",
+      "status": "covered",
+      "pdf_pages": [
+        17
+      ],
+      "evidence": "Section '13. Relational model: formal vocabulary' appears on PDF page(s) 17; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B27",
+      "title": "Good relational design and functional dependencies",
+      "learning_objective": "Use functional dependencies, attribute closure and candidate keys to reason about relation design.",
+      "depth": [
+        "explain",
+        "derive",
+        "practise"
+      ],
+      "section": "15. Functional dependencies and normalization",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '15. Functional dependencies and normalization' appears on PDF page(s) 18; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B28",
+      "title": "Atomic domains and first normal form",
+      "learning_objective": "Identify repeating groups/non-atomic values and transform a relation into 1NF.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "15. Functional dependencies and normalization",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '15. Functional dependencies and normalization' appears on PDF page(s) 18; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B29",
+      "title": "Second normal form",
+      "learning_objective": "Identify partial dependencies on candidate-key subsets and decompose correctly.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "15. Functional dependencies and normalization",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '15. Functional dependencies and normalization' appears on PDF page(s) 18; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B30",
+      "title": "Third normal form",
+      "learning_objective": "Identify transitive dependencies and apply the formal 3NF condition.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "15. Functional dependencies and normalization",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '15. Functional dependencies and normalization' appears on PDF page(s) 18; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B31",
+      "title": "Boyce-Codd normal form",
+      "learning_objective": "Identify determinants that are not superkeys and explain BCNF decomposition trade-offs.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "15. Functional dependencies and normalization",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '15. Functional dependencies and normalization' appears on PDF page(s) 18; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B32",
+      "title": "Self-study: Aadhaar database design",
+      "learning_objective": "Analyse identity-system data modelling, access control, minimisation and privacy risks without inventing internal schema details.",
+      "depth": [
+        "explain"
+      ],
+      "section": "16. Self-study: Aadhaar database design",
+      "status": "covered",
+      "pdf_pages": [
+        21
+      ],
+      "evidence": "Section '16. Self-study: Aadhaar database design' appears on PDF page(s) 21; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B33",
+      "title": "Transactions, states and ACID",
+      "learning_objective": "Explain transaction state transitions and atomicity, consistency, isolation and durability.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "17. Transaction concept, states and ACID",
+      "status": "covered",
+      "pdf_pages": [
+        22
+      ],
+      "evidence": "Section '17. Transaction concept, states and ACID' appears on PDF page(s) 22; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B34",
+      "title": "Schedules and serial schedules",
+      "learning_objective": "Represent interleaved operations and compare serial with non-serial schedules.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "18. Schedules and serializability",
+      "status": "covered",
+      "pdf_pages": [
+        23
+      ],
+      "evidence": "Section '18. Schedules and serializability' appears on PDF page(s) 23; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B35",
+      "title": "Conflict and view serializability",
+      "learning_objective": "Build precedence graphs and distinguish conflict equivalence from view equivalence.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "18. Schedules and serializability",
+      "status": "covered",
+      "pdf_pages": [
+        23
+      ],
+      "evidence": "Section '18. Schedules and serializability' appears on PDF page(s) 23; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B36",
+      "title": "Recoverability, cascading aborts and non-recoverable schedules",
+      "learning_objective": "Classify schedules by commit/read-from dependencies and identify cascading rollback risk.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "19. Recoverability and cascading aborts",
+      "status": "covered",
+      "pdf_pages": [
+        24
+      ],
+      "evidence": "Section '19. Recoverability and cascading aborts' appears on PDF page(s) 24; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B37",
+      "title": "Lock-based concurrency control",
+      "learning_objective": "Explain shared/exclusive locks, compatibility, two-phase locking and lock conversion.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "20. Concurrency control: locks, timestamps and deadlocks",
+      "status": "covered",
+      "pdf_pages": [
+        24
+      ],
+      "evidence": "Section '20. Concurrency control: locks, timestamps and deadlocks' appears on PDF page(s) 24; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B38",
+      "title": "Timestamp-based concurrency control",
+      "learning_objective": "Apply read/write timestamp rules and explain transaction restart conditions.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "20. Concurrency control: locks, timestamps and deadlocks",
+      "status": "covered",
+      "pdf_pages": [
+        24
+      ],
+      "evidence": "Section '20. Concurrency control: locks, timestamps and deadlocks' appears on PDF page(s) 24; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B39",
+      "title": "Deadlock handling",
+      "learning_objective": "Construct wait-for graphs and distinguish prevention, avoidance, detection and recovery.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "20. Concurrency control: locks, timestamps and deadlocks",
+      "status": "covered",
+      "pdf_pages": [
+        24
+      ],
+      "evidence": "Section '20. Concurrency control: locks, timestamps and deadlocks' appears on PDF page(s) 24; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B40",
+      "title": "Log-based recovery and write-ahead logging",
+      "learning_objective": "Explain log records, checkpoints and UNDO/REDO recovery.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "21. Recovery: logging and shadow paging",
+      "status": "covered",
+      "pdf_pages": [
+        25
+      ],
+      "evidence": "Section '21. Recovery: logging and shadow paging' appears on PDF page(s) 25; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B41",
+      "title": "Shadow paging",
+      "learning_objective": "Explain page-table copying, commit-point switching and limitations.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "21. Recovery: logging and shadow paging",
+      "status": "covered",
+      "pdf_pages": [
+        25
+      ],
+      "evidence": "Section '21. Recovery: logging and shadow paging' appears on PDF page(s) 25; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B42",
+      "title": "Self-study: Jim Gray and bank reliability",
+      "learning_objective": "Explain transaction-system lessons from Jim Gray's work and why banking relies on atomic updates and recovery.",
+      "depth": [
+        "explain"
+      ],
+      "section": "22. Self-study: Jim Gray and why banks use transactions",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "Section '22. Self-study: Jim Gray and why banks use transactions' appears on PDF page(s) 26; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B43",
+      "title": "Distributed databases: benefits and costs",
+      "learning_objective": "Compare distribution, replication, partitioning, availability, latency and operational complexity.",
+      "depth": [
+        "explain"
+      ],
+      "section": "23. Distributed databases",
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "evidence": "Section '23. Distributed databases' appears on PDF page(s) 27; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B44",
+      "title": "CAP theorem",
+      "learning_objective": "Explain consistency, availability and partition tolerance under a network partition without the misleading choose-two shortcut.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "24. CAP, data categories, NoSQL types and BASE",
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "evidence": "Section '24. CAP, data categories, NoSQL types and BASE' appears on PDF page(s) 27; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B45",
+      "title": "Structured, semi-structured and unstructured data",
+      "learning_objective": "Classify data by schema and organisation with representative examples.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "24. CAP, data categories, NoSQL types and BASE",
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "evidence": "Section '24. CAP, data categories, NoSQL types and BASE' appears on PDF page(s) 27; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B46",
+      "title": "NoSQL motivation, features and data models",
+      "learning_objective": "Compare key-value, document, wide-column and graph databases by access pattern and trade-off.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "24. CAP, data categories, NoSQL types and BASE",
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "evidence": "Section '24. CAP, data categories, NoSQL types and BASE' appears on PDF page(s) 27; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B47",
+      "title": "BASE, ACID vs BASE and RDBMS vs NoSQL",
+      "learning_objective": "Compare consistency/availability approaches and avoid treating BASE as a universal NoSQL guarantee.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "24. CAP, data categories, NoSQL types and BASE",
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "evidence": "Section '24. CAP, data categories, NoSQL types and BASE' appears on PDF page(s) 27; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B48",
+      "title": "MongoDB documents, collections and CRUD",
+      "learning_objective": "Use modern insert/find/update/delete methods and logical operators in mongosh.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "25. MongoDB: documents and CRUD",
+      "status": "covered",
+      "pdf_pages": [
+        29
+      ],
+      "evidence": "Section '25. MongoDB: documents and CRUD' appears on PDF page(s) 29; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B49",
+      "title": "MongoDB aggregation and indexing",
+      "learning_objective": "Compose pipelines with match, group, sort, project, lookup; explain index structure and trade-offs.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "26. MongoDB aggregation, indexing and MapReduce",
+      "status": "covered",
+      "pdf_pages": [
+        30
+      ],
+      "evidence": "Section '26. MongoDB aggregation, indexing and MapReduce' appears on PDF page(s) 30; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B50",
+      "title": "MongoDB MapReduce syntax and deprecation",
+      "learning_objective": "Explain map/emit/reduce and show the preferred aggregation equivalent for current MongoDB.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "26. MongoDB aggregation, indexing and MapReduce",
+      "status": "covered",
+      "pdf_pages": [
+        30
+      ],
+      "evidence": "Section '26. MongoDB aggregation, indexing and MapReduce' appears on PDF page(s) 30; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B51",
+      "title": "Self-study: WhatsApp and Instagram data models",
+      "learning_objective": "Discuss document/graph/relational design choices as patterns without asserting undocumented production internals.",
+      "depth": [
+        "explain"
+      ],
+      "section": "27. Self-study: WhatsApp, Instagram and Aadhaar",
+      "status": "covered",
+      "pdf_pages": [
+        32
+      ],
+      "evidence": "Section '27. Self-study: WhatsApp, Instagram and Aadhaar' appears on PDF page(s) 32; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B52",
+      "title": "Self-study: Aadhaar distributed-data case",
+      "learning_objective": "Discuss scale, identity quality, privacy, security and distributed-system concerns using public sources only.",
+      "depth": [
+        "explain"
+      ],
+      "section": "27. Self-study: WhatsApp, Instagram and Aadhaar",
+      "status": "covered",
+      "pdf_pages": [
+        32
+      ],
+      "evidence": "Section '27. Self-study: WhatsApp, Instagram and Aadhaar' appears on PDF page(s) 32; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS prompt, BCE24PC08 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B53",
+      "title": "Lab 1: ER design and normalization",
+      "learning_objective": "Complete lab 1: er design and normalization using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 1 — ER design and normalization",
+      "status": "covered",
+      "pdf_pages": [
+        33
+      ],
+      "evidence": "Section 'Lab 1 — ER design and normalization' appears on PDF page(s) 33; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B54",
+      "title": "Lab 2: MySQL basics",
+      "learning_objective": "Complete lab 2: mysql basics using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 2 — MySQL basics",
+      "status": "covered",
+      "pdf_pages": [
+        33
+      ],
+      "evidence": "Section 'Lab 2 — MySQL basics' appears on PDF page(s) 33; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B55",
+      "title": "Lab 3: integrity constraints",
+      "learning_objective": "Complete lab 3: integrity constraints using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 3 — Constraints and integrity",
+      "status": "covered",
+      "pdf_pages": [
+        34
+      ],
+      "evidence": "Section 'Lab 3 — Constraints and integrity' appears on PDF page(s) 34; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B56",
+      "title": "Lab 4: SQL functions and computations",
+      "learning_objective": "Complete lab 4: sql functions and computations using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 4 — SQL functions and computations",
+      "status": "covered",
+      "pdf_pages": [
+        34
+      ],
+      "evidence": "Section 'Lab 4 — SQL functions and computations' appears on PDF page(s) 34; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B57",
+      "title": "Lab 5: GROUP BY, HAVING, EXISTS and views",
+      "learning_objective": "Complete lab 5: group by, having, exists and views using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 5 — GROUP BY, HAVING and views",
+      "status": "covered",
+      "pdf_pages": [
+        34
+      ],
+      "evidence": "Section 'Lab 5 — GROUP BY, HAVING and views' appears on PDF page(s) 34; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B58",
+      "title": "Lab 6: subqueries, joins and set operations",
+      "learning_objective": "Complete lab 6: subqueries, joins and set operations using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 6 — Subqueries, joins and set operations",
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "evidence": "Section 'Lab 6 — Subqueries, joins and set operations' appears on PDF page(s) 35; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B59",
+      "title": "Lab 7: nested and correlated queries",
+      "learning_objective": "Complete lab 7: nested and correlated queries using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 7 — Nested and correlated queries",
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "evidence": "Section 'Lab 7 — Nested and correlated queries' appears on PDF page(s) 35; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B60",
+      "title": "Lab 8: MongoDB CRUD and logical operators",
+      "learning_objective": "Complete lab 8: mongodb crud and logical operators using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 8 — MongoDB CRUD",
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "evidence": "Section 'Lab 8 — MongoDB CRUD' appears on PDF page(s) 35; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B61",
+      "title": "Lab 9: MongoDB aggregation and indexing",
+      "learning_objective": "Complete lab 9: mongodb aggregation and indexing using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 9 — MongoDB aggregation and indexing",
+      "status": "covered",
+      "pdf_pages": [
+        36
+      ],
+      "evidence": "Section 'Lab 9 — MongoDB aggregation and indexing' appears on PDF page(s) 36; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "B62",
+      "title": "Lab 10: MongoDB MapReduce",
+      "learning_objective": "Complete lab 10: mongodb mapreduce using the documented schema, supplied commands, and verification checks.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 10 — MongoDB MapReduce",
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "evidence": "Section 'Lab 10 — MongoDB MapReduce' appears on PDF page(s) 35; includes the mapped concept, worked explanation, query/example, diagram or practical steps as applicable.",
+      "source": "DBMS lab list in BCE24PC08 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    }
+  ]
+}

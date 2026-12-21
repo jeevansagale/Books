@@ -1,0 +1,26 @@
+--- Function symbol ---
+0000000000401156 t win
+--- Vulnerable function disassembly ---
+0000000000401187 <vulnerable>:
+  401187:	55                   	push   rbp
+  401188:	48 89 e5             	mov    rbp,rsp
+  40118b:	48 83 ec 20          	sub    rsp,0x20
+  40118f:	bf 34 20 40 00       	mov    edi,0x402034
+  401194:	e8 97 fe ff ff       	call   401030 <puts@plt>
+  401199:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  40119d:	ba 80 00 00 00       	mov    edx,0x80
+  4011a2:	48 89 c6             	mov    rsi,rax
+  4011a5:	bf 00 00 00 00       	mov    edi,0x0
+  4011aa:	e8 91 fe ff ff       	call   401040 <read@plt>
+  4011af:	bf 50 20 40 00       	mov    edi,0x402050
+  4011b4:	e8 77 fe ff ff       	call   401030 <puts@plt>
+  4011b9:	90                   	nop
+  4011ba:	c9                   	leave
+  4011bb:	c3                   	ret
+
+--- Local ret2win test ---
+Send your local lab input:
+Returning from vulnerable()...
+CTF_LAB: ret2win reached
+CTF{local_ret2win}
+RET2WIN local assertion: PASS

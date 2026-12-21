@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.50", fontname="DejaVu Sans", label="TRANSACTION STATE TRANSITIONS", labelloc=t, fontsize=18, fontcolor="#162B4D"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8F5F4", color="#0F8B8D", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#162B4D", margin="0.14,0.10"];
+  edge [color="#54718C", penwidth=1.4, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9, fontcolor="#364A63"];
+  active [label="ACTIVE"];
+  partial [label="PARTIALLY COMMITTED"];
+  committed [label="COMMITTED", fillcolor="#E4F3E8", color="#3C8B57"];
+  failed [label="FAILED", fillcolor="#FCE8E6", color="#B5473C"];
+  aborted [label="ABORTED", fillcolor="#FCE8E6", color="#B5473C"];
+  active -> partial [label="last statement"];
+  partial -> committed [label="commit succeeds"];
+  active -> failed [label="error / crash"];
+  partial -> failed [label="failure before durable commit"];
+  failed -> aborted [label="rollback / recovery"];
+  aborted -> active [label="restart (optional)", style=dashed];
+}

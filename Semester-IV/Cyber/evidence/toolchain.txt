@@ -1,0 +1,14 @@
+Python:
+Python 3.13.5
+GCC:
+gcc (Debian 14.2.0-19) 14.2.0
+Clang:
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Node:
+v22.16.0
+Pandoc:
+pandoc 3.1.11.1
+WeasyPrint:
+68.0
+PyMuPDF:
+1.26.7

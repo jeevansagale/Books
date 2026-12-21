@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.50", fontname="DejaVu Sans", label="ASYNC: A FUTURE IS A VALUE THAT MUST BE POLLED", labelloc=t, fontsize=17, fontcolor="#242925"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4E6DF", color="#B9533F", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#242925", margin="0.14,0.10"];
+  edge [color="#7A756D", penwidth=1.4, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9];
+  call [label="Call async fn\ncreates Future"];
+  runtime [label="Executor / runtime\nschedules polling", fillcolor="#EAE9E1", color="#5E6C61"];
+  pending [label="Poll -> Pending\nregister Waker"];
+  ready [label="Poll -> Ready(value)\ncomputation complete", fillcolor="#E6ECE5", color="#526F57"];
+  event [label="I/O / timer becomes ready", fillcolor="#F2EAD9", color="#B48B43"];
+  call -> runtime;
+  runtime -> pending;
+  pending -> event;
+  event -> runtime [label="wake"];
+  runtime -> ready;
+}

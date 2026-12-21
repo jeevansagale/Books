@@ -1,0 +1,4 @@
+GET /health: 200 | status=ok | model=toy-logistic-demo
+POST /predict: 200 | class_id=0 | probabilities=[0.794, 0.206]
+invalid input: 422
+Assertions: PASS

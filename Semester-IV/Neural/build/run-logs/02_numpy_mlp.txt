@@ -1,0 +1,4 @@
+dataset=sklearn digits 8x8 | input_dim=64 | hidden=128 | classes=10
+initial_val_acc=0.0947 final_test_acc=0.9500
+gradient_check_worst_relative_error=4.019e-10
+Assertions: PASS

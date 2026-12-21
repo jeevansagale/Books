@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.28", nodesep="0.25", ranksep="0.30", fontname="Lato", label="A SMALL DEFERRED RENDER GRAPH", labelloc=t, fontsize=20, fontcolor="#24282b"];
+  node [shape=box, style="rounded,filled", fillcolor="#e5f1ef", color="#147f83", penwidth=1.5, fontname="Lato", fontsize=12, fontcolor="#24282b", margin="0.17,0.11", width=6.0];
+  edge [color="#68757a", penwidth=1.45, arrowsize=0.8, fontname="Lato", fontsize=10, fontcolor="#51595d"];
+  geometry [label="1  GEOMETRY PASS\nwrite albedo + normal + depth", fillcolor="#f7e9e1", color="#b94f30"];
+  lighting [label="2  LIGHTING PASS\nread G-buffer + depth; write HDR colour"];
+  forward [label="3  TRANSPARENCY / UI\nread depth; blend to HDR colour"];
+  tone [label="4  TONE MAP\nread HDR; write display colour", fillcolor="#f5efdf", color="#a9782f"];
+  present [label="5  PRESENT\nswapchain image to display"];
+  geometry -> lighting [label="G-buffer dependency"];
+  geometry -> forward [label="depth dependency", constraint=false];
+  lighting -> forward [label="HDR load"];
+  forward -> tone [label="HDR result"];
+  tone -> present [label="display image"];
+}

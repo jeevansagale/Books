@@ -1,0 +1,7 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.30", nodesep="0.50", ranksep="0.60", fontname="DejaVu Sans", label="PRECEDENCE GRAPH - CYCLE MEANS NOT CONFLICT-SERIALIZABLE", labelloc=t, fontsize=17, fontcolor="#162B4D"];
+  node [shape=circle, style="filled", fillcolor="#DCEAF6", color="#2B5A86", penwidth=2, fontname="DejaVu Sans", fontsize=14, fontcolor="#162B4D", width=0.85, fixedsize=true];
+  edge [color="#B5473C", penwidth=2.2, arrowsize=0.9, fontname="DejaVu Sans", fontsize=10, fontcolor="#B5473C"];
+  T1 -> T2 [label="conflict on A"];
+  T2 -> T1 [label="conflict on B"];
+}

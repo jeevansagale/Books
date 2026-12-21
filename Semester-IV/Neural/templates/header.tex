@@ -1,0 +1,50 @@
+% Editorial field-guide styling for XeLaTeX/Pandoc.
+\usepackage[a4paper,margin=19mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{fvextra}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{FieldNavy}{HTML}{162B4D}
+\definecolor{FieldTeal}{HTML}{0F8B8D}
+\definecolor{FieldRust}{HTML}{B45B3E}
+\definecolor{FieldInk}{HTML}{263548}
+\definecolor{FieldMuted}{HTML}{63758B}
+\setmainfont{EB Garamond}[Path=/usr/share/fonts/truetype/ebgaramond/,Extension=.ttf,UprightFont=EBGaramond12-Regular,ItalicFont=EBGaramond12-Italic,BoldFont=EBGaramond12-Bold,BoldItalicFont=EBGaramond12-Bold]
+\setsansfont{Inter}[Path=/usr/share/fonts/opentype/inter/,Extension=.otf,UprightFont=Inter-Regular,ItalicFont=Inter-Italic,BoldFont=Inter-Bold,BoldItalicFont=Inter-BoldItalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+\color{FieldInk}
+\setstretch{1.035}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\sffamily\bfseries\color{FieldNavy}\Large}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{FieldTeal}\large}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{FieldNavy}\normalsize}{\thesubsubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.55em}{0.65em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.45em}
+\titlespacing*{\subsubsection}{0pt}{0.9em}{0.3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{FieldMuted}COMPUTING FIELD NOTES  /  NEURAL SYSTEMS}
+\fancyhead[R]{\sffamily\scriptsize\color{FieldTeal}NN + ML FIELD GUIDE}
+\fancyfoot[L]{\sffamily\scriptsize\color{FieldMuted}Practical handbook  •  v2.0}
+\fancyfoot[R]{\sffamily\scriptsize\color{FieldMuted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\captionsetup{font=small,labelfont={bf,color=FieldNavy},textfont={color=FieldMuted},skip=5pt}
+\hypersetup{colorlinks=true,linkcolor=FieldNavy,urlcolor=FieldTeal,citecolor=FieldRust,pdfauthor={Computing Field Notes},pdftitle={Neural Networks and Machine Learning - Practical Field Guide},pdfsubject={Modules 0-9: classical ML, neural networks, PyTorch, CNNs, Transformers and modern ML}}
+\setlength{\emergencystretch}{3em}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,fontsize=\small,commandchars=\\\{\}}

@@ -1,0 +1,6 @@
+Fixture integrity: PASS (4 students, 3 courses, 5 enrollments)
+Enrollment counts by course: {'CS201': 3, 'CS202': 1, 'EC201': 1}
+FD closures: key(S,I)=S,I,C; key(S,C)=S,C,I; I+=I,C
+Precedence edges: [(1, 2), (2, 1)] -> cycle detected -> NOT conflict-serializable
+Transfer check: source=4250, destination=2750, total=7000
+All assertions: PASS

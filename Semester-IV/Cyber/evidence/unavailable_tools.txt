@@ -1,0 +1,13 @@
+Tool availability:
+gdb            NOT INSTALLED
+ghidra         NOT INSTALLED
+burpsuite      NOT INSTALLED
+burp           NOT INSTALLED
+nmap           NOT INSTALLED
+wireshark      NOT INSTALLED
+tshark         NOT INSTALLED
+docker         NOT INSTALLED
+afl-fuzz       NOT INSTALLED
+afl-cc         NOT INSTALLED
+pwn            NOT INSTALLED Python module
+pwntools       NOT INSTALLED Python module

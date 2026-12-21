@@ -1,0 +1,13 @@
+order_id,order_date,region,channel,category,product,quantity,unit_price_inr,unit_cost_inr,payment_method
+1001,2026-01-04,West,Online,Electronics,Wireless Mouse,2,799,430,UPI
+1002,2026-01-05,South,Online,Home,Storage Box,4,299,150,UPI
+1003,2026-01-08,West,Store,Apparel,Cotton Shirt,3,899,420,Card
+1004,2026-01-12,North,Online,Electronics,Keyboard,1,1499,850,Card
+1005,2026-02-02,South,Store,Home,Desk Lamp,2,1199,650,UPI
+1006,2026-02-08,West,Online,Apparel,Running Shoes,1,2499,1400,UPI
+1007,2026-02-13,East,Online,Electronics,USB Hub,5,599,280,Wallet
+1008,2026-02-18,North,Store,Home,Water Bottle,6,349,120,Cash
+1009,2026-03-01,West,Online,Electronics,Webcam,2,1899,1100,UPI
+1010,2026-03-03,East,Store,Apparel,Backpack,2,1599,780,Card
+1011,2026-03-10,South,Online,Home,Study Desk,1,5499,3600,UPI
+1012,2026-03-15,North,Online,Electronics,Headphones,2,2199,1250,Card

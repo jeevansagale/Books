@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#F7F4EE", pad="0.24", nodesep="0.28", ranksep="0.38", fontname="Noto Sans", label="CHOOSE A TEST FROM THE RESPONSE VARIABLE", labelloc=t, fontsize=16, fontcolor="#202326"];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFDF9", color="#D9D2C7", penwidth=1.2, fontname="Noto Sans", fontsize=12.2, fontcolor="#202326", margin="0.14,0.09"];
+  edge [color="#B48B43", penwidth=1.35, arrowsize=.7, fontname="Noto Sans", fontsize=10.4, fontcolor="#666A6C"];
+  start [label="What kind of outcome is observed?", fillcolor="#F2EAD8", color="#B48B43"];
+  mean [label="One population mean?", fillcolor="#F2DFD8", color="#B9533F"];
+  sigma [label="Population σ known?", fillcolor="#F2DFD8", color="#B9533F"];
+  z [label="One-sample Z test\n(mean; σ known)", fillcolor="#E6EEE9", color="#49645E"];
+  t [label="One-sample t test\n(mean; σ estimated)", fillcolor="#E6EEE9", color="#49645E"];
+  cats [label="Categorical counts?", fillcolor="#F2EAD8", color="#B48B43"];
+  chi [label="Chi-square\nfit or independence", fillcolor="#E6EEE9", color="#49645E"];
+  groups [label="Compare 3+ independent means?", fillcolor="#F2DFD8", color="#B9533F"];
+  anova [label="One-way ANOVA\nF statistic", fillcolor="#E6EEE9", color="#49645E"];
+  prop [label="One proportion?", fillcolor="#F2DFD8", color="#B9533F"];
+  zp [label="One-proportion Z test\n(large-sample conditions)", fillcolor="#E6EEE9", color="#49645E"];
+  clarify [label="Check study design / ask instructor\n(e.g. ambiguous ‘p-test’ label)", fillcolor="#F2EAD8", color="#B48B43"];
+  start -> mean [label="numeric"];
+  start -> cats [label="counts"];
+  mean -> sigma [label="yes"];
+  sigma -> z [label="yes"];
+  sigma -> t [label="no"];
+  mean -> prop [label="proportion"];
+  prop -> zp [label="yes"];
+  prop -> clarify [label="no / unclear"];
+  cats -> chi [label="yes"];
+  cats -> groups [label="mean comparison"];
+  groups -> anova [label="3 or more"];
+  groups -> clarify [label="paired / 2 groups / other"];
+}

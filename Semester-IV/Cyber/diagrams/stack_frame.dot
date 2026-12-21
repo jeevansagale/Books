@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.18", ranksep="0.20", fontname="DejaVu Sans", label="CONCEPTUAL x86-64 STACK FRAME (FRAME POINTER BUILD)", labelloc=t, fontsize=16, fontcolor="#162B4D"];
+ node [shape=box, style="filled", fillcolor="#E8F5F4", color="#0F8B8D", penwidth=1.2, fontname="DejaVu Sans", fontsize=10, fontcolor="#162B4D", width=4.3, height=0.36];
+ edge [style=invis];
+ ret [label="Higher addresses\nSaved return address", fillcolor="#FCE8E6", color="#B5473C"];
+ rbp [label="Saved RBP / previous frame pointer", fillcolor="#FFF5E6", color="#C17A19"];
+ pad [label="Alignment / compiler padding", fillcolor="#F2F4F7", color="#8A98A8"];
+ buf [label="Local buffer (example: char name[16])", fillcolor="#DCEAF6", color="#2B5A86"];
+ low [label="Lower addresses / current RSP after allocation"];
+ ret -> rbp -> pad -> buf -> low;
+}

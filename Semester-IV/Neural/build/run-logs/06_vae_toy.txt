@@ -1,0 +1,7 @@
+epoch=001 loss=3.5932
+epoch=040 loss=0.5295
+epoch=080 loss=0.4752
+epoch=120 loss=0.4721
+epoch=160 loss=0.4628
+initial_batch_loss=3.8812 final_epoch_loss=0.4628
+Assertions: PASS

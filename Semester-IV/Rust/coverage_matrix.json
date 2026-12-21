@@ -1,0 +1,440 @@
+{
+  "subject": "Rust Programming — Systems Programming and Standard Library",
+  "scope_source": "2_Rust_prompt.md from the supplied MAKEPDF.zip, refined by later progress notes; standard-library sequence from conversation context",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "M00",
+      "title": "Module 0 — Setup and Cargo",
+      "learning_objective": "Set up stable Rust on Arch Linux, explain rustup/rustc/Cargo/components, create a package, build, test, format and lint it.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 0 — Setup, toolchain and Cargo",
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "evidence": "Section 0.1 toolchain map and Arch commands; Cargo lifecycle; Rustlings installation/PATH recovery; Hello Cargo mini-project and 5-question quiz/cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "0.1 Rust is a toolchain"
+    },
+    {
+      "id": "M01",
+      "title": "Module 1 — Basics",
+      "learning_objective": "Use mutability, shadowing, scalar and compound types, expressions, functions, control flow, String, &str, slices, arrays and tuples; implement temperature conversion and FizzBuzz.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — Language basics (quick refresh)",
+      "status": "covered",
+      "pdf_pages": [
+        8
+      ],
+      "evidence": "Sections 1.1–1.4; immutable-binding compiler diagnostic/fix; scalar/compound/string table; temperature converter and FizzBuzz implementations; C++ comparison, Rustlings, quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "1.1 Mutability"
+    },
+    {
+      "id": "M02",
+      "title": "Module 2 — Ownership",
+      "learning_objective": "Trace move/Copy/Clone, stack/heap ownership, borrowing rules, references, slices and function parameter choices; rewrite C++-style functions.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 2 — Ownership, moves and borrowing",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section 2.1 E0382 move error and fix; ownership lifecycle and borrow-rules SVGs; Copy/Clone, function parameters and slices; C++ rewrite project, Rustlings and quiz.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "2.1 Compiler error first"
+    },
+    {
+      "id": "M03",
+      "title": "Module 3 — Structs, enums and pattern matching",
+      "learning_objective": "Design structs and impl methods, model alternatives with enums, handle Option/Result, use match/if let/let else, and implement inventory/bank-account operations.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — Structs, enums and pattern matching",
+      "status": "covered",
+      "pdf_pages": [
+        15
+      ],
+      "evidence": "Sections 3.1–3.4; struct/impl, enum/Option/Result and pattern matching examples; inventory and bank-account projects; AccountError and checked arithmetic example; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "3.1 Structs and"
+    },
+    {
+      "id": "M04",
+      "title": "Module 4 — Collections and errors",
+      "learning_objective": "Choose Vec/VecDeque/HashMap/HashSet and iterators; propagate errors with Result and ?, distinguish panic from recoverable errors, build a word-frequency counter.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 4 — Error handling and collections",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Sections 4.1–4.7; Result-flow SVG; ? propagation, custom errors, Vec/HashMap/HashSet, word-count Cargo project and Python reference output; Rustlings, quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "4.1 Errors are values"
+    },
+    {
+      "id": "M05",
+      "title": "Module 5 — Traits and generics",
+      "learning_objective": "Define traits and generic types, apply trait bounds and impl Trait/dyn Trait, understand dispatch and standard derives/operator traits, implement shapes and a generic stack.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 5 — Traits and generics",
+      "status": "covered",
+      "pdf_pages": [
+        23
+      ],
+      "evidence": "Sections 5.1–5.5; missing-trait-bound compiler error/fix; traits, generics, dispatch and derives; Shape/Area and Stack<T> examples; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "5.1 Generics"
+    },
+    {
+      "id": "M06",
+      "title": "Module 6 — Lifetimes",
+      "learning_objective": "Interpret lifetime annotations and elision, model structs borrowing text, distinguish static data from the static lifetime, repair common lifetime errors.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 6 — Lifetimes",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "Sections 6.1–6.6; missing-lifetime diagnostic, elision rules, borrowed structs, static distinction and borrowed-text parser exercise; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "6.1 Compiler error first"
+    },
+    {
+      "id": "M07",
+      "title": "Module 7 — Closures and iterators",
+      "learning_objective": "Distinguish Fn/FnMut/FnOnce, explain closure captures, lazy iterator adapters and collection, build a data-processing pipeline.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 7 — Closures and iterators",
+      "status": "covered",
+      "pdf_pages": [
+        29
+      ],
+      "evidence": "Sections 7.1–7.3; Fn/FnMut/FnOnce diagnostic/fix, lazy iterator execution, adapters and data pipeline project; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "7.1 Closures"
+    },
+    {
+      "id": "M08",
+      "title": "Module 8 — Smart pointers",
+      "learning_objective": "Select Box/Rc/Arc/RefCell/Mutex/Weak, explain ownership and interior mutability, Send/Sync implications and Drop/RAII; model linked structures.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 8 — Smart pointers and interior mutability",
+      "status": "covered",
+      "pdf_pages": [
+        31
+      ],
+      "evidence": "Sections 8.1–8.6; Box/Rc/Arc/RefCell/Mutex/RwLock/Weak table; Rc-not-Send diagnostic/fix; Arc<Mutex<T>>, Drop and RAII; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "8.1 Why smart pointers"
+    },
+    {
+      "id": "M09",
+      "title": "Module 9 — Modules, crates, workspaces and testing",
+      "learning_objective": "Use mod/pub visibility, package/crate/workspace structure, unit/integration tests, documentation and release-quality checks.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 9 — Modules, crates, Cargo workspaces and testing",
+      "status": "covered",
+      "pdf_pages": [
+        34
+      ],
+      "evidence": "Sections 9.1–9.4; module privacy diagnostic/fix; mod/pub, crates/workspaces, unit/integration tests, docs and publish-readiness checklist; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "9.1 Modules and visibility"
+    },
+    {
+      "id": "M10",
+      "title": "Module 10 — Concurrency and async",
+      "learning_objective": "Use threads, channels, Arc<Mutex<T>>, explain Send/Sync, distinguish async from multithreading, and understand Tokio’s runtime role.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 10 — Threads, synchronization and async",
+      "status": "covered",
+      "pdf_pages": [
+        37
+      ],
+      "evidence": "Sections 10.1–10.5; thread lifetime diagnostic/fix; channels, Arc<Mutex<T>>, Send/Sync, async/Future/Tokio comparison and concurrency diagrams; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "10.1 Threads"
+    },
+    {
+      "id": "M11",
+      "title": "Module 11 — Unsafe Rust and FFI",
+      "learning_objective": "Explain unsafe operations and their safety invariants, raw pointers, C ABI/extern blocks, calling C and the role of bindgen.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 11 — Unsafe Rust and FFI",
+      "status": "covered",
+      "pdf_pages": [
+        41
+      ],
+      "evidence": "Sections 11.1–11.4; raw-pointer safety invariants, Rust 2024 unsafe extern blocks, C abs FFI example and bindgen review; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "11.1 `unsafe`"
+    },
+    {
+      "id": "M12",
+      "title": "Module 12 — Systems projects",
+      "learning_objective": "Select and scope CLI, TCP chat server, grep, shell, HTTP server, ray tracer or game projects; explain TUI architecture with Ratatui/Crossterm.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 12 — Systems projects and architecture choices",
+      "status": "covered",
+      "pdf_pages": [
+        43
+      ],
+      "evidence": "Sections 12.1–12.4; method/Ord diagnostic/fix; project ladder, Ratatui/Crossterm architecture diagram, crate selection and CLI/file-indexer/TUI/TCP/game capstones; quiz and cheat table.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "12.1 Project ladder"
+    },
+    {
+      "id": "STD",
+      "title": "Standard library map",
+      "learning_objective": "Navigate std/core/alloc and the requested io/fs/path/collections/net/thread/sync/future/fmt/cmp/error/convert/mem/process/time modules.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Standard library reference",
+      "status": "covered",
+      "pdf_pages": [
+        47
+      ],
+      "evidence": "Sections 13.1–13.6; std/core/alloc distinctions; module index/table for io/fs/path/collections/net/thread/sync/future/fmt/cmp/error/convert/mem/process/time; Path/PathBuf and C++ mapping.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "13.1 What exactly is"
+    },
+    {
+      "id": "X01",
+      "title": "Compiler-error-first teaching",
+      "learning_objective": "For each major new rule, inspect a representative compiler diagnostic, explain the violated rule and show a repair.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Compiler-error-first examples across Modules 1–12",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        8,
+        11,
+        13,
+        16,
+        18,
+        23,
+        26,
+        29,
+        31,
+        34,
+        37,
+        41,
+        43
+      ],
+      "evidence": "Representative compiler-error-first sections across Modules 1–12, with failing snippets, explanation and repair.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "Compiler-error-first"
+    },
+    {
+      "id": "X02",
+      "title": "C++ versus Rust comparisons",
+      "learning_objective": "Compare relevant C++ concepts with Rust semantics in every module.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "C++ vs Rust tables in Modules 0–12",
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        10,
+        14,
+        16,
+        21,
+        25,
+        27,
+        30,
+        32,
+        36,
+        40,
+        42,
+        46
+      ],
+      "evidence": "C++ vs Rust comparison tables in Modules 0–12 and Standard Library Reference.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "C++ vs Rust"
+    },
+    {
+      "id": "X03",
+      "title": "Rustlings practice and module close",
+      "learning_objective": "Provide Rustlings exercise guidance plus exactly five quiz questions and a compact cheat table for every module.",
+      "depth": [
+        "practise",
+        "reference"
+      ],
+      "section": "Module ends, quizzes and cheat tables",
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        10,
+        14,
+        17,
+        22,
+        25,
+        28,
+        30,
+        33,
+        36,
+        40,
+        42,
+        46,
+        53
+      ],
+      "evidence": "Five explicit quiz questions and a cheat table at the end of Modules 0–12 and the standard-library reference.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "Quiz — Module"
+    },
+    {
+      "id": "X04",
+      "title": "Memory diagrams and ownership mental models",
+      "learning_objective": "Visually explain ownership transfer, borrowing, lifetimes, pointer relationships and concurrency mental models.",
+      "depth": [
+        "demonstrate",
+        "explain"
+      ],
+      "section": "Ownership, borrowing, lifetime and concurrency diagrams",
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        12,
+        13,
+        18,
+        38,
+        39,
+        45,
+        47,
+        55
+      ],
+      "evidence": "Cover ownership diagram plus labelled SVGs for ownership lifecycle, borrow rules, Result flow, concurrency/channels, async future state and Rust path anatomy.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Includes six rendered SVG figures; final page number and evidence are filled after pagination.",
+      "page_anchor": "Figure"
+    },
+    {
+      "id": "X05",
+      "title": "Mini-project ladder and capstones",
+      "learning_objective": "Give a scoped mini-project and measurable acceptance criteria for each module, then define two systems-oriented capstones.",
+      "depth": [
+        "practise",
+        "demonstrate"
+      ],
+      "section": "Module projects and Capstones",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        7,
+        10,
+        14,
+        17,
+        22,
+        25,
+        28,
+        30,
+        33,
+        36,
+        40,
+        42,
+        53,
+        55
+      ],
+      "evidence": "Module-specific mini-projects with acceptance criteria, plus systems capstones and accompanying sample source files.",
+      "source": "User-provided Rust prompt (MAKEPDF.zip), Context_3.md and later progress notes; official Rust documentation for technical facts.",
+      "notes": "Final page number and evidence are filled from the generated PDF.",
+      "page_anchor": "Mini-project"
+    },
+    {
+      "id": "X06",
+      "title": "Executable Rust code verification",
+      "learning_objective": "Compile, run, format, lint and test the Rust snippets and Cargo project on the declared toolchain; record real output.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Verification and limitations register",
+      "status": "partial",
+      "pdf_pages": [
+        56
+      ],
+      "evidence": "The document states that Rust source files are not executed in this build environment; Python reference checks are executed separately.",
+      "source": "Local toolchain probe and verification register.",
+      "notes": "rustc, cargo, rustfmt and Clippy were absent; network DNS prevented toolchain installation. Must be re-run on a machine with Rust 1.100.0 stable.",
+      "page_anchor": "Rust compiler execution"
+    }
+  ]
+}

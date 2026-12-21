@@ -1,0 +1,80 @@
+@font-face { font-family: "DejaVu Sans"; src: local("DejaVu Sans"); }
+@font-face { font-family: "DejaVu Sans Mono"; src: local("DejaVu Sans Mono"); }
+
+@page {
+  size: A4;
+  margin: 15mm 15mm 17mm 15mm;
+  @top-left {
+    content: "BCE24EM01  |  MANAGEMENT INFORMATION SYSTEMS";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7pt;
+    color: #52647b;
+    border-bottom: 0.5pt solid #d8e1ea;
+    padding-bottom: 3mm;
+  }
+  @top-right {
+    content: "PILOT GUIDE  •  v1.0";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7pt;
+    color: #0f8b8d;
+    border-bottom: 0.5pt solid #d8e1ea;
+    padding-bottom: 3mm;
+  }
+  @bottom-left {
+    content: "PCCOE  •  Regulation 2023  •  20 Dec 2026";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7pt;
+    color: #69788b;
+    border-top: 0.5pt solid #d8e1ea;
+    padding-top: 3mm;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7pt;
+    color: #69788b;
+    border-top: 0.5pt solid #d8e1ea;
+    padding-top: 3mm;
+  }
+}
+
+:root { --navy:#162b4d; --teal:#0f8b8d; --ink:#253246; --muted:#5f6f82; --line:#dbe3eb; --pale:#f4f7fa; --pale-teal:#e8f5f4; --pale-blue:#eaf1f8; --pale-amber:#fff5e6; --pale-red:#fceeed; }
+html { font-family:"DejaVu Sans",sans-serif; color:var(--ink); font-size:8.8pt; }
+body { margin:0; line-height:1.27; }
+p { margin:0 0 5pt; orphans:3; widows:3; }
+strong { color:var(--navy); }
+a { color:#087c80; text-decoration:none; }
+h1,h2,h3,h4 { font-family:"DejaVu Sans",sans-serif; color:var(--navy); line-height:1.14; page-break-after:avoid; break-after:avoid-page; }
+h1 { font-size:18pt; margin:14pt 0 7pt; padding-bottom:4pt; border-bottom:1.7pt solid var(--teal); }
+h2 { font-size:13pt; margin:11pt 0 5pt; }
+h3 { font-size:10pt; margin:8pt 0 4pt; color:#24536b; }
+h4 { font-size:9.3pt; margin:7pt 0 3pt; }
+.cover { min-height:235mm; display:flex; flex-direction:column; justify-content:center; page-break-after:always; break-after:page; padding:18mm 8mm; }
+.cover h1 { font-size:29pt; line-height:1.08; border:0; margin:0 0 8pt; letter-spacing:-0.4pt; }
+.cover h2 { color:var(--teal); font-size:17pt; font-weight:500; margin:0 0 20pt; }
+.cover p { font-size:9.5pt; margin:4pt 0; }
+.cover::before { content:"SEMESTER IV  /  COMPUTER ENGINEERING"; color:var(--teal); letter-spacing:1.4pt; font-size:8pt; font-weight:bold; margin-bottom:15pt; }
+.cover::after { content:"SYSTEMS  •  DATA  •  DECISIONS  •  ENTERPRISE APPLICATIONS"; color:#6d7e90; font-size:7.5pt; letter-spacing:0.5pt; margin-top:25pt; }
+#TOC { page-break-after:always; break-after:page; }
+#TOC ul { margin:3pt 0 4pt 14pt; padding:0; }
+#TOC li { margin:2pt 0; font-size:8pt; }
+#TOC a { color:var(--navy); }
+ul,ol { margin:3pt 0 7pt 18pt; padding:0; }
+li { margin:1.5pt 0; }
+img { max-width:100%; height:auto; }
+figure { margin:8pt auto 10pt; text-align:center; page-break-inside:avoid; break-inside:avoid; }
+figure img { max-height:135mm; }
+figcaption { color:var(--muted); font-size:7.2pt; margin-top:3pt; }
+blockquote { margin:7pt 0; padding:6pt 9pt; border-left:2.5pt solid var(--teal); background:var(--pale-teal); color:#314458; }
+table { width:100%; border-collapse:collapse; font-size:7.3pt; margin:6pt 0 8pt; }
+thead { display:table-header-group; }
+tfoot { display:table-footer-group; }
+tr { page-break-inside:avoid; break-inside:avoid; }
+th { background:#e9eef4; color:var(--navy); font-weight:bold; text-align:left; }
+th,td { border:0.5pt solid #ccd6e0; padding:3.3pt 4pt; vertical-align:top; }
+tbody tr:nth-child(even) { background:#f6f8fa; }
+pre { font-family:"DejaVu Sans Mono",monospace; font-size:6.7pt; line-height:1.16; background:#f4f6f8; border:0.5pt solid #d8e1e9; padding:6pt 7pt; white-space:pre-wrap; overflow-wrap:anywhere; margin:5pt 0 8pt; page-break-inside:auto; break-inside:auto; }
+code { font-family:"DejaVu Sans Mono",monospace; font-size:0.91em; background:#f0f3f6; padding:0.5pt 1.5pt; }
+pre code { background:transparent; padding:0; font-size:inherit; }
+hr { border:0; border-top:1pt solid var(--line); margin:11pt 0; }
+@media print { html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;} table{page-break-inside:auto;break-inside:auto;} tr{page-break-inside:avoid;break-inside:avoid;} }

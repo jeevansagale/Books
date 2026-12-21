@@ -1,0 +1,13 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.33",ranksep="0.48",fontname="DejaVu Sans",label="END-TO-END ORDER-TO-CASH FLOW ACROSS ENTERPRISE SYSTEMS",labelloc=t,fontsize=18,fontcolor="#162B4D"];
+ node [shape=box,style="rounded,filled",fillcolor="#E8F5F4",color="#0F8B8D",penwidth=1.4,fontname="DejaVu Sans",fontsize=9,fontcolor="#162B4D",margin="0.12,0.09"];
+ edge [color="#54718C",penwidth=1.3,arrowsize=0.75,fontname="DejaVu Sans",fontsize=8,fontcolor="#364A63"];
+ A [label="Lead / customer\nCRM"];
+ B [label="Quote + sales order\nCRM / ERP"];
+ C [label="Check stock / procure\nERP + SCM"];
+ D [label="Pick / pack / ship\nERP + SCM"];
+ E [label="Invoice / receivable\nERP finance"];
+ F [label="Payment / reconciliation\nPayment gateway + ERP"];
+ G [label="Service / retention\nCRM"];
+ A -> B -> C -> D -> E -> F -> G;
+}

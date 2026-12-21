@@ -1,0 +1,3 @@
+Rust ownership makes memory management explicit.
+Ownership, borrowing, and lifetimes work together.
+Rust makes systems programming safer.

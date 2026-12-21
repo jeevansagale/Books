@@ -1,0 +1,668 @@
+{
+  "subject": "Computational Techniques (BSH24OE07)",
+  "scope_source": "User-supplied full OE prompt for PCCOE Regulation 2023, Semester IV, syllabus context 2026-27, cross-checked against the Semester IV syllabus transcription in Context_1.md",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "U1-01",
+      "title": "Measures of variability: variance and standard deviation",
+      "learning_objective": "Calculate and interpret population and sample variance and standard deviation, choosing the correct denominator.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Descriptive statistics and variability",
+      "status": "covered",
+      "pdf_pages": [
+        4,
+        5,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 4, 5, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: measures of variability"
+    },
+    {
+      "id": "U1-02",
+      "title": "Coefficient of variation",
+      "learning_objective": "Calculate CV and compare relative dispersion while stating when CV is meaningful.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Descriptive statistics and variability",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 5, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: coefficient of variation"
+    },
+    {
+      "id": "U1-03",
+      "title": "Moments",
+      "learning_objective": "Distinguish raw and central moments and calculate the first four central moments for a data set.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Moments, skewness and kurtosis",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 5, 6, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: moments"
+    },
+    {
+      "id": "U1-04",
+      "title": "Skewness",
+      "learning_objective": "Calculate moment skewness and interpret positive, negative and zero skewness.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Moments, skewness and kurtosis",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 5, 6, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: skewness"
+    },
+    {
+      "id": "U1-05",
+      "title": "Kurtosis",
+      "learning_objective": "Calculate kurtosis and excess kurtosis and classify mesokurtic, leptokurtic and platykurtic cases.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Moments, skewness and kurtosis",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 5, 6, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: kurtosis"
+    },
+    {
+      "id": "U1-06",
+      "title": "Correlation",
+      "learning_objective": "Calculate Pearson's correlation coefficient and interpret its direction and linear strength without inferring causation.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Correlation and linear regression",
+      "status": "covered",
+      "pdf_pages": [
+        6,
+        7,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 6, 7, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: correlation"
+    },
+    {
+      "id": "U1-07",
+      "title": "Linear regression",
+      "learning_objective": "Fit and use regression lines, distinguish y-on-x from x-on-y, and interpret the fitted slope and intercept.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Correlation and linear regression",
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        8,
+        25,
+        26,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 7, 8, 25; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: linear regression"
+    },
+    {
+      "id": "U1-08",
+      "title": "Curve fitting: straight line, parabola and exponential",
+      "learning_objective": "Form and solve least-squares normal equations for line and parabola fits, and linearize an exponential fit.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit I / Curve fitting by least squares",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        25,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 8, 9; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit I: curve fitting (line, parabola, exponential)"
+    },
+    {
+      "id": "U2-01",
+      "title": "Probability and probability theorems",
+      "learning_objective": "Apply complement, addition, conditional, multiplication, independence, total probability and Bayes' rules.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit II / Probability rules and theorems",
+      "status": "covered",
+      "pdf_pages": [
+        9,
+        10,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 9; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit II: probability and theorems on probability"
+    },
+    {
+      "id": "U2-02",
+      "title": "Random variables and probability mass functions",
+      "learning_objective": "Define a discrete random variable and verify PMF non-negativity and unit total probability.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit II / Random variables, PMF and expectation",
+      "status": "covered",
+      "pdf_pages": [
+        9,
+        10,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 9; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit II: random variable and PMF"
+    },
+    {
+      "id": "U2-03",
+      "title": "Mathematical expectation and variance",
+      "learning_objective": "Compute E(X), E(X squared), Var(X), and affine transformations of a random variable.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit II / Random variables, PMF and expectation",
+      "status": "covered",
+      "pdf_pages": [
+        9,
+        10,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 9; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit II: mathematical expectation"
+    },
+    {
+      "id": "U2-04",
+      "title": "Binomial distribution",
+      "learning_objective": "Identify Binomial conditions and calculate point probabilities, mean and variance.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit II / Binomial and Poisson distributions",
+      "status": "covered",
+      "pdf_pages": [
+        10,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 10, 27; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit II: Binomial distribution"
+    },
+    {
+      "id": "U2-05",
+      "title": "Poisson distribution",
+      "learning_objective": "Identify a Poisson count model and calculate exact and cumulative probabilities, mean and variance.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit II / Binomial and Poisson distributions",
+      "status": "covered",
+      "pdf_pages": [
+        10,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 10, 27; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit II: Poisson distribution"
+    },
+    {
+      "id": "U2-06",
+      "title": "Normal distribution",
+      "learning_objective": "Standardize observations and calculate probabilities using the standard-normal CDF/table convention.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit II / Normal distribution and Z transformation",
+      "status": "covered",
+      "pdf_pages": [
+        11,
+        27
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 11, 27; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit II: Normal distribution"
+    },
+    {
+      "id": "U3-01",
+      "title": "Population, sample and sampling distributions",
+      "learning_objective": "Distinguish parameters from statistics and explain the sampling distribution and standard error of common statistics.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Unit III / Population, sample and sampling distributions",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        27,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 12; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: sampling distribution introduction; population vs sample"
+    },
+    {
+      "id": "U3-02",
+      "title": "Types of sampling",
+      "learning_objective": "Distinguish simple random, stratified, systematic and cluster sampling and select a suitable method for a scenario.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Population, sample and sampling distributions",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        27,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 12; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: sampling distribution types"
+    },
+    {
+      "id": "U3-03",
+      "title": "Level of significance and p-value decision",
+      "learning_objective": "State H0/H1, choose alpha, interpret a p-value and make a contextual reject/fail-to-reject decision.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Confidence intervals and hypothesis testing",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13,
+        14,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 12, 13; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: level of significance and p-test"
+    },
+    {
+      "id": "U3-04",
+      "title": "Confidence intervals",
+      "learning_objective": "Construct and interpret confidence intervals for a mean and a proportion under the stated assumptions.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Confidence intervals and hypothesis testing",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13,
+        14,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 12, 13; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: confidence interval"
+    },
+    {
+      "id": "U3-05",
+      "title": "Z-test",
+      "learning_objective": "Select and perform a one-sample Z test for a mean when population standard deviation is known.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Z, t, chi-square and ANOVA",
+      "status": "covered",
+      "pdf_pages": [
+        13,
+        14,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 13; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: z-test"
+    },
+    {
+      "id": "U3-06",
+      "title": "t-test",
+      "learning_objective": "Perform a one-sample t test when population standard deviation is unknown and report degrees of freedom and p-value.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Z, t, chi-square and ANOVA",
+      "status": "covered",
+      "pdf_pages": [
+        14,
+        15,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 14; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: t-test"
+    },
+    {
+      "id": "U3-07",
+      "title": "Chi-square tests",
+      "learning_objective": "Calculate expected counts, chi-square statistic and degrees of freedom for goodness-of-fit or independence tasks.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Z, t, chi-square and ANOVA",
+      "status": "covered",
+      "pdf_pages": [
+        14,
+        15,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 14; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: Chi-square test"
+    },
+    {
+      "id": "U3-08",
+      "title": "ANOVA",
+      "learning_objective": "Construct a one-way ANOVA table, compute F and interpret the omnibus hypothesis test.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit III / Z, t, chi-square and ANOVA",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 15, 28; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit III: ANOVA"
+    },
+    {
+      "id": "U4-01",
+      "title": "Transportation mathematical model and balancing",
+      "learning_objective": "Formulate the transportation objective, supply/demand constraints and balance an unbalanced model with a dummy row/column.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit IV / Transportation problem",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        20,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 15, 16; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: transportation mathematical model"
+    },
+    {
+      "id": "U4-02",
+      "title": "North-West Corner method",
+      "learning_objective": "Construct an initial basic feasible solution using the North-West Corner allocation rule and calculate total cost.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit IV / Initial solutions",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17,
+        18,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 16, 17; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: North-West Corner"
+    },
+    {
+      "id": "U4-03",
+      "title": "Least Cost Method",
+      "learning_objective": "Construct an initial allocation using the smallest active unit cost and document tie-breaking and row/column exhaustion.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit IV / Initial solutions",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17,
+        18,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 16, 17; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: Least Cost"
+    },
+    {
+      "id": "U4-04",
+      "title": "Vogel's Approximation Method",
+      "learning_objective": "Compute row/column penalties, select the largest penalty and allocate using the least-cost cell.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit IV / Initial solutions",
+      "status": "covered",
+      "pdf_pages": [
+        17,
+        18,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 17; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: Vogel's Approximation Method"
+    },
+    {
+      "id": "U4-05",
+      "title": "MODI optimality method",
+      "learning_objective": "Compute row/column potentials, reduced costs, improving loops and theta updates until the minimization solution is optimal.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit IV / MODI optimality method",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 18, 19; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: optimality by MODI method"
+    },
+    {
+      "id": "U4-06",
+      "title": "Assignment mathematical model",
+      "learning_objective": "Formulate one-to-one assignment as a binary optimization model and distinguish it from general transportation.",
+      "depth": [
+        "explain",
+        "derive",
+        "reference"
+      ],
+      "section": "Unit IV / Assignment problem",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22,
+        23,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 21, 22; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: assignment mathematical model"
+    },
+    {
+      "id": "U4-07",
+      "title": "Hungarian method",
+      "learning_objective": "Solve a square assignment minimization with row/column reduction, zero covers, matrix adjustment and original-cost evaluation.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Unit IV / Hungarian method",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22,
+        23,
+        28
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 21, 22; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Unit IV: Hungarian method"
+    },
+    {
+      "id": "ENR-01",
+      "title": "Python and data-science connections",
+      "learning_objective": "Use Python, NumPy and SciPy to verify the guide's calculations and relate statistics/inference/optimization to data science.",
+      "depth": [
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Revision and Python application",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        29
+      ],
+      "evidence": "Main explanation / worked method on physical PDF page(s) 24; formula sheet / unit-wise practice evidence on the listed later pages.",
+      "source": "OE prompt, Personal-interest boost (enrichment, not a separate syllabus unit)"
+    }
+  ],
+  "pdf_metadata": {
+    "edition": "3.0",
+    "physical_pages": 30,
+    "printed_content_pages": 28,
+    "page_numbering_note": "Page numbers in pdf_pages are physical PDF page indices and include cover and contents.",
+    "build_path": "Pandoc 3.1.11.1 -> XeLaTeX (two passes)",
+    "render_dpi": 160,
+    "source_skill": "create_pdf.zip / create-educational-pdfs"
+  },
+  "qa_summary": {
+    "required_syllabus_items": 29,
+    "covered": 29,
+    "excluded": 0,
+    "enrichment_items": 1,
+    "database_engine_execution": "not applicable; Python numerical computations executed",
+    "numerical_verification": "all assertions passed on Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0",
+    "pdf_pages_physical": 30,
+    "render_dpi": 160,
+    "automated_pdf_audit_warnings": 78,
+    "automated_warning_breakdown": {
+      "text_block_overlap": 76,
+      "tiny_text": 2
+    },
+    "manual_visual_review": "All-page contact sheet reviewed; every page flagged by the automated audit inspected at full size; compact chart labels on physical pages 13 and 20 remain readable at 160 DPI.",
+    "bookmarks": 32,
+    "pdf_links": 73
+  }
+}

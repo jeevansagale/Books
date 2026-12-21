@@ -1,0 +1,22 @@
+=== Endianness ===
+numeric: 0x12345678
+memory:  78 56 34 12
+=== SQLite parameter binding ===
+Normal lookup: [('alice', 'student')]
+Unsafe concatenated SQL (shown, not executed): SELECT username, role FROM users WHERE username = '' OR '1'='1'
+Injection-shaped input returned rows with parameters: []
+Parameterized-query assertions: PASS
+=== Loopback HTTP ===
+Request: GET /health HTTP/1.1 to 127.0.0.1:34567
+Status: 200
+Content-Type: text/plain; charset=utf-8
+X-Lab-Only: true
+Body: CYBER_LAB_HTTP_OK
+Loopback HTTP assertions: PASS
+=== Toy parser ===
+ACCEPT: payload length=5
+REJECT: invalid header or length
+REJECT: invalid header or length
+REJECT: non-printable payload
+Exit codes: valid=0 bad_header=1 oversized=1 nonprintable=1
+Toy parser boundary assertions: PASS

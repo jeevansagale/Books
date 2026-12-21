@@ -1,0 +1,31 @@
+UNIT I
+mean=5.0000; population variance=4.0000; population SD=2.0000; sample SD=2.1381;
+  CV=40.00%
+mu3=5.2500; mu4=44.5000; moment skewness=0.65625; beta2=2.78125; excess=-0.21875
+regression: y=2.2000+0.6000x; r=0.774597; R2=0.600000
+parabola coefficients (a,b,c)=[ 1. -0.  1.]; exponential y=2.0000*3.0000^x
+UNIT II
+P(A union B)=0.7000; P(B|A)=0.4000; P(A|B)=0.5000; Binomial P(X=2)=0.204800; Poisson
+  P(X=2)=0.224042
+Normal P(-1<Z<1)=0.682689; Phi(1)=0.841345
+UNIT III
+z-test z=1.0000; p=0.317311; 95% CI=(48.08,55.92)
+t-test t=2.5000; df=8; p=0.036942; 95% CI=(20.1940,24.8060)
+chi-square=16.666667; df=1; p=4.4557091e-05; expected=[[20.0, 30.0], [20.0, 30.0]]
+one-way ANOVA F=22.7500; p=0.00030221
+UNIT IV
+NWC cost=1715.00; LCM cost=1319.00; VAM cost=1319.00
+MODI costs=[1715.0, 1403.0, 1319.0]; optimal allocation=[[5, 0, 2], [0, 0, 9], [0, 8,
+  10]]; LP check=1319.00
+Hungarian assignment=[(1, 2), (2, 1), (3, 3)]; total cost=36.00; uncovered
+  adjustment=11.00
+Unbalanced case: dummy demand=15
+PRACTICE CHECKS
+practice SD=2.236068; practice t=1.414214, p=0.230200; practice chi-square=2.4000;
+  practice ANOVA F=12.0000
+Extra bank: U1 mean/median=7.0/7.0; grouped mean=1.833333; r=1.0
+Extra bank: Bayes posterior=0.161017; PMF E=1.10, Var=0.49; Poisson P(X<=1)=0.199148;
+  Normal upper tail=0.158655
+Extra bank: SE=2.00; chi-square GOF=5.0000, p=0.082085; proportion z=1.60, p=0.109599
+Extra bank: transport NWC/LCM/VAM=235; dummy supply=15; profit-max assignment=18
+All numerical assertions: PASS

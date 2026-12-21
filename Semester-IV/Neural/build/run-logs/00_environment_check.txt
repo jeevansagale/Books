@@ -1,0 +1,5 @@
+python=3.13.5 executable=/opt/pyvenv/bin/python
+numpy=2.3.5 pandas=2.2.3 scikit-learn=1.8.0
+torch=2.10.0+cpu cuda_available=False
+device=cpu (valid for small examples; GPU path not tested here)
+environment_check=PASS

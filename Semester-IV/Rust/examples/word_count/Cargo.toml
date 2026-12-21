@@ -1,0 +1,9 @@
+[package]
+name = "rust_std_toolbox"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A small std-only word counter for practicing Rust ownership, IO, paths, errors, and collections"
+license = "MIT"
+
+[dependencies]

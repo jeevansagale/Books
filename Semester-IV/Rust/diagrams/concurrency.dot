@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.40", ranksep="0.50", fontname="DejaVu Sans", label="THREADS: OWNERSHIP, SHARED STATE AND MESSAGES", labelloc=t, fontsize=17, fontcolor="#242925"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4E6DF", color="#B9533F", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#242925", margin="0.14,0.10"];
+  edge [color="#7A756D", penwidth=1.35, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9];
+  main [label="Main thread"];
+  t1 [label="Worker 1"];
+  t2 [label="Worker 2"];
+  t3 [label="Worker 3"];
+  chan [label="mpsc channel\nowned messages", fillcolor="#EAE9E1", color="#5E6C61"];
+  shared [label="Arc<Mutex<T>>\nshared ownership + exclusive lock", fillcolor="#F2EAD9", color="#B48B43"];
+  main -> t1 [label="spawn / move"];
+  main -> t2 [label="spawn / move"];
+  main -> t3 [label="spawn / move"];
+  t1 -> chan [label="send"];
+  t2 -> chan [label="send"];
+  t3 -> chan [label="send"];
+  chan -> main [label="receive"];
+  t1 -> shared [style=dashed, label="lock"];
+  t2 -> shared [style=dashed, label="lock"];
+  t3 -> shared [style=dashed, label="lock"];
+}

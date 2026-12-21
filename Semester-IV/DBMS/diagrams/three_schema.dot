@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.48", fontname="DejaVu Sans", label="THREE-SCHEMA ARCHITECTURE", labelloc=t, fontsize=18, fontcolor="#162B4D"];
+  node [shape=box, style="rounded,filled", color="#0F8B8D", penwidth=1.5, fontname="DejaVu Sans", fontsize=10, margin="0.16,0.10", fillcolor="#E8F5F4", fontcolor="#162B4D"];
+  edge [color="#54718C", penwidth=1.4, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9, fontcolor="#364A63"];
+  ext [label="EXTERNAL LEVEL\nViews for users / applications"];
+  con [label="CONCEPTUAL LEVEL\nGlobal logical schema: entities, relationships, constraints", fillcolor="#DCEAF6", color="#2B5A86"];
+  int [label="INTERNAL LEVEL\nFiles, pages, records, indexes, access paths"];
+  disk [label="PHYSICAL STORAGE\nData pages + index pages", fillcolor="#F2F4F7", color="#8A98A8"];
+  ext -> con [label="external-conceptual mapping"];
+  con -> int [label="conceptual-internal mapping"];
+  int -> disk [label="storage structures"];
+  physical [shape=note, label="Physical data independence\nChange storage without changing logical schema", fillcolor="#FFF5E6", color="#C17A19", fontcolor="#6B4711"];
+  logical [shape=note, label="Logical data independence\nChange logical schema while preserving user views", fillcolor="#FFF5E6", color="#C17A19", fontcolor="#6B4711"];
+  {rank=same; physical; int}
+  {rank=same; logical; con}
+  physical -> int [style=dashed, arrowhead=none, color="#C17A19"];
+  logical -> con [style=dashed, arrowhead=none, color="#C17A19"];
+}

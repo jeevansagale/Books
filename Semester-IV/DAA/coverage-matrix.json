@@ -1,0 +1,747 @@
+{
+  "subject": "Design and Analysis of Algorithms - BCE24PC07",
+  "scope_source": "User-supplied DAA prompt containing full BCE24PC07 syllabus, labs, course outcomes and references; supplementary Context_1 syllabus transcription",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "D01",
+      "title": "Algorithm analysis and input-size model",
+      "learning_objective": "Define an algorithmic input size and explain what is measured when analysing an algorithm.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "1. What algorithm analysis measures",
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "evidence": "Section '1. What algorithm analysis measures' appears on PDF page(s) 5; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D02",
+      "title": "Asymptotic notations: O, Omega and Theta",
+      "learning_objective": "State formal definitions and classify a function using asymptotic bounds.",
+      "depth": [
+        "explain",
+        "derive",
+        "practise"
+      ],
+      "section": "2. Asymptotic notation, bounds and growth",
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "evidence": "Section '2. Asymptotic notation, bounds and growth' appears on PDF page(s) 5; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D03",
+      "title": "Lower and upper bounds",
+      "learning_objective": "Distinguish lower, upper and tight asymptotic bounds with examples.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "2. Asymptotic notation, bounds and growth",
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "evidence": "Section '2. Asymptotic notation, bounds and growth' appears on PDF page(s) 5; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D04",
+      "title": "Best, worst and average cases",
+      "learning_objective": "Analyse best, worst and average input cases for representative algorithms.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "1. What algorithm analysis measures",
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "evidence": "Section '1. What algorithm analysis measures' appears on PDF page(s) 5; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D05",
+      "title": "Time-complexity classes and growth of functions",
+      "learning_objective": "Order common growth functions and analyse basic loops.",
+      "depth": [
+        "explain",
+        "derive",
+        "practise"
+      ],
+      "section": "2. Asymptotic notation, bounds and growth",
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "evidence": "Section '2. Asymptotic notation, bounds and growth' appears on PDF page(s) 5; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D06",
+      "title": "Recurrence formulation and Master Theorem",
+      "learning_objective": "Form recurrences and solve applicable divide-and-conquer recurrences using all Master Theorem cases.",
+      "depth": [
+        "explain",
+        "derive",
+        "practise"
+      ],
+      "section": "3. Recurrences and the Master Theorem",
+      "status": "covered",
+      "pdf_pages": [
+        7
+      ],
+      "evidence": "Section '3. Recurrences and the Master Theorem' appears on PDF page(s) 7; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D07",
+      "title": "P, NP, NP-Hard and NP-Complete",
+      "learning_objective": "Define decision-problem classes, certificates and polynomial reductions; distinguish NP-hard from NP-complete.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "4. P, NP, NP-Hard and NP-Complete",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Section '4. P, NP, NP-Hard and NP-Complete' appears on PDF page(s) 9; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D08",
+      "title": "Self-study: substitution method",
+      "learning_objective": "Prove recurrence bounds by induction with an appropriate guess and base case.",
+      "depth": [
+        "explain",
+        "derive",
+        "practise"
+      ],
+      "section": "3.4 Substitution method (self-study)",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Section '3.4 Substitution method (self-study)' appears on PDF page(s) 9; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D09",
+      "title": "Divide-and-conquer principle",
+      "learning_objective": "Explain divide, conquer and combine, including when the paradigm is suitable.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "5. Divide & Conquer paradigm",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section '5. Divide & Conquer paradigm' appears on PDF page(s) 11; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D10",
+      "title": "Divide-and-conquer control abstraction and time analysis",
+      "learning_objective": "Trace the generic control abstraction and derive its recurrence.",
+      "depth": [
+        "explain",
+        "derive"
+      ],
+      "section": "5. Divide & Conquer paradigm",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section '5. Divide & Conquer paradigm' appears on PDF page(s) 11; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D11",
+      "title": "Binary search",
+      "learning_objective": "Implement and trace binary search; state its sorted-input precondition and complexity.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "6. Binary Search",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "Section '6. Binary Search' appears on PDF page(s) 11; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D12",
+      "title": "Quick sort",
+      "learning_objective": "Explain partitioning, trace a partition, prove correctness and analyse best/average/worst cases.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "7. Quick Sort",
+      "status": "covered",
+      "pdf_pages": [
+        12
+      ],
+      "evidence": "Section '7. Quick Sort' appears on PDF page(s) 12; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D13",
+      "title": "Large-integer multiplication",
+      "learning_objective": "Derive and demonstrate Karatsuba multiplication and its recurrence.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "8. Integer multiplication and Merge Sort",
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "evidence": "Section '8. Integer multiplication and Merge Sort' appears on PDF page(s) 13; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D14",
+      "title": "Greedy method and knapsack",
+      "learning_objective": "Explain the greedy-choice idea and solve fractional knapsack by value density.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9. Greedy method and the Knapsack problem",
+      "status": "covered",
+      "pdf_pages": [
+        14
+      ],
+      "evidence": "Section '9. Greedy method and the Knapsack problem' appears on PDF page(s) 14; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D15",
+      "title": "Job sequencing with deadlines",
+      "learning_objective": "Schedule unit-time jobs to maximise profit subject to deadlines.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9.3 Job sequencing with deadlines",
+      "status": "covered",
+      "pdf_pages": [
+        15
+      ],
+      "evidence": "Section '9.3 Job sequencing with deadlines' appears on PDF page(s) 15; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D16",
+      "title": "Dijkstra single-source shortest path",
+      "learning_objective": "Compute shortest paths for non-negative edge weights and identify unreachable vertices.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "9.4 Dijkstra's single-source shortest path",
+      "status": "covered",
+      "pdf_pages": [
+        16
+      ],
+      "evidence": "Section '9.4 Dijkstra's single-source shortest path' appears on PDF page(s) 16; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D17",
+      "title": "Self-study: merge sort",
+      "learning_objective": "Explain merge sort, trace merging and analyse its recurrence.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "8.3 Merge Sort (self-study)",
+      "status": "covered",
+      "pdf_pages": [
+        14
+      ],
+      "evidence": "Section '8.3 Merge Sort (self-study)' appears on PDF page(s) 14; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D18",
+      "title": "Self-study: minimum spanning tree",
+      "learning_objective": "Compare Prim and Kruskal and explain the cut/cycle-property basis.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "10. Minimum Spanning Tree (self-study)",
+      "status": "covered",
+      "pdf_pages": [
+        17
+      ],
+      "evidence": "Section '10. Minimum Spanning Tree (self-study)' appears on PDF page(s) 17; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D19",
+      "title": "Dynamic programming principle",
+      "learning_objective": "Identify overlapping subproblems and optimal substructure; define state, recurrence and order.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "11. Dynamic Programming: core idea",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '11. Dynamic Programming: core idea' appears on PDF page(s) 18; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D20",
+      "title": "Bellman-Ford algorithm",
+      "learning_objective": "Relax all edges, compute shortest paths with negative edges and detect reachable negative cycles.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "12. Bellman-Ford algorithm",
+      "status": "covered",
+      "pdf_pages": [
+        18
+      ],
+      "evidence": "Section '12. Bellman-Ford algorithm' appears on PDF page(s) 18; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D21",
+      "title": "Floyd-Warshall all-pairs shortest paths",
+      "learning_objective": "Derive and apply the intermediate-vertex recurrence and identify negative cycles.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "13. Floyd-Warshall all-pairs shortest paths",
+      "status": "covered",
+      "pdf_pages": [
+        19
+      ],
+      "evidence": "Section '13. Floyd-Warshall all-pairs shortest paths' appears on PDF page(s) 19; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D22",
+      "title": "Binomial coefficients using DP",
+      "learning_objective": "Use Pascal recurrence and tabulation to compute binomial coefficients.",
+      "depth": [
+        "explain",
+        "derive",
+        "practise"
+      ],
+      "section": "14. Binomial coefficients",
+      "status": "covered",
+      "pdf_pages": [
+        19
+      ],
+      "evidence": "Section '14. Binomial coefficients' appears on PDF page(s) 19; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D23",
+      "title": "0/1 knapsack using DP",
+      "learning_objective": "Formulate the state recurrence, fill the table, recover selected items and explain pseudo-polynomial complexity.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "15. 0/1 Knapsack using DP",
+      "status": "covered",
+      "pdf_pages": [
+        20
+      ],
+      "evidence": "Section '15. 0/1 Knapsack using DP' appears on PDF page(s) 20; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D24",
+      "title": "Branch & Bound control strategies",
+      "learning_objective": "Distinguish FIFO, LIFO and least-cost live-node selection in a state-space tree.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "17.1 FIFO, LIFO and Least-Cost (LC) node selection",
+      "status": "covered",
+      "pdf_pages": [
+        22
+      ],
+      "evidence": "Section '17.1 FIFO, LIFO and Least-Cost (LC) node selection' appears on PDF page(s) 22; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D25",
+      "title": "0/1 knapsack using Branch & Bound",
+      "learning_objective": "Construct a valid optimistic bound and prune nodes without losing optimality.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "17.2 0/1 knapsack B&B upper bound",
+      "status": "covered",
+      "pdf_pages": [
+        22
+      ],
+      "evidence": "Section '17.2 0/1 knapsack B&B upper bound' appears on PDF page(s) 22; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D26",
+      "title": "Travelling Salesperson Problem using Branch & Bound",
+      "learning_objective": "Represent partial tours, derive a lower bound and search for an optimal tour.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "17.3 Travelling Salesperson Problem (TSP)",
+      "status": "covered",
+      "pdf_pages": [
+        22
+      ],
+      "evidence": "Section '17.3 Travelling Salesperson Problem (TSP)' appears on PDF page(s) 22; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D27",
+      "title": "Self-study: Optimal Binary Search Tree",
+      "learning_objective": "Use successful/unsuccessful search probabilities and dynamic programming to minimize expected search cost.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "16. Optimal Binary Search Tree (OBST) — self-study",
+      "status": "covered",
+      "pdf_pages": [
+        21
+      ],
+      "evidence": "Section '16. Optimal Binary Search Tree (OBST) — self-study' appears on PDF page(s) 21; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D28",
+      "title": "Self-study: Sum of Subsets using Branch & Bound",
+      "learning_objective": "Use a subset-sum state tree and valid feasibility/bound pruning.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "17.4 Sum of subsets using B&B — self-study",
+      "status": "covered",
+      "pdf_pages": [
+        23
+      ],
+      "evidence": "Section '17.4 Sum of subsets using B&B — self-study' appears on PDF page(s) 23; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D29",
+      "title": "Backtracking principle and control abstraction",
+      "learning_objective": "Explain incremental construction, promising tests, recursive choices and undo.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "18. Backtracking: principle and control abstraction",
+      "status": "covered",
+      "pdf_pages": [
+        24
+      ],
+      "evidence": "Section '18. Backtracking: principle and control abstraction' appears on PDF page(s) 24; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D30",
+      "title": "N-Queen problem",
+      "learning_objective": "Place one queen per row while enforcing column and diagonal constraints.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "19. N-Queen problem",
+      "status": "covered",
+      "pdf_pages": [
+        25
+      ],
+      "evidence": "Section '19. N-Queen problem' appears on PDF page(s) 25; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D31",
+      "title": "Graph coloring",
+      "learning_objective": "Assign at most m colors while ensuring adjacent vertices differ.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "20. Graph Coloring",
+      "status": "covered",
+      "pdf_pages": [
+        25
+      ],
+      "evidence": "Section '20. Graph Coloring' appears on PDF page(s) 25; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D32",
+      "title": "0/1 knapsack using backtracking",
+      "learning_objective": "Explore include/exclude choices and prune infeasible or non-promising prefixes.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "21. 0/1 Knapsack using Backtracking",
+      "status": "covered",
+      "pdf_pages": [
+        25
+      ],
+      "evidence": "Section '21. 0/1 Knapsack using Backtracking' appears on PDF page(s) 25; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D33",
+      "title": "Hamiltonian path and cycle",
+      "learning_objective": "Search for a vertex-simple path/cycle and test the closing-edge condition.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "22. Hamiltonian Path and Hamiltonian Cycle",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "Section '22. Hamiltonian Path and Hamiltonian Cycle' appears on PDF page(s) 26; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D34",
+      "title": "Sum of Subsets using backtracking",
+      "learning_objective": "Enumerate subsets satisfying a target sum with valid pruning assumptions.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "23. Sum of Subsets using Backtracking",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "Section '23. Sum of Subsets using Backtracking' appears on PDF page(s) 26; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D35",
+      "title": "Self-study: Knight's Tour",
+      "learning_objective": "Construct a knight move sequence that visits every board square exactly once.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "24. Knight's Tour — self-study",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "Section '24. Knight's Tour — self-study' appears on PDF page(s) 26; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA prompt, BCE24PC07 syllabus",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D36",
+      "title": "Lab 1: large-integer multiplication",
+      "learning_objective": "Implement, test and explain lab 1: large-integer multiplication using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 1 — Multiply two 15+ digit numbers",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        27
+      ],
+      "evidence": "Section 'Lab 1 — Multiply two 15+ digit numbers' appears on PDF page(s) 3, 27; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D37",
+      "title": "Lab 2: job sequencing with deadlines",
+      "learning_objective": "Implement, test and explain lab 2: job sequencing with deadlines using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 2 — Job sequencing with deadlines",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        28
+      ],
+      "evidence": "Section 'Lab 2 — Job sequencing with deadlines' appears on PDF page(s) 3, 28; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D38",
+      "title": "Lab 3: Dijkstra on a 15+ room dungeon",
+      "learning_objective": "Implement, test and explain lab 3: dijkstra on a 15+ room dungeon using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 3 — Dijkstra on a 15+ room dungeon",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        28
+      ],
+      "evidence": "Section 'Lab 3 — Dijkstra on a 15+ room dungeon' appears on PDF page(s) 3, 28; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D39",
+      "title": "Lab 4: Floyd-Warshall phone-line problem",
+      "learning_objective": "Implement, test and explain lab 4: floyd-warshall phone-line problem using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 4 — Floyd-Warshall phone-line problem",
+      "status": "covered",
+      "pdf_pages": [
+        28
+      ],
+      "evidence": "Section 'Lab 4 — Floyd-Warshall phone-line problem' appears on PDF page(s) 28; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D40",
+      "title": "Lab 5: Branch & Bound 0/1 knapsack",
+      "learning_objective": "Implement, test and explain lab 5: branch & bound 0/1 knapsack using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 5 — Branch & Bound 0/1 knapsack",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        28
+      ],
+      "evidence": "Section 'Lab 5 — Branch & Bound 0/1 knapsack' appears on PDF page(s) 3, 28; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D41",
+      "title": "Lab 6: Knight's Tour",
+      "learning_objective": "Implement, test and explain lab 6: knight's tour using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 6 — Knight's Tour",
+      "status": "covered",
+      "pdf_pages": [
+        4,
+        27,
+        29
+      ],
+      "evidence": "Section 'Lab 6 — Knight's Tour' appears on PDF page(s) 4, 27, 29; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    },
+    {
+      "id": "D42",
+      "title": "Lab 7: Hamiltonian path and cycle",
+      "learning_objective": "Implement, test and explain lab 7: hamiltonian path and cycle using the supplied C++17 practical program.",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Lab 7 — Hamiltonian path and cycle",
+      "status": "covered",
+      "pdf_pages": [
+        4,
+        29
+      ],
+      "evidence": "Section 'Lab 7 — Hamiltonian path and cycle' appears on PDF page(s) 4, 29; the section provides the mapped concept, worked explanation, algorithm/table or practical evidence as applicable.",
+      "source": "DAA lab list in BCE24PC07 prompt",
+      "notes": "Page mapping generated from rendered PDF text; visually inspected during page QA."
+    }
+  ]
+}

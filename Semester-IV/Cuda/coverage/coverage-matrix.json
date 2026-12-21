@@ -1,0 +1,631 @@
+{
+  "subject": "CUDA GPU Programming — from vector addition to optimized kernels",
+  "scope_source": "User-uploaded 1_GPU_Programming_prompt.md: learner baseline, Modules 0–9, Always include, RESOURCES, HOW YOU MUST TEACH ME; technical claims verified against cited NVIDIA/Arch/ROCm/Khronos documentation.",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "CUDA-00-BASE",
+      "title": "Starting baseline: existing vector-add kernel and C/C++ prerequisites",
+      "learning_objective": "Explain the host/device split and identify which parts of a prior vector-add implementation are already understood.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Orientation; Module 0; Module 1 vector-add refresher",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "evidence": "Vector-add baseline and prerequisites are acknowledged as prior knowledge; the guide revisits the kernel and then uses image inversion as the next worked pattern.",
+      "source": "User-uploaded 1_GPU_Programming_prompt.md — My level / Start now",
+      "notes": "Learner already completed vector addition; guide treats it as prior knowledge, not a beginner reset.",
+      "original_requirement": "Starting context: “Done: a vector addition program on the GPU (I get the basic gist: kernel, threads, copy to/from device). Knows C/C++ well (OpenGL/raylib, DSA). Linux: Arch.”"
+    },
+    {
+      "id": "CUDA-00-SETUP",
+      "title": "Arch Linux setup: driver, CUDA Toolkit, NVCC, device tools and profilers",
+      "learning_objective": "Verify driver and compiler separately, inspect the target architecture and identify optional profiling/debugging tools without unnecessarily changing a working driver.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "section": "Module 0 — Verify the CUDA environment",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": "Arch-specific verification commands, driver/toolkit distinction, sm_120 architecture check, CMake/hello-kernel workflow, output interpretation and module recap.",
+      "source": "User-uploaded 1_GPU_Programming_prompt.md — Module 0; NVIDIA CUDA 13.5 release notes; Arch package database",
+      "notes": "Arch commands and RTX 5050 CC 12.0 target are contextualized from historical user-provided system details; verify live package/driver/NVCC versions on the target machine. CUDA compile/run is pending because the build host lacked NVCC/GPU.",
+      "original_requirement": "Module 0 — Setup (Arch): drivers, CUDA toolkit/ROCm install via pacman, nvcc/hipcc, nvidia-smi, profilers (Nsight, rocprof); mini-project: hello kernel."
+    },
+    {
+      "id": "CUDA-01-SIMT",
+      "title": "SIMT, thread, block, grid, warp and SM execution model",
+      "learning_objective": "Explain how a kernel launch creates a grid, how blocks contain threads, how warps execute and how blocks are scheduled on SMs.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — SIMT execution model",
+      "status": "covered",
+      "pdf_pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "evidence": "Grid/block/warp/thread hierarchy, SM scheduling, warp divergence, launch configuration, occupancy, synchronization and image-inversion kernel.",
+      "source": "User-uploaded prompt — Module 1; NVIDIA CUDA C++ Programming Guide 13.5, Programming Model",
+      "notes": "Includes NVIDIA 32-lane warp model.",
+      "original_requirement": "Module 1 — Execution model: SIMT, thread/block/grid, warps, indexing 1D/2D/3D, launch config, occupancy basics; mini-project: revisit vector add and 2D image invert."
+    },
+    {
+      "id": "CUDA-01-INDEX",
+      "title": "1D, 2D and 3D indexing and bounds-safe launch geometry",
+      "learning_objective": "Calculate global indices for one-dimensional arrays and two-dimensional images, including row-major offsets and partial edge blocks.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — 1D / 2D indexing and image inversion",
+      "status": "covered",
+      "pdf_pages": [
+        10,
+        11,
+        12,
+        33,
+        34
+      ],
+      "evidence": "1D and row-major 2D formulas with a computed 640×480 RGB trace, bounds checks, image inversion and 3D grid/index reference.",
+      "source": "User-uploaded prompt — Module 1; NVIDIA CUDA C++ Programming Guide 13.5, Writing SIMT Kernels",
+      "notes": "3D launch dimensions are covered in the API/geometry description; no separate 3D mini-project is required by the prompt.",
+      "original_requirement": "Module 1 — indexing 1D/2D/3D and launch configuration."
+    },
+    {
+      "id": "CUDA-01-LAUNCH",
+      "title": "Launch configuration, occupancy, synchronization and warp divergence",
+      "learning_objective": "Choose an initial block/grid shape, explain occupancy and latency hiding, and identify when block-wide barriers are safe.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — launch configuration and synchronization; Module 5 — performance engineering",
+      "status": "covered",
+      "pdf_pages": [
+        11,
+        12,
+        22,
+        23
+      ],
+      "evidence": "Launch-shape and resource constraints, block-wide synchronization rules, divergence, occupancy and profiler-based diagnosis.",
+      "source": "User-uploaded prompt — Module 1 and Module 5; NVIDIA Best Practices Guide 13.5",
+      "notes": "Occupancy is taught as a diagnostic, not an optimization target by itself.",
+      "original_requirement": "Module 1 — launch config and occupancy basics; Module 5 — occupancy, warp divergence and latency hiding."
+    },
+    {
+      "id": "CUDA-02-MEMORY",
+      "title": "Global, shared, constant, local and register memory spaces",
+      "learning_objective": "Choose a CUDA memory space based on scope, lifetime, ownership and access pattern; distinguish local address space from physical on-chip storage.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 2 — CUDA memory model",
+      "status": "covered",
+      "pdf_pages": [
+        13,
+        14,
+        15
+      ],
+      "evidence": "Memory spaces and scope/lifetime table; distinction between local address space and physical on-chip storage; L1/L2 context.",
+      "source": "User-uploaded prompt — Module 2; NVIDIA CUDA C++ Best Practices Guide 13.5",
+      "notes": "Texture/read-only path, L1 and L2 are added as supporting context.",
+      "original_requirement": "Module 2 — Memory model: global, shared, constant, registers, local."
+    },
+    {
+      "id": "CUDA-02-COALESCE",
+      "title": "Global-memory coalescing",
+      "learning_objective": "Compare contiguous and strided warp accesses and predict which mapping uses memory transactions more efficiently.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 2 — global-memory coalescing",
+      "status": "covered",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "evidence": "Lane-address patterns, contiguous versus strided access, transpose mapping and transaction caveats.",
+      "source": "User-uploaded prompt — Module 2; NVIDIA CUDA C++ Best Practices Guide 13.5",
+      "notes": "Transaction counts are not fixed because alignment, access width and cache state matter.",
+      "original_requirement": "Module 2 — Memory model: coalescing."
+    },
+    {
+      "id": "CUDA-02-SHARED",
+      "title": "Shared memory, bank conflicts, pinned memory and unified memory",
+      "learning_objective": "Explain block-local shared memory and bank conflicts; justify padding for a transpose; distinguish pinned host memory from managed memory.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 2 — shared memory, bank conflicts, pinned and managed memory",
+      "status": "covered",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "evidence": "Shared-memory banks, 32×33 padding rationale, transpose example, pinned/page-locked versus managed memory and synchronization.",
+      "source": "User-uploaded prompt — Module 2; NVIDIA CUDA Best Practices Guide 13.5; CUDA Programming Guide 13.5",
+      "notes": "Memory optimization claims are workload- and architecture-dependent.",
+      "original_requirement": "Module 2 — bank conflicts, pinned memory and unified memory; mini-project: matrix transpose (naive vs shared)."
+    },
+    {
+      "id": "CUDA-03-MAP",
+      "title": "Map / element-wise transform pattern",
+      "learning_objective": "Recognize independent per-element work and map an output index to one thread without cross-thread synchronization.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — core parallel patterns; Modules 1–2 examples",
+      "status": "covered",
+      "pdf_pages": [
+        10,
+        12,
+        16
+      ],
+      "evidence": "One-thread-per-element mapping is demonstrated by vector addition and image inversion, then classified in the core-pattern table.",
+      "source": "User-uploaded prompt — Module 3; examples/01_vector_add.cu and 02_image_invert.cu",
+      "notes": "Map is demonstrated through the existing vector-add baseline and image transformation.",
+      "original_requirement": "Module 3 — core patterns: map."
+    },
+    {
+      "id": "CUDA-03-REDUCE",
+      "title": "Parallel reduction",
+      "learning_objective": "Trace a tree reduction, explain shared-memory synchronization and distinguish a block reduction from a device-wide multi-stage reduction.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — reduction",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "evidence": "Reduction tree, block partial sums, CPU final aggregation caveat, sample CUDA code and CUB production alternative.",
+      "source": "User-uploaded prompt — Module 3; NVIDIA CUDA documentation; examples/04_reduce_sum.cu",
+      "notes": "Sample performs block stage on GPU and final partial aggregation on CPU for clarity.",
+      "original_requirement": "Module 3 — core patterns: reduction; mini-project: parallel sum."
+    },
+    {
+      "id": "CUDA-03-SCAN",
+      "title": "Scan / prefix sum",
+      "learning_objective": "Differentiate inclusive and exclusive scan and trace a one-block Hillis–Steele scan with its synchronization requirements.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — scan / prefix sum",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "evidence": "Inclusive/exclusive definitions, worked trace, one-block Hillis–Steele sample and scalable CUB guidance.",
+      "source": "User-uploaded prompt — Module 3; examples/05_block_scan.cu",
+      "notes": "The example is deliberately limited to one block; scalable scan is delegated to CUB/Thrust.",
+      "original_requirement": "Module 3 — core patterns: scan (prefix sum)."
+    },
+    {
+      "id": "CUDA-03-HIST",
+      "title": "Histogram and atomic updates",
+      "learning_objective": "Explain the race in non-atomic shared updates, apply atomicAdd and compare global atomics with block-local aggregation.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — histogram and atomics",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "evidence": "Atomic update correctness, contention trade-off, histogram example and privatized/local aggregation idea.",
+      "source": "User-uploaded prompt — Module 3; examples/06_histogram.cu",
+      "notes": "Atomic correctness does not imply contention-free performance.",
+      "original_requirement": "Module 3 — core patterns: histogram and atomics; mini-project: histogram."
+    },
+    {
+      "id": "CUDA-03-STENCIL",
+      "title": "Stencil and neighborhood computation",
+      "learning_objective": "Trace a three-point stencil, define boundary conditions and identify when shared-memory halo tiling might help.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — stencil",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "evidence": "Neighbourhood/stencil definition, boundary handling, 1D example and exercise.",
+      "source": "User-uploaded prompt — Module 3; examples/07_stencil_1d.cu",
+      "notes": "First implementation is intentionally a simple global-memory baseline.",
+      "original_requirement": "Module 3 — core patterns: stencil."
+    },
+    {
+      "id": "CUDA-04-GEMM",
+      "title": "Naive matrix multiplication and tiled GEMM",
+      "learning_objective": "Derive C=AB indexing, trace a small product and explain how a shared-memory tile reduces repeated global-memory loads.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 4 — matrix multiplication and tiled GEMM",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "evidence": "Naive and tiled kernels, launch/data reuse, barriers, tail masks and an independently computed 2×2 GEMM trace.",
+      "source": "User-uploaded prompt — Module 4; NVIDIA CUDA Programming Guide; Simon Boehm resource",
+      "notes": "The supplied tiled code uses one output accumulator per thread; register blocking is taught as next stage.",
+      "original_requirement": "Module 4 — Matrix multiply: naive → tiled; mini-project: GEMM and compare cuBLAS."
+    },
+    {
+      "id": "CUDA-04-REGISTER",
+      "title": "Register blocking, arithmetic intensity and Roofline model",
+      "learning_objective": "Explain per-thread register reuse, compute idealized GEMM arithmetic intensity and distinguish compute-bound from bandwidth-bound behavior.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 4 — register blocking; arithmetic intensity and Roofline",
+      "status": "covered",
+      "pdf_pages": [
+        19,
+        20
+      ],
+      "evidence": "Per-thread accumulators, resource trade-offs, minimum-traffic arithmetic-intensity derivation, Roofline interpretation and profiling exercise.",
+      "source": "User-uploaded prompt — Module 4; NVIDIA Nsight Compute Profiling Guide 13.5",
+      "notes": "Roofline is a bound/model, not a measured performance claim.",
+      "original_requirement": "Module 4 — register blocking; Roofline model and arithmetic intensity."
+    },
+    {
+      "id": "CUDA-05-TIMING",
+      "title": "CPU vs GPU timing: warm-up, synchronization, CUDA events and end-to-end time",
+      "learning_objective": "Design a fair benchmark that separates CPU compute, GPU kernel-only and transfer-inclusive end-to-end timing and reports robust samples.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 5 — correct benchmarking; examples/01_vector_add.cu",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "evidence": "Separate CPU compute-only, GPU kernel-only, end-to-end and application timings; warm-up, CUDA events, synchronization, medians and repeated runs.",
+      "source": "User-uploaded prompt — Always include; NVIDIA CUDA Runtime Event API; examples/01_vector_add.cu",
+      "notes": "No speedups or timings are claimed without GPU execution. CUDA-specific examples are not compiled/executed in this build environment; the guide marks them accordingly. CPU reference mathematics is tested separately.",
+      "original_requirement": "Always include — CPU vs GPU timing comparison and correct benchmarking method (warm-up, sync, events)."
+    },
+    {
+      "id": "CUDA-05-PROFILE",
+      "title": "Profiling workflow: Nsight Systems and Nsight Compute",
+      "learning_objective": "Use the application timeline first, choose a dominant kernel and then inspect kernel-level memory, compute, occupancy and instruction metrics.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 5 — profile before changing code; profiling commands",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "evidence": "Nsight Systems first for app timeline, then Nsight Compute for kernel-level analysis; command examples and metric interpretation.",
+      "source": "User-uploaded prompt — Module 5; NVIDIA Nsight Systems and Nsight Compute documentation",
+      "notes": "Tool command options can vary by installed release; guide flags are a starter invocation. CUDA-specific examples are not compiled/executed in this build environment; the guide marks them accordingly. CPU reference mathematics is tested separately.",
+      "original_requirement": "Module 5 — profiling workflow with Nsight and rocprof."
+    },
+    {
+      "id": "CUDA-05-OPT",
+      "title": "Warp divergence, occupancy, latency hiding, streams, asynchronous copies and events",
+      "learning_objective": "Identify common performance limiters and explain when streams, pinned memory, asynchronous copies and events are useful.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 5 — optimization levers and streams",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "evidence": "Bottleneck table, occupancy/latency hiding, streams, pinned memory and `cudaMemcpyAsync`; overlap limitations are explicitly stated.",
+      "source": "User-uploaded prompt — Module 5; NVIDIA CUDA Programming Guide and Best Practices Guide 13.5",
+      "notes": "The one-stream code demonstrates ordering/timing, not proof of copy/compute overlap. CUDA-specific examples are not compiled/executed in this build environment; the guide marks them accordingly. CPU reference mathematics is tested separately.",
+      "original_requirement": "Module 5 — warp divergence, occupancy, latency hiding, streams, async copy and events."
+    },
+    {
+      "id": "CUDA-06-SHUFFLE",
+      "title": "Warp shuffles and warp-level algorithms",
+      "learning_objective": "Explain register exchange between active lanes and trace a full-warp reduction with an explicit participation-mask precondition.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 6 — warp-level primitives",
+      "status": "covered",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "evidence": "Annotated shuffle-down reduction and participation-mask/full-warp preconditions.",
+      "source": "User-uploaded prompt — Module 6; NVIDIA CUDA Programming Guide 13.5 device-callable APIs",
+      "notes": "Example assumes block size is a multiple of 32 and all warp lanes participate.",
+      "original_requirement": "Module 6 — warp shuffles."
+    },
+    {
+      "id": "CUDA-06-GROUPS",
+      "title": "Cooperative Groups",
+      "learning_objective": "Use a group handle to make synchronization scope explicit and identify collective participation requirements.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 6 — Cooperative Groups",
+      "status": "covered",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "evidence": "Thread-block and tiled-warp group handles, collective reduction and participation/synchronization caveats.",
+      "source": "User-uploaded prompt — Module 6; NVIDIA CUDA Programming Guide 13.5 Cooperative Groups",
+      "notes": "Illustrative snippet is marked not compiled.",
+      "original_requirement": "Module 6 — Cooperative Groups."
+    },
+    {
+      "id": "CUDA-06-TENSOR",
+      "title": "Tensor Cores overview and precision choices",
+      "learning_objective": "Explain matrix multiply-accumulate tile execution, compare supported input formats and evaluate throughput versus numerical error.",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "section": "Module 6 — Tensor Cores",
+      "status": "covered",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "evidence": "MMA tile model, architecture-supported input format overview and precision/error trade-offs.",
+      "source": "User-uploaded prompt — Module 6; NVIDIA CUDA Programming Guide 13.5 compute capabilities",
+      "notes": "Supported formats do not imply identical tile shapes or performance for every GPU/library path.",
+      "original_requirement": "Module 6 — Tensor Cores overview."
+    },
+    {
+      "id": "CUDA-06-GRAPHS",
+      "title": "CUDA Graphs",
+      "learning_objective": "Describe a captured operation DAG and its define/capture, instantiate and replay lifecycle; identify when it reduces launch overhead.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 6 — CUDA Graphs",
+      "status": "covered",
+      "pdf_pages": [
+        26,
+        27
+      ],
+      "evidence": "Graph DAG model and define/capture → instantiate → launch lifecycle; launch overhead caveat.",
+      "source": "User-uploaded prompt — Module 6; NVIDIA CUDA Programming Guide 13.5 CUDA Graphs",
+      "notes": "Graph replay does not inherently speed up kernel instructions.",
+      "original_requirement": "Module 6 — CUDA graphs."
+    },
+    {
+      "id": "CUDA-06-MULTIGPU",
+      "title": "Multi-GPU basics",
+      "learning_objective": "Explain device selection, work partitioning and topology-dependent peer access; identify the single-GPU limitation of the local lab.",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "section": "Module 6 — Multi-GPU basics",
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "evidence": "Device selection, partitioning, peer access APIs and explicit single-GPU environment limitation.",
+      "source": "User-uploaded prompt — Module 6; NVIDIA CUDA Programming Guide 13.5 Multi-GPU Systems",
+      "notes": "No multi-GPU execution environment is available or claimed. CUDA-specific examples are not compiled/executed in this build environment; the guide marks them accordingly. CPU reference mathematics is tested separately.",
+      "original_requirement": "Module 6 — multi-GPU basics."
+    },
+    {
+      "id": "CUDA-07-LIBS",
+      "title": "Thrust, CUB, cuBLAS, cuDNN, Triton and PyTorch custom operators",
+      "learning_objective": "Choose an existing CUDA library or custom-kernel route based on correctness, workload fit and measured need.",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "section": "Module 7 — CUDA libraries and ecosystem",
+      "status": "covered",
+      "pdf_pages": [
+        28
+      ],
+      "evidence": "Library role/comparison table and selection guidance; custom-kernel versus library baseline mini-project.",
+      "source": "User-uploaded prompt — Module 7; official CUDA libraries and ecosystem references",
+      "notes": "Triton and PyTorch custom ops are enrichment beyond the CUDA C++ core.",
+      "original_requirement": "Module 7 — Thrust, cuBLAS, cuDNN, CUB; Triton / PyTorch custom ops overview."
+    },
+    {
+      "id": "CUDA-08-GRAPHICS",
+      "title": "OpenGL/Vulkan compute shaders and CUDA–OpenGL interoperability",
+      "learning_objective": "Map thread/workgroup concepts across APIs, describe interop resource lifecycle and identify required memory/API ordering.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 8 — graphics bridge",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30,
+        31
+      ],
+      "evidence": "Compute invocation/workgroup model, CUDA–OpenGL register/map/access/unmap lifecycle, portability map and graphics-linked particle project.",
+      "source": "User-uploaded prompt — Module 8; Khronos OpenGL/GLSL/Vulkan specs; NVIDIA graphics interop docs",
+      "notes": "GLSL/Vulkan snippets are illustrative and not compiled by this CUDA build. CUDA-specific examples are not compiled/executed in this build environment; the guide marks them accordingly. CPU reference mathematics is tested separately.",
+      "original_requirement": "Module 8 — compute shaders in OpenGL/Vulkan and CUDA–GL interop; mini-project: GPU particle system."
+    },
+    {
+      "id": "CUDA-09-CAPSTONE",
+      "title": "Capstone: N-body, ray tracing, Game of Life, image processing, tiny NN inference or Mandelbrot",
+      "learning_objective": "Select and scope a GPU project with acceptance criteria for correctness, profiling, benchmarking and reproducible portfolio documentation.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 9 — capstone and portfolio delivery",
+      "status": "covered",
+      "pdf_pages": [
+        32,
+        33
+      ],
+      "evidence": "Capstone options, scope and acceptance criteria, correctness/benchmarking/profiling and portfolio repository guidance.",
+      "source": "User-uploaded prompt — Module 9",
+      "notes": "Image-processing is suggested as a natural starting path, not a mandatory choice.",
+      "original_requirement": "Module 9 — choose N-body, ray tracer, Game of Life, image blur/Sobel, tiny NN inference or Mandelbrot; benchmark vs CPU and write README with graphs."
+    },
+    {
+      "id": "CUDA-ALL-ERRORS",
+      "title": "CUDA errors, resource cleanup, cuda-gdb and Compute Sanitizer",
+      "learning_objective": "Check Runtime API calls and launches, explain asynchronous error reporting and select Compute Sanitizer tools for memory and synchronization hazards.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference",
+        "practise"
+      ],
+      "section": "Debugging, errors and API reference",
+      "status": "covered",
+      "pdf_pages": [
+        33,
+        34,
+        35
+      ],
+      "evidence": "CUDA_CHECK/launch-check patterns, asynchronous error handling, resource cleanup, cuda-gdb and Compute Sanitizer command table.",
+      "source": "User-uploaded prompt — Always include; NVIDIA Compute Sanitizer and CUDA Runtime docs",
+      "notes": "CUDA tools are not installed in document-build environment. CUDA-specific examples are not compiled/executed in this build environment; the guide marks them accordingly. CPU reference mathematics is tested separately.",
+      "original_requirement": "Always include — error checking macros, memory-leak habits, cuda-gdb and Compute Sanitizer."
+    },
+    {
+      "id": "CUDA-ALL-MENTAL-MODEL",
+      "title": "Reusable GPU hardware mental-model diagram",
+      "learning_objective": "Use one consistent model of host/device, SMs, warp schedulers, registers, shared memory and global memory to reason about execution and profiling.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Modules 0, 2 and 5 — hardware/memory diagrams",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        13,
+        21
+      ],
+      "evidence": "Same host/interconnect/device/SM model is introduced, decomposed into memory spaces, then reused during profiling.",
+      "source": "User-uploaded prompt — Always include; NVIDIA CUDA Programming Guide 13.5",
+      "notes": "Same hardware mental model is deliberately reused at the profiling stage.",
+      "original_requirement": "Always include — reusable hardware mental model showing SMs, warps and memory levels."
+    },
+    {
+      "id": "CUDA-ALL-MODULE-END",
+      "title": "Each module ends with a mini-project, five interview questions and a cheat table",
+      "learning_objective": "Use the module recap to test recall and demonstrate practical understanding after each learning unit.",
+      "depth": [
+        "reference",
+        "practise"
+      ],
+      "section": "Modules 0–9 recaps",
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        8,
+        12,
+        15,
+        17,
+        20,
+        24,
+        27,
+        28,
+        31,
+        33
+      ],
+      "evidence": "Module recaps for Modules 0–9 include mini-project acceptance, compact cheat tables and five interview-style questions.",
+      "source": "User-uploaded prompt — Always include / HOW YOU MUST TEACH ME",
+      "notes": "Question sets are revision prompts; no student completion is inferred.",
+      "original_requirement": "Always include — at each module end: five interview questions and a cheat table; every topic has exercise/check and each module has a mini-project with acceptance criteria."
+    }
+  ],
+  "status_summary": {
+    "total": 29,
+    "covered": 29,
+    "partial": 0,
+    "not_covered": 0,
+    "excluded": 0,
+    "cuda_execution": "not compiled or executed in this build environment",
+    "cpu_reference_verification": "passed"
+  }
+}

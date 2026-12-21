@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.22", nodesep="0.24", ranksep="0.35", splines=polyline, fontname="Inter", label="WEB REQUEST FLOW AND TRUST BOUNDARIES", labelloc=t, fontsize=17, fontcolor="#28342e"];
+  node [shape=box, style="rounded,filled", fillcolor="#e8eee9", color="#4e685f", penwidth=1.35, fontname="Inter", fontsize=10.5, fontcolor="#232725", margin="0.18,0.10", width=4.8];
+  edge [color="#66776e", penwidth=1.35, arrowsize=0.75, fontname="Inter", fontsize=9.4, fontcolor="#46564d"];
+  browser [label="BROWSER\nUntrusted inputs + cookies"];
+  proxy [label="BURP PROXY (AUTHORIZED LAB)\nObserve / intercept / replay the request", fillcolor="#f3eedf", color="#a9823f"];
+  app [label="WEB APPLICATION\nValidate input  ·  Authenticate  ·  Authorize"];
+  db [label="DATA / STORAGE\nParameterized operations  ·  Least privilege", fillcolor="#e7edf2", color="#526b7f"];
+  browser -> proxy [label="HTTP request"];
+  proxy -> app [label="modified test request"];
+  app -> db [label="validated query"];
+  db -> app [label="data result"];
+  app -> proxy [label="HTTP response", constraint=false, style=dashed];
+  proxy -> browser [label="response", constraint=false, style=dashed];
+}

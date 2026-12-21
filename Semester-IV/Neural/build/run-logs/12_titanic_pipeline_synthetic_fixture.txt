@@ -1,0 +1,8 @@
+                 model    f1  recall  accuracy  roc_auc
+              logistic 0.622   0.636     0.646    0.664
+        numpy_logistic 0.622   0.636     0.646    0.668
+         random_forest 0.500   0.455     0.583    0.607
+hist_gradient_boosting 0.439   0.409     0.521    0.491
+selected_by_validation_f1=logistic
+internal_holdout: accuracy=0.688 F1=0.706 ROC-AUC=0.815
+titanic_pipeline=PASS

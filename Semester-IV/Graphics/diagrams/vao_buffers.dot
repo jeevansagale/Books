@@ -1,0 +1,15 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.25", nodesep="0.35", ranksep="0.38", fontname="Lato", label="VAO DESCRIBES HOW BUFFER DATA FEEDS VERTEX ATTRIBUTES", labelloc=t, fontsize=20, fontcolor="#24282b"];
+ node [shape=box, style="rounded,filled", color="#147f83", penwidth=1.4, fillcolor="#e5f1ef", fontname="Lato", fontsize=14, fontcolor="#24282b", margin="0.13,0.09"];
+ edge [color="#68757a", penwidth=1.3, arrowsize=0.75, fontname="Lato", fontsize=14, fontcolor="#51595d"];
+ vao [label="VAO: vertex input state\nattribute formats + strides + offsets\nreferences enabled vertex buffers", fillcolor="#f7e9e1", color="#b94f30"];
+ vbo [label="VBO: vertex attribute bytes\nposition / normal / UV / color"];
+ ebo [label="EBO: index bytes\nwhich vertices form primitives"];
+ shader [label="Vertex shader inputs\nlayout(location = 0) in vec3 aPos;\nlayout(location = 1) in vec2 aUV;"];
+ draw [label="glDrawElements(...)\nfetch indices -> fetch attributes"];
+ vao -> vbo [label="attribute bindings"];
+ vao -> ebo [label="element buffer binding"];
+ vbo -> draw;
+ ebo -> draw;
+ draw -> shader [label="per-vertex values"];
+}

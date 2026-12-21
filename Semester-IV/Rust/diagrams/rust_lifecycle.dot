@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.55", fontname="DejaVu Sans", label="OWNERSHIP: ONE OWNER, MOVE TRANSFERS IT", labelloc=t, fontsize=17, fontcolor="#242925"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4E6DF", color="#B9533F", penwidth=1.5, fontname="DejaVu Sans", fontsize=10, fontcolor="#242925", margin="0.16,0.12"];
+  edge [color="#7A756D", penwidth=1.5, arrowsize=0.8, fontname="DejaVu Sans", fontsize=9, fontcolor="#4A4D49"];
+  a [label="s1: String\nowner of heap buffer"];
+  b [label="Heap allocation\n\"rust\"", fillcolor="#F2EAD9", color="#B48B43"];
+  c [label="s2: String\nnew owner after move"];
+  dead [label="s1 no longer usable\nafter move", fillcolor="#F3E1DD", color="#9C4938"];
+  a -> b [label="owns"];
+  a -> c [label="move", style=dashed];
+  c -> b [label="owns same allocation"];
+  a -> dead [color="#9C4938", style=dotted];
+}

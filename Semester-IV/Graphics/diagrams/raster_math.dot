@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.25", nodesep="0.35", ranksep="0.35", fontname="Lato", label="TRIANGLE RASTERIZATION: SCREEN-SPACE BARYCENTRIC WEIGHTS", labelloc=t, fontsize=17, fontcolor="#24282b"];
+ node [shape=ellipse, style="filled", fillcolor="#f7e9e1", color="#b94f30", penwidth=1.6, fontname="Lato", fontsize=16, fontcolor="#24282b", width=0.7, height=0.55];
+ edge [color="#68757a", penwidth=1.5];
+ A [label="A\n(0,0)"];
+ B [label="B\n(1,0)"];
+ C [label="C\n(0,1)"];
+ P [label="P\n(α,β,γ)", fillcolor="#e5f1ef", color="#147f83"];
+ A -> B [dir=none]; B -> C [dir=none]; C -> A [dir=none];
+ A -> P [style=dashed]; B -> P [style=dashed]; C -> P [style=dashed];
+}

@@ -1,0 +1,13 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.3",ranksep="0.45",fontname="DejaVu Sans",label="INFORMATION SYSTEMS BY ORGANIZATIONAL SUPPORT",labelloc=t,fontsize=18,fontcolor="#162B4D"];
+ node [shape=box,style="rounded,filled",fillcolor="#E8F5F4",color="#0F8B8D",penwidth=1.4,fontname="DejaVu Sans",fontsize=10,fontcolor="#162B4D",margin="0.14,0.10"];
+ edge [color="#54718C",penwidth=1.3,arrowsize=0.75,fontname="DejaVu Sans",fontsize=9,fontcolor="#364A63"];
+ O [label="ORGANIZATIONAL INFORMATION SYSTEMS",fillcolor="#162B4D",fontcolor="white",color="#162B4D"];
+ T [label="TPS\nTransaction Processing\nOperational / frontline"];
+ M [label="MIS\nRoutine managerial reports\nMiddle management"];
+ D [label="DSS\nInteractive analysis / models\nSemi-structured decisions"];
+ E [label="EIS / ESS\nExecutive dashboards\nStrategic decisions"];
+ K [label="Knowledge / Office systems\nKMS, OAS, collaboration"];
+ O -> T; T -> M [label="summarized data"]; M -> D [label="analysis input"]; D -> E [label="decision insight"];
+ O -> K [style=dashed,label="supports all levels"];
+}

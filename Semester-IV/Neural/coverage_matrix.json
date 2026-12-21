@@ -1,0 +1,1185 @@
+{
+  "subject": "Neural Networks & Machine Learning - practical roadmap Modules 0-9",
+  "scope_source": "Original user-uploaded prompt: original_prompt.md (uploaded file 4_NeuralNetworks_ML_prompt.md). Regression is treated as completed prerequisite; this is not the university Neural Network & Fuzzy Logic syllabus.",
+  "pdf": "NNML_Study_Guide.pdf",
+  "version": "2.0",
+  "topics": [
+    {
+      "id": "M0.1",
+      "title": "Arch Linux Python environment: venv and uv",
+      "learning_objective": "Create an isolated Python project environment on Arch and explain why dependencies should not be installed into system Python.",
+      "section": "Module 0.1",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Arch-oriented venv and uv command sequences; system-Python isolation note; setup verification instructions."
+    },
+    {
+      "id": "M0.2",
+      "title": "Jupyter, NumPy, pandas, Matplotlib and scikit-learn stack",
+      "learning_objective": "Install and inspect the core scientific Python stack and verify imported package versions.",
+      "section": "Modules 0.1-0.2",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        5
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Environment-check script reports Python, NumPy, pandas, scikit-learn and PyTorch runtime versions."
+    },
+    {
+      "id": "M0.3",
+      "title": "PyTorch CPU, NVIDIA CUDA and AMD ROCm backends",
+      "learning_objective": "Select a compatible PyTorch backend and distinguish the runtime from the GPU driver/toolkit.",
+      "section": "Module 0.3",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        6
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "CPU runtime is verified; CUDA/ROCm installation procedure and backend-identification checks are documented.",
+      "notes": "GPU hardware execution is not available in the build host. NVIDIA/AMD installation and real GPU tensor execution remain for the learner machine."
+    },
+    {
+      "id": "M0.4",
+      "title": "Experiment reproducibility and environment checks",
+      "learning_objective": "Record package/runtime versions, random seeds, data paths, device and experiment settings.",
+      "section": "Module 0.4",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        6
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Reproducibility checklist and environment-check script with recorded output."
+    },
+    {
+      "id": "M1.1",
+      "title": "Vectors, matrices and tensors",
+      "learning_objective": "Interpret vector/matrix/tensor shapes and distinguish dimensions used for batches and features.",
+      "section": "Module 1.1",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        7
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Shape tables and NumPy array examples."
+    },
+    {
+      "id": "M1.2",
+      "title": "Dot products and matrix multiplication",
+      "learning_objective": "Calculate dot products and trace compatible matrix dimensions through a layer.",
+      "section": "Module 1.2",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Dot-product geometry figure, worked projection/dot-product example and shape trace."
+    },
+    {
+      "id": "M1.3",
+      "title": "Gradients and partial derivatives",
+      "learning_objective": "Interpret a gradient as local sensitivity of a scalar loss to parameters.",
+      "section": "Module 1.3",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Partial derivative explanation and gradient example."
+    },
+    {
+      "id": "M1.4",
+      "title": "Chain rule and computational graphs",
+      "learning_objective": "Propagate derivatives through composed operations using reverse-mode chain rule.",
+      "section": "Module 1.4",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Computational-graph explanation and derivative trace."
+    },
+    {
+      "id": "M1.5",
+      "title": "Probability basics",
+      "learning_objective": "Use basic probability concepts needed to interpret model uncertainty and classification outputs.",
+      "section": "Module 1.5",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        10
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Probability definitions, examples and NumPy math drills."
+    },
+    {
+      "id": "M1.6",
+      "title": "Mean and variance",
+      "learning_objective": "Compute and distinguish population/sample variance and interpret spread.",
+      "section": "Module 1.5",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        10
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Worked mean/variance calculation and executed NumPy output."
+    },
+    {
+      "id": "M1.7",
+      "title": "Normal distribution",
+      "learning_objective": "Interpret the normal distribution, parameters and its limitations in ML assumptions.",
+      "section": "Module 1.6",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        10
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Normal distribution explanation and parameter interpretation."
+    },
+    {
+      "id": "M2.1",
+      "title": "Classification and logistic regression",
+      "learning_objective": "Convert model scores to class probabilities and decisions; explain logistic regression as a classifier.",
+      "section": "Modules 2.1-2.2",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Sigmoid/logit decision explanation and NumPy logistic regression implementation."
+    },
+    {
+      "id": "M2.2",
+      "title": "Gradient descent from scratch",
+      "learning_objective": "Implement batch gradient descent for logistic regression and interpret its update rule.",
+      "section": "Module 2.2",
+      "depth": [
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        12
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Gradient equation and executed NumPy logistic baseline in classical ML comparison."
+    },
+    {
+      "id": "M2.3",
+      "title": "Bias, variance, underfitting and overfitting",
+      "learning_objective": "Diagnose model capacity and generalization from training/validation behaviour.",
+      "section": "Module 2.3",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Bias-variance explanation, conceptual curve figure and diagnostic table."
+    },
+    {
+      "id": "M2.4",
+      "title": "L1/L2 regularization",
+      "learning_objective": "Explain and compare L1 and L2 penalties and how they affect model coefficients.",
+      "section": "Module 2.4",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Regularized objective equations, comparison table and failure modes."
+    },
+    {
+      "id": "M2.5",
+      "title": "Cross-validation and data leakage",
+      "learning_objective": "Design train/validation/test and cross-validation workflows without fitting transforms on held-out data.",
+      "section": "Module 2.5",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Leakage explanation, Pipeline guidance, train-only CV and split contract."
+    },
+    {
+      "id": "M2.6",
+      "title": "Accuracy, precision, recall, F1, ROC-AUC and MSE",
+      "learning_objective": "Select evaluation metrics based on label distribution and the cost of false positives/negatives.",
+      "section": "Module 2.6",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Confusion matrix, metric definitions, ROC figure and metric-selection examples."
+    },
+    {
+      "id": "M2.7",
+      "title": "kNN, trees, random forest, XGBoost, SVM, k-means and PCA",
+      "learning_objective": "Compare supervised model families and explain unsupervised clustering and dimensionality reduction.",
+      "section": "Module 2.7",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        17
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Model-family comparisons and executed sklearn/XGBoost validation metrics; decision-boundary plot."
+    },
+    {
+      "id": "M2.8",
+      "title": "Titanic project: sklearn pipeline and NumPy from-scratch baseline",
+      "learning_objective": "Build a leakage-aware tabular workflow with preprocessing, model selection, holdout evaluation and a NumPy baseline.",
+      "section": "Titanic workflow / Module 2 project",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Kaggle feature/split pipeline, executable script, synthetic schema-fixture execution and documented official-data workflow.",
+      "notes": "The official Kaggle files were not supplied; a synthetic schema fixture was used to execute and validate the pipeline mechanics. No competition result is claimed."
+    },
+    {
+      "id": "M3.1",
+      "title": "Neuron and multilayer perceptron",
+      "learning_objective": "Explain affine layers, hidden representations, layer composition and parameter shapes.",
+      "section": "Module 3.1",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        21
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Neuron/MLP explanation and MLP backprop diagram."
+    },
+    {
+      "id": "M3.2",
+      "title": "ReLU, sigmoid, tanh and softmax",
+      "learning_objective": "Compare activation functions, output ranges, derivatives and saturation behaviour.",
+      "section": "Module 3.2",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Activation-function plot and derivative/trade-off table."
+    },
+    {
+      "id": "M3.3",
+      "title": "Loss functions",
+      "learning_objective": "Choose and interpret regression and classification losses including cross-entropy.",
+      "section": "Module 3.3",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Loss equations, logits/softmax explanation and model-output examples."
+    },
+    {
+      "id": "M3.4",
+      "title": "Forward pass",
+      "learning_objective": "Trace a two-layer MLP forward pass from input through logits and probabilities.",
+      "section": "Modules 3.1-3.5",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Forward equations, tensor-shape table and complete companion NumPy implementation."
+    },
+    {
+      "id": "M3.5",
+      "title": "Backpropagation derivation",
+      "learning_objective": "Derive gradients for output and hidden layers using the chain rule.",
+      "section": "Module 3.4",
+      "depth": [
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        23,
+        24
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Step-by-step gradient derivation and shape audit."
+    },
+    {
+      "id": "M3.6",
+      "title": "NumPy vectorization and mini-batch SGD",
+      "learning_objective": "Implement a vectorized training pass with mini-batches, gradients and parameter updates.",
+      "section": "Module 3.5",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Complete NumPy MLP script; executed training output and saved history."
+    },
+    {
+      "id": "M3.7",
+      "title": "Weight initialization",
+      "learning_objective": "Explain fan-in-aware initialization and why initialization scale affects gradient/activation flow.",
+      "section": "Module 3.5",
+      "depth": [
+        "explain",
+        "derive",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Initialization rationale and implementation in companion script."
+    },
+    {
+      "id": "M3.8",
+      "title": "NumPy-only MLP on MNIST",
+      "learning_objective": "Train and validate a NumPy-only MLP for handwritten-digit classification using the MNIST dataset.",
+      "section": "Module 3.7",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "NumPy-only MLP trained and gradient-checked on scikit-learn 8×8 digits; optional MNIST OpenML loader is supplied.",
+      "notes": "The executed dataset is scikit-learn digits (8×8), not MNIST (28×28). The MNIST OpenML path requires a download and was not executed."
+    },
+    {
+      "id": "M4.1",
+      "title": "SGD, momentum and Adam optimizers",
+      "learning_objective": "Derive the main optimizer updates and identify the state each optimizer maintains.",
+      "section": "Module 4.3",
+      "depth": [
+        "explain",
+        "derive",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        27
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "SGD, momentum, Adam moment and bias-correction equations."
+    },
+    {
+      "id": "M4.2",
+      "title": "Learning-rate schedules",
+      "learning_objective": "Compare step, exponential, cosine, plateau and warm-up schedules and decide what to monitor.",
+      "section": "Module 4.4",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Schedule types, learning-rate guidance and training-curve diagnostics."
+    },
+    {
+      "id": "M4.3",
+      "title": "Batch normalization",
+      "learning_objective": "Explain batch statistics, learned scale/shift and training-versus-evaluation behaviour.",
+      "section": "Module 4.5",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        29
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "BatchNorm equations and mode behaviour."
+    },
+    {
+      "id": "M4.4",
+      "title": "Dropout, early stopping and data augmentation",
+      "learning_objective": "Explain regularization mechanisms and apply them without contaminating validation/test data.",
+      "section": "Module 4.2",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Comparison table, code-level guidance and common failure modes."
+    },
+    {
+      "id": "M4.5",
+      "title": "Training-curve debugging and systematic ablation",
+      "learning_objective": "Diagnose underfit, overfit, oscillation, collapsed predictions and invalid losses; change one factor at a time.",
+      "section": "Modules 4.1, 4.6",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        30,
+        31
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Bias/variance curves, executed loss-history figure and debugging table."
+    },
+    {
+      "id": "M4.6",
+      "title": "Vanishing and exploding gradients",
+      "learning_objective": "Explain gradient shrinkage/growth and use initialization, residual/gated paths, normalization and clipping appropriately.",
+      "section": "Module 4.5",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Chain-rule interpretation, clipping equation and mitigation table."
+    },
+    {
+      "id": "M5.1",
+      "title": "PyTorch tensors, dtypes, shapes and devices",
+      "learning_objective": "Create tensors, reason about dimensions and avoid device/dtype mismatches.",
+      "section": "Module 5.1",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        31
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Tensor API examples and device/shape discussion."
+    },
+    {
+      "id": "M5.2",
+      "title": "Autograd and gradient flow",
+      "learning_objective": "Explain the dynamic computation graph, backward pass, gradient accumulation and zeroing.",
+      "section": "Module 5.2",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        31
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Autograd example and training-loop diagram."
+    },
+    {
+      "id": "M5.3",
+      "title": "nn.Module, logits and loss",
+      "learning_objective": "Build a model class and use logits correctly with PyTorch loss functions.",
+      "section": "Module 5.3",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        32,
+        33
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "nn.Module example, logits/target shape requirements and executable companion script."
+    },
+    {
+      "id": "M5.4",
+      "title": "Dataset, DataLoader and training loop",
+      "learning_objective": "Create a Dataset/DataLoader pipeline and write an epoch/batch training and validation loop.",
+      "section": "Modules 5.3-5.4",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        32,
+        33
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "End-to-end training code and shape trace."
+    },
+    {
+      "id": "M5.5",
+      "title": "GPU use, evaluation mode, checkpoints and model saving",
+      "learning_objective": "Move model/batches to the selected device, switch train/eval modes and save/reload checkpoints.",
+      "section": "Module 5.5",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        34
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "CPU PyTorch training/checkpoint/reload executed; CUDA path is documented.",
+      "notes": "The environment provides PyTorch 2.10.0+cpu only. GPU transfer/training and NVIDIA/ROCm device execution were not tested."
+    },
+    {
+      "id": "M5.6",
+      "title": "TensorBoard and Weights & Biases experiment tracking",
+      "learning_objective": "Log configuration, metrics and artefacts and compare experiment runs reproducibly.",
+      "section": "Module 5.6",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        34,
+        35
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Tracking fields, TensorBoard/W&B integration patterns and limitations documented."
+    },
+    {
+      "id": "M6.1",
+      "title": "Convolution, channels, stride, padding and dilation",
+      "learning_objective": "Compute convolution output dimensions and explain shared filters and receptive fields.",
+      "section": "Module 6.1",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Convolution formula, worked output-shape calculation and CNN diagram."
+    },
+    {
+      "id": "M6.2",
+      "title": "Pooling, flattening and tensor-shape tracing",
+      "learning_objective": "Trace spatial dimensions through pooling, flattening and a classification head.",
+      "section": "Module 6.2",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        36
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Shape table and executed CNN shape trace."
+    },
+    {
+      "id": "M6.3",
+      "title": "LeNet, VGG and ResNet",
+      "learning_objective": "Compare canonical CNN architecture patterns and explain residual connections.",
+      "section": "Module 6.3",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        37
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Architecture comparison and residual equation."
+    },
+    {
+      "id": "M6.4",
+      "title": "Transfer learning and fine-tuning",
+      "learning_objective": "Freeze a pretrained backbone, replace the classifier head and fine-tune selected layers.",
+      "section": "Module 6.4",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        37
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Pretrained ResNet code, freezing/unfreezing procedure and input preprocessing contract.",
+      "notes": "Transfer-learning code is supplied, but model-weight download and runtime initialization were unavailable in the build environment."
+    },
+    {
+      "id": "M6.5",
+      "title": "CIFAR-10 or custom image classifier project",
+      "learning_objective": "Build an image pipeline with augmentation, validation checkpoint selection and per-class evaluation.",
+      "section": "Module 6.5",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        38,
+        39
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "CIFAR-10 classifier training script/template and acceptance criteria.",
+      "notes": "CIFAR-10 data download/training was not executed; the CNN mechanics were executed on the offline 8×8 digits dataset."
+    },
+    {
+      "id": "M7.1",
+      "title": "Sequence data and tokenization",
+      "learning_objective": "Represent ordered sequences and map text/characters to token IDs.",
+      "section": "Module 7.1",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        39
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Vocabulary/token-shape definitions and tokenization explanation."
+    },
+    {
+      "id": "M7.2",
+      "title": "Embeddings",
+      "learning_objective": "Explain learned token embeddings and trace their tensor shape.",
+      "section": "Module 7.1",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        39
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Embedding table dimensions and `(B,T,E)` shape trace."
+    },
+    {
+      "id": "M7.3",
+      "title": "Vanilla RNN and backpropagation through time",
+      "learning_objective": "Explain recurrent hidden state, shared weights and unrolled temporal gradient flow.",
+      "section": "Module 7.2",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        39,
+        40
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "RNN recurrence equations and unrolled architecture figure."
+    },
+    {
+      "id": "M7.4",
+      "title": "LSTM and GRU gates",
+      "learning_objective": "Explain memory/cell state and the role of forget/input/output, reset and update gates.",
+      "section": "Module 7.3",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        39,
+        41
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "LSTM gate equations, labelled cell diagram and RNN/LSTM/GRU table."
+    },
+    {
+      "id": "M7.5",
+      "title": "Attention and scaled dot-product self-attention",
+      "learning_objective": "Derive Q/K/V attention scores, scaling, masking and weighted value aggregation.",
+      "section": "Module 7.4",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        41,
+        42
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Attention equation, Q/K/V shape trace and scaled attention explanation."
+    },
+    {
+      "id": "M7.6",
+      "title": "Transformer architecture, multi-head attention and causal masks",
+      "learning_objective": "Explain multi-head attention, positional information, residual/normalization and decoder-only causal flow.",
+      "section": "Modules 7.5-7.6",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        43,
+        44
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Causal-mask figure, Transformer-block diagram, positional encoding and autoregressive objective."
+    },
+    {
+      "id": "M7.7",
+      "title": "Tiny character-level language model",
+      "learning_objective": "Train a small decoder-only character model and validate the input/logit/target shapes.",
+      "section": "Module 7.7",
+      "depth": [
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        44,
+        45
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Executed tiny Transformer training output; causal-mask and generation acceptance checks."
+    },
+    {
+      "id": "M8.1",
+      "title": "Autoencoders and variational autoencoders",
+      "learning_objective": "Explain reconstruction objectives, latent distributions, ELBO and reparameterization.",
+      "section": "Module 8.1",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        45
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "VAE objective derivation, generated sample figure and executed toy VAE loss output."
+    },
+    {
+      "id": "M8.2",
+      "title": "Generative adversarial networks",
+      "learning_objective": "Explain generator/discriminator roles, minimax objective and common training failures.",
+      "section": "Module 8.2",
+      "depth": [
+        "explain",
+        "derive",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        46
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "GAN objective, alternating training outline and mode-collapse troubleshooting."
+    },
+    {
+      "id": "M8.3",
+      "title": "Diffusion model basics",
+      "learning_objective": "Explain forward noising, reverse denoising, noise schedules and conditioning.",
+      "section": "Module 8.3",
+      "depth": [
+        "explain",
+        "derive",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        46,
+        47
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Variance-preserving noising equation and denoising/sampling workflow."
+    },
+    {
+      "id": "M8.4",
+      "title": "LLM pretraining, fine-tuning and LoRA",
+      "learning_objective": "Explain next-token pretraining, supervised fine-tuning and low-rank parameter-efficient adaptation.",
+      "section": "Module 8.4",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate",
+        "reference"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        47
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Pretraining/SFT concepts, LoRA parameter-count derivation and PEFT template.",
+      "notes": "The LoRA/PEFT template is supplied, but Transformers/PEFT and an approved model checkpoint were not available for actual fine-tuning."
+    },
+    {
+      "id": "M8.5",
+      "title": "Reinforcement learning introduction",
+      "learning_objective": "Explain MDP elements, discounted return, Q-values and tabular Q-learning updates.",
+      "section": "Module 8.5",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        47,
+        48
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Bellman/Q-learning equations and executed grid-world example."
+    },
+    {
+      "id": "M8.6",
+      "title": "MLOps: experiment tracking, FastAPI and ONNX",
+      "learning_objective": "Describe an experiment-to-deployment lifecycle and validate a model-serving interface.",
+      "section": "Module 8.6",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise",
+        "reference"
+      ],
+      "status": "partial",
+      "pdf_pages": [
+        48,
+        49
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "MLOps lifecycle diagram, executed FastAPI health/predict tests, ONNX/trackers guidance.",
+      "notes": "FastAPI mechanics are executed. TensorBoard/W&B were not configured and ONNX/ONNX Runtime exporter execution was unavailable."
+    },
+    {
+      "id": "M9.1",
+      "title": "Capstone selection: image app, tiny GPT, tabular Kaggle, game AI or inference service",
+      "learning_objective": "Select a project whose task, constraints and deliverable are feasible for the available hardware/time.",
+      "section": "Module 9.1",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        50
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Project ladder table with core deliverables and stretch goals."
+    },
+    {
+      "id": "M9.2",
+      "title": "Problem definition and data audit",
+      "learning_objective": "Specify user, input/output, target, success metric, data provenance, label quality and licence.",
+      "section": "Module 9.2",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        50
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Project sequence begins with problem definition and data audit checklist."
+    },
+    {
+      "id": "M9.3",
+      "title": "Baselines and evaluation design",
+      "learning_objective": "Create a simple baseline and choose a split/CV method aligned with the data-generation process.",
+      "section": "Modules 9.2-9.3",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        50,
+        51
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Project workflow, Kaggle split/validation hygiene and baseline report table."
+    },
+    {
+      "id": "M9.4",
+      "title": "Model iteration and controlled experiments",
+      "learning_objective": "Change one meaningful model factor at a time and record configuration, seed and metrics.",
+      "section": "Module 9.2",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        50,
+        51
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Model iteration sequence and reproducibility requirements."
+    },
+    {
+      "id": "M9.5",
+      "title": "Evaluation and error analysis",
+      "learning_objective": "Report suitable test metrics, uncertainty, per-class errors and known failure cases.",
+      "section": "Modules 9.2-9.5",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        52
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Evaluation design, report template, error-analysis criteria and project rubric."
+    },
+    {
+      "id": "M9.6",
+      "title": "Model packaging and inference",
+      "learning_objective": "Package preprocessing, label mapping, weights and inference interface as one coherent artifact.",
+      "section": "Module 9.2",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        52
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Packaging/inference sequence and repository structure."
+    },
+    {
+      "id": "M9.7",
+      "title": "Testing and reproducibility",
+      "learning_objective": "Verify a clean environment can install dependencies, obtain data and reproduce a result within tolerance.",
+      "section": "Module 9.5",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        52
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Definition-of-done requirement and weak/credible/strong project rubric."
+    },
+    {
+      "id": "M9.8",
+      "title": "GitHub repository and README",
+      "learning_objective": "Organize source, configs, data instructions, tests, reports and permitted artifacts for review.",
+      "section": "Module 9.4",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        51,
+        52
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Repository tree, README template and secret/data handling notes."
+    },
+    {
+      "id": "M9.9",
+      "title": "Demo, write-up and portfolio delivery",
+      "learning_objective": "Present a reproducible result with diagrams, metrics, limitations, demo and future work.",
+      "section": "Modules 9.2-9.6",
+      "depth": [
+        "explain",
+        "practise",
+        "reference"
+      ],
+      "status": "covered",
+      "pdf_pages": [
+        50,
+        51,
+        52
+      ],
+      "source": "Uploaded original_prompt.md; NN/ML roadmap in the original user prompt.",
+      "evidence": "Project ladder, README/demo fields, deliverable rubric and suggested progression."
+    }
+  ],
+  "pdf_page_count": 56,
+  "pagination_updated": "2026-12-21: re-mapped to final 56-page PDF after removing orphaned Module 6 cheat-sheet page."
+}

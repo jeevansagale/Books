@@ -1,0 +1,12 @@
+digraph RecurrenceTree {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, label="Recursion tree: T(n) = 2T(n/2) + n", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf4f4", color="#0f8b8d", fontname="DejaVu Sans", fontsize=11, margin="0.12,0.08"];
+  edge [color="#60758b", arrowsize=0.7];
+  r [label="n work"];
+  a [label="n/2 work"]; b [label="n/2 work"];
+  c [label="n/4 work"]; d [label="n/4 work"]; e [label="n/4 work"]; f [label="n/4 work"];
+  r -> a; r -> b; a -> c; a -> d; b -> e; b -> f;
+  {rank=same; a;b}; {rank=same; c;d;e;f};
+  note [shape=note, label="Each level sums to n work\nThere are log2(n) levels\nTotal = Theta(n log n)", fillcolor="#fff5e6", color="#c17a35"];
+  f -> note [style=dashed, arrowhead=none];
+}

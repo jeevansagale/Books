@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="transparent", pad="0.24", nodesep="0.38", ranksep="0.55", fontname="DejaVu Sans", label="OWNERSHIP IS A TRANSFER OF RESPONSIBILITY", labelloc=t, fontsize=16, fontcolor="#F4EDE3"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4E6DF", color="#B9533F", penwidth=1.5, fontname="DejaVu Sans", fontsize=10, fontcolor="#242925", margin="0.16,0.11"];
+  edge [color="#E0BCA7", penwidth=1.5, arrowsize=0.8, fontname="DejaVu Sans", fontsize=9, fontcolor="#F4EDE3"];
+  a [label="owner: String\n" + "owns allocation"];
+  h [label="heap buffer\n\"rust\"", fillcolor="#F2EAD9", color="#B48B43"];
+  b [label="moved: String\nnew owner", fillcolor="#E6ECE5", color="#526F57"];
+  dead [label="old binding\nno longer usable", fillcolor="#F3E1DD", color="#9C4938"];
+  a -> h [label="owns"];
+  a -> b [label="move", style=dashed];
+  b -> h [label="same allocation"];
+  a -> dead [style=dotted, color="#D88F7F"];
+}

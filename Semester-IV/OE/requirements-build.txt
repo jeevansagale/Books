@@ -1,0 +1,7 @@
+# Python dependencies used to generate mathematical figures and verify examples.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+PyMuPDF==1.26.7
+Pillow==12.3.0
+beautifulsoup4==4.14.3

@@ -1,0 +1,288 @@
+/* Rust field guide — warm technical editorial system, adapted from create_pdf.zip. */
+:root {
+  --paper: #f7f4ee;
+  --paper-strong: #fffdf9;
+  --ink: #202326;
+  --muted: #666a6c;
+  --rule: #d9d2c7;
+  --surface: #eee9df;
+  --surface-strong: #e6dfd3;
+  --accent: #b9533f;
+  --accent-dark: #813727;
+  --accent-soft: #f2dfd8;
+  --secondary: #b48b43;
+  --secondary-soft: #f2ead8;
+  --sage: #49645e;
+  --sage-soft: #e7ede7;
+  --code-bg: #1d2226;
+  --code-ink: #f4f0e8;
+  --code-muted: #aab0b0;
+  --display-font: "DejaVu Serif", "Liberation Serif", serif;
+  --body-font: "DejaVu Sans", "Liberation Sans", sans-serif;
+  --mono-font: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --measure: 70ch;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 17mm 17mm 18mm;
+  @top-left {
+    content: "RUST FIELD GUIDE  /  SYSTEMS PROGRAMMING";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.8pt;
+    color: #746e65;
+    border-bottom: 0.5pt solid #d9d2c7;
+    padding-bottom: 3.5mm;
+  }
+  @top-right {
+    content: "EDITION 2024  ·  RUST 1.100";
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7.8pt;
+    color: #813727;
+    border-bottom: 0.5pt solid #d9d2c7;
+    padding-bottom: 3.5mm;
+  }
+  @bottom-left {
+    content: "ARCH LINUX  ·  PERSONAL LEARNING REFERENCE  ·  21 DEC 2026";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.8pt;
+    color: #746e65;
+    border-top: 0.5pt solid #d9d2c7;
+    padding-top: 3mm;
+  }
+  @bottom-right {
+    content: "PAGE " counter(page) " / " counter(pages);
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7.8pt;
+    color: #746e65;
+    border-top: 0.5pt solid #d9d2c7;
+    padding-top: 3mm;
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--body-font);
+  font-size: 10.2pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.43; }
+main { width: 100%; }
+p { max-width: var(--measure); margin: 0 0 8pt; orphans: 3; widows: 3; }
+strong { color: #292c29; font-weight: 700; }
+em { color: #55564f; }
+a { color: var(--accent-dark); text-decoration: none; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 9pt; }
+li { margin: 0 0 3pt; }
+small, .muted { color: var(--muted); }
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h1 {
+  font: 600 27pt/1.08 var(--display-font);
+  letter-spacing: -.025em;
+  margin: 0 0 16pt;
+  padding: 0 0 7pt;
+  border-bottom: 2.4pt solid var(--accent);
+  break-before: page;
+  page-break-before: always;
+}
+h2 {
+  font: 700 17pt/1.18 var(--body-font);
+  letter-spacing: -.018em;
+  margin: 19pt 0 8pt;
+  color: #303632;
+}
+h3 {
+  font: 700 12.2pt/1.25 var(--body-font);
+  margin: 14pt 0 6pt;
+  color: var(--accent-dark);
+}
+h4 {
+  font: 700 10.5pt/1.28 var(--body-font);
+  margin: 10pt 0 4pt;
+  color: var(--sage);
+}
+
+/* Cover is a deliberate page archetype, not a scaled title block. */
+.cover {
+  min-height: 255mm;
+  padding: 19mm 15mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f8f4ed;
+  background: #222629;
+  border: 0;
+  break-after: page;
+  page-break-after: always;
+  overflow: hidden;
+}
+.cover::before {
+  content: "SYSTEMS PROGRAMMING  /  OWNERSHIP  /  STANDARD LIBRARY";
+  display: block;
+  margin-bottom: 13pt;
+  color: #e6bb9e;
+  font: 700 8pt/1.2 var(--body-font);
+  letter-spacing: .13em;
+}
+.cover h1 {
+  max-width: 10em;
+  margin: 0 0 6pt;
+  padding: 0;
+  border: 0;
+  color: #f8f4ed;
+  font: 500 39pt/1.03 var(--display-font);
+  letter-spacing: -.04em;
+  break-before: auto;
+  page-break-before: auto;
+}
+.cover h2 {
+  max-width: 31em;
+  margin: 0 0 14pt;
+  color: #e8d7c7;
+  font: 400 16pt/1.35 var(--display-font);
+}
+.cover p { max-width: 50em; color: #d9d2c8; margin: 4pt 0; font-size: 9.1pt; }
+.cover strong { color: #f8f4ed; }
+.cover img {
+  display: block;
+  width: 100%;
+  max-height: 72mm;
+  margin: 10mm auto 8mm;
+  object-fit: contain;
+}
+.cover::after {
+  content: "THEORY  ·  COMPILER FEEDBACK  ·  PROJECTS  ·  C++ COMPARISONS";
+  display: block;
+  padding-top: 6mm;
+  border-top: 1px solid rgba(255,255,255,.22);
+  color: #c8b9aa;
+  font: 700 7.7pt/1.3 var(--body-font);
+  letter-spacing: .08em;
+}
+
+#TOC {
+  break-after: page;
+  page-break-after: always;
+  padding: 3mm 0 0;
+}
+#TOC::before {
+  content: "READING MAP";
+  display: block;
+  margin: 0 0 13pt;
+  color: var(--accent-dark);
+  font: 700 8pt var(--mono-font);
+  letter-spacing: .15em;
+}
+#TOC ul { margin: 0; padding-left: 18pt; }
+#TOC li { margin: 0 0 7pt; color: var(--muted); }
+#TOC a { color: #303632; font-weight: 600; }
+
+/* Panels encode function: definition, key idea, caution, practice. */
+blockquote {
+  margin: 10pt 0 12pt;
+  padding: 8pt 11pt;
+  color: #454943;
+  background: var(--sage-soft);
+  border-left: 3pt solid var(--sage);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+img { max-width: 100%; height: auto; }
+figure {
+  margin: 12pt auto 14pt;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure img { max-width: 100%; max-height: 135mm; object-fit: contain; }
+figcaption {
+  max-width: 66ch;
+  margin: 5pt auto 0;
+  color: var(--muted);
+  font: 400 8.7pt/1.3 var(--body-font);
+  text-align: left;
+}
+
+pre, code, kbd, samp { font-family: var(--mono-font); }
+code {
+  color: #753c2f;
+  background: #eee7de;
+  font-size: .9em;
+  padding: .6pt 2pt;
+  border-radius: 2pt;
+}
+pre {
+  margin: 8pt 0 11pt;
+  padding: 8pt 9pt;
+  color: var(--code-ink);
+  background: var(--code-bg);
+  border: 1px solid #343b40;
+  border-left: 3pt solid var(--accent);
+  border-radius: 2mm;
+  font: 8.25pt/1.36 var(--mono-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+pre code { color: inherit; background: transparent; padding: 0; font-size: inherit; }
+
+.table-wrap { margin: 8pt 0 12pt; overflow: visible; }
+table {
+  width: 100%;
+  margin: 8pt 0 12pt;
+  border-collapse: collapse;
+  font: 8.35pt/1.28 var(--body-font);
+  break-inside: auto;
+}
+thead { display: table-header-group; }
+tfoot { display: table-footer-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th {
+  padding: 5pt 6pt;
+  color: #f8f4ed;
+  background: #303638;
+  font-weight: 700;
+  text-align: left;
+  border: .5pt solid #303638;
+}
+td {
+  padding: 4.5pt 6pt;
+  vertical-align: top;
+  border-bottom: .6pt solid var(--rule);
+}
+tbody tr:nth-child(even) td { background: rgba(230,223,211,.46); }
+
+hr { border: 0; border-top: 1pt solid var(--rule); margin: 16pt 0; }
+
+/* References form a proper closing section and may continue naturally. */
+h2#references-official-and-primary-sources {
+  break-before: page;
+  page-break-before: always;
+}
+h2#references-official-and-primary-sources ~ ul {
+  font-size: 8.7pt;
+  line-height: 1.28;
+}
+h2#references-official-and-primary-sources ~ ul li { margin-bottom: 4pt; }
+
+@media print {
+  html, body { background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; }
+  table { break-inside: auto; page-break-inside: auto; }
+  tr, figure, blockquote { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* Keep the cover ownership diagram caption legible on charcoal. */
+.cover figcaption { color: #c8b9aa; }
+.cover figure { margin-top: 8mm; }

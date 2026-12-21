@@ -1,0 +1,11 @@
+digraph DP {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.55, label="0/1 knapsack DP dependency for state DP[i][c]", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf4f4", color="#0f8b8d", fontname="DejaVu Sans", fontsize=11, margin="0.15,0.1"];
+  edge [color="#60758b", arrowsize=0.75];
+  prev [label="DP[i-1][c]\nDo not take item i"];
+  take [label="DP[i-1][c-wi] + pi\nTake item i if it fits"];
+  cur [label="DP[i][c] = max(above)\nBest value using first i items"];
+  prev -> cur; take -> cur;
+  note [shape=note, label="Both transitions read row i-1.\nThis prevents reusing an item.", fillcolor="#fff5e6", color="#c17a35"];
+  cur -> note [style=dashed, arrowhead=none];
+}

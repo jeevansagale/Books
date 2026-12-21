@@ -1,0 +1,55 @@
+CUDA GPU Programming — create_pdf.zip workflow rebuild
+
+Included files:
+- 1_GPU_Programming_prompt.md
+- CUDA_GPU_Programming_Guide.pdf
+- CUDA_GPU_Programming_Guide.md
+- CUDA_GPU_Programming_Guide.html
+- README.md
+- style.css
+- requirements-build.txt
+- build_pdf.py
+- CMakeLists.txt
+- examples/00_device_info.cu
+- examples/00_hello_kernel.cu
+- examples/01_vector_add.cu
+- examples/02_image_invert.cu
+- examples/03_transpose_tiled.cu
+- examples/04_reduce_sum.cu
+- examples/05_block_scan.cu
+- examples/06_histogram.cu
+- examples/07_stencil_1d.cu
+- examples/08_matmul_naive.cu
+- examples/09_matmul_tiled.cu
+- examples/10_stream_events.cu
+- examples/cuda_check.cuh
+- examples/verify_reference.py
+- diagrams/execution.dot
+- diagrams/execution.svg
+- diagrams/hardware.dot
+- diagrams/hardware.svg
+- diagrams/memory.dot
+- diagrams/memory.svg
+- diagrams/tiled_matmul.dot
+- diagrams/tiled_matmul.svg
+- coverage/coverage-matrix.json
+- coverage/coverage-method.md
+- coverage/coverage-report.md
+- coverage/design-system.md
+- coverage/diagrams-and-visuals.md
+- coverage/pdf-skill-used.md
+- coverage/production-qa.md
+- coverage/technical-content.md
+- tools/audit_pdf.py
+- tools/validate_coverage.py
+- build/qa-final/contact-sheet.png
+- build/qa-final/qa_report.json
+- build/qa-final/qa_report.md
+- build/qa-final/python-reference-output.txt
+
+Build: Path B (Pandoc + WeasyPrint + PyMuPDF).
+PDF: 38 A4 pages; 67 bookmarks.
+Coverage: 29/29 requirements mapped.
+QA: PDF auditor strict mode = 0 warnings.
+CPU reference assertions = PASS.
+CUDA compilation/execution = NOT RUN (no NVCC or NVIDIA GPU in build environment).

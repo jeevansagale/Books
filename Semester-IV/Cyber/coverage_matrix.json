@@ -1,0 +1,1030 @@
+{
+  "subject": "Cybersecurity Field Guide - Binary Exploitation, Reverse Engineering, Web Security and Pentesting",
+  "scope_source": "User-provided 3_Cybersecurity_prompt.md (nine-phase roadmap and always-include instructions); enriched using primary documentation checked 21 Dec 2026",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "S00",
+      "title": "Legal scope, written authorization, stop conditions",
+      "learning_objective": "Define what is permitted and stop conditions before testing.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Orientation / Scope, authorization and safety",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        4,
+        5,
+        33
+      ],
+      "evidence": "Scope/authorization/stop conditions; safe-target policy and scope checklist (pp. 3–5, 33).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S01",
+      "title": "Phase 0 - Linux CLI and process/file basics",
+      "learning_objective": "Inspect processes, permissions, services, storage, listeners and ELF tools on Arch Linux.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 0 / Linux workflow",
+      "status": "covered",
+      "pdf_pages": [
+        7
+      ],
+      "evidence": "§0.1 Linux workflow: process, file, permissions and listener commands plus practice checklist (p. 7).",
+      "source": "Uploaded cybersecurity prompt; Arch Linux documentation",
+      "notes": ""
+    },
+    {
+      "id": "S02",
+      "title": "Phase 0 - TCP/IP, DNS and networking basics",
+      "learning_objective": "Explain addressing, routing, TCP/UDP, DNS and ports.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 0 / Networking and HTTP essentials",
+      "status": "covered",
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "evidence": "§0.2 network model: TCP/IP, DNS, ports and local inspection workflow (pp. 7–8).",
+      "source": "Uploaded cybersecurity prompt; protocol documentation",
+      "notes": ""
+    },
+    {
+      "id": "S03",
+      "title": "Phase 0 - HTTP, TLS, cookies and browser origin rules",
+      "learning_objective": "Read HTTP requests/responses and explain TLS, cookies, same-origin and CORS.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 0 / Networking and HTTP essentials",
+      "status": "covered",
+      "pdf_pages": [
+        8
+      ],
+      "evidence": "§0.2 HTTP/TLS, cookies, same-origin/CORS explanation and loopback HTTP example (p. 8).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S04",
+      "title": "Phase 0 - Python scripting, Git and security notes",
+      "learning_objective": "Use Python for bytes/processes, maintain a Git lab log and reproducible notes.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 0 / Python, Git and note-taking",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "§0.3 Python bytes/process notes, Git lab log and reproducible-note workflow (p. 9).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S05",
+      "title": "Phase 0 - Safe VM/container lab on Arch",
+      "learning_objective": "Build isolated local labs using host-only/internal networking, loopback ports and snapshots.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Scope / Lab isolation and local Docker network",
+      "status": "covered",
+      "pdf_pages": [
+        4,
+        5
+      ],
+      "evidence": "Safe lab topology figure, isolation checklist and Docker internal-network commands (pp. 4–5).",
+      "source": "Uploaded cybersecurity prompt; Docker documentation",
+      "notes": ""
+    },
+    {
+      "id": "S06",
+      "title": "Phase 0 - CTF mindset and OverTheWire Bandit",
+      "learning_objective": "Use challenge rules, layered hints, reproducible notes and Bandit for CLI practice.",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "section": "Phase 0 / Exit checklist and challenges",
+      "status": "covered",
+      "pdf_pages": [
+        10
+      ],
+      "evidence": "Phase 0 checklist and easy/medium/hard practice table with hints and acceptance criteria (p. 10).",
+      "source": "Uploaded cybersecurity prompt; OverTheWire Bandit",
+      "notes": ""
+    },
+    {
+      "id": "S07",
+      "title": "Phase 1 - x86-64 registers and System V AMD64 calling convention",
+      "learning_objective": "Identify integer argument registers, return register, caller/callee-saved registers and stack alignment.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 1 / Registers and calling convention",
+      "status": "covered",
+      "pdf_pages": [
+        11
+      ],
+      "evidence": "x86-64 general-purpose register table, ABI argument/return register mapping (p. 11).",
+      "source": "Uploaded cybersecurity prompt; AMD64 psABI",
+      "notes": ""
+    },
+    {
+      "id": "S08",
+      "title": "Phase 1 - Stack, heap and process memory",
+      "learning_objective": "Explain stack frames, dynamic allocation, code/data segments and mappings.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Phase 1 / Stack, heap and process memory",
+      "status": "covered",
+      "pdf_pages": [
+        12
+      ],
+      "evidence": "Process memory, stack/heap explanation and labelled memory/stack figure (p. 12).",
+      "source": "Uploaded cybersecurity prompt; AMD64 psABI",
+      "notes": ""
+    },
+    {
+      "id": "S09",
+      "title": "Phase 1 - Endianness",
+      "learning_objective": "Distinguish little-endian and big-endian byte order with a traced value.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 1 / Endianness",
+      "status": "covered",
+      "pdf_pages": [
+        12
+      ],
+      "evidence": "Endianness explanation, byte-order example and executed C output (p. 12).",
+      "source": "Uploaded cybersecurity prompt; architecture documentation",
+      "notes": ""
+    },
+    {
+      "id": "S10",
+      "title": "Phase 1 - ELF format, sections, segments and syscalls",
+      "learning_objective": "Inspect ELF headers/segments and distinguish library calls from kernel syscalls.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 1 / ELF and syscall sections",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "evidence": "ELF sections/segments and syscalls reference, `readelf`/`file` workflow (pp. 12–13).",
+      "source": "Uploaded cybersecurity prompt; ELF ABI; GNU manuals",
+      "notes": ""
+    },
+    {
+      "id": "S11",
+      "title": "Phase 1 - C/C++ compile, assemble, link and load workflow",
+      "learning_objective": "Trace source through preprocessing, compilation, assembly, linking and loading.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 1 / From source to process",
+      "status": "covered",
+      "pdf_pages": [
+        13
+      ],
+      "evidence": "Source → preprocessing → compiler → assembler → linker → loader sequence and worked C example (p. 13).",
+      "source": "Uploaded cybersecurity prompt; GCC documentation",
+      "notes": ""
+    },
+    {
+      "id": "S12",
+      "title": "Phase 2 - Static and dynamic reverse engineering",
+      "learning_objective": "Compare file metadata, imports, strings, control flow and observed runtime behavior.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 2 / Static vs dynamic analysis",
+      "status": "covered",
+      "pdf_pages": [
+        15
+      ],
+      "evidence": "Static versus dynamic analysis comparison and RE workflow (p. 15).",
+      "source": "Uploaded cybersecurity prompt; Ghidra and radare2 docs",
+      "notes": ""
+    },
+    {
+      "id": "S13",
+      "title": "Phase 2 - GDB with pwndbg/GEF, objdump, strings, ltrace and strace",
+      "learning_objective": "Use debugger and binary inspection tools to form and test a behavioral hypothesis.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 2 / Repeatable RE workflow and GDB reference",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        40
+      ],
+      "evidence": "GDB/pwndbg, objdump, strings, ltrace and strace workflow plus command reference (pp. 15, 40); GDB tools unavailable on build host, commands documented but not executed.",
+      "source": "Uploaded cybersecurity prompt; GNU GDB; binutils docs",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S14",
+      "title": "Phase 2 - Ghidra static analysis",
+      "learning_objective": "Navigate functions, cross-references, decompiler output and annotations.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 2 / Ghidra and radare2",
+      "status": "covered",
+      "pdf_pages": [
+        16
+      ],
+      "evidence": "Ghidra import/analysis/decompiler/cross-reference workflow and practice prompt (p. 16); Ghidra not installed on build host.",
+      "source": "Uploaded cybersecurity prompt; Ghidra documentation",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S15",
+      "title": "Phase 2 - radare2/Cutter, control flow and patching",
+      "learning_objective": "Inspect functions, control-flow branches and permitted local toy patching.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 2 / Ghidra and radare2; crackme methodology",
+      "status": "covered",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "evidence": "radare2/Cutter workflow, control-flow inspection and patching concepts in local crackme context (pp. 16–17); tools not installed on build host.",
+      "source": "Uploaded cybersecurity prompt; radare2 documentation",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S16",
+      "title": "Phase 2 - Crackme methodology, anti-debugging and packing concepts",
+      "learning_objective": "Analyze permitted crackmes; recognize common debugger checks and packed-file indicators without evading commercial controls.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 2 / Crackme methodology and new analysis notes",
+      "status": "covered",
+      "pdf_pages": [
+        16
+      ],
+      "evidence": "Crackme methodology, static/dynamic mismatch, anti-debugging and packing recognition notes (p. 16).",
+      "source": "Uploaded cybersecurity prompt; Ghidra/GDB documentation",
+      "notes": ""
+    },
+    {
+      "id": "S17",
+      "title": "Phase 3 - Stack buffer overflow and stack layout",
+      "learning_objective": "Explain a bounds violation with a labelled stack layout and a local ASan toy.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 3 / Stack buffer overflow",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19
+      ],
+      "evidence": "Stack frame diagram, unsafe local C target, ASan report and bounded safe counterpart (pp. 18–19).",
+      "source": "Uploaded cybersecurity prompt; GCC sanitizer documentation",
+      "notes": "Local toy demonstration only; no third-party target or network exploitation is included."
+    },
+    {
+      "id": "S18",
+      "title": "Phase 3 - Ret2win and GDB trace",
+      "learning_objective": "Trace a local benign ret2win toy using the exact build/disassembly; state environment-specific offsets.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 3 / Ret2win demonstration and GDB trace",
+      "status": "covered",
+      "pdf_pages": [
+        20
+      ],
+      "evidence": "Local-only ret2win diagram, exact-build payload derivation notes, symbol/disassembly trace and executed output (p. 20).",
+      "source": "Uploaded cybersecurity prompt; AMD64 psABI; GNU GDB",
+      "notes": "Local toy demonstration only; no third-party target or network exploitation is included."
+    },
+    {
+      "id": "S19",
+      "title": "Phase 3 - Shellcode concept and memory protections",
+      "learning_objective": "Explain code-as-data execution at a conceptual level and NX, canary, ASLR, PIE, RELRO, FORTIFY, CFI/CET.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Phase 3 / Shellcode and memory protections",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "evidence": "Shellcode concept, NX/ASLR/PIE/canary/RELRO overview and mitigation table; no reusable shellcode recipe (pp. 21–22).",
+      "source": "Uploaded cybersecurity prompt; GCC documentation",
+      "notes": ""
+    },
+    {
+      "id": "S20",
+      "title": "Phase 3 - Format-string vulnerabilities",
+      "learning_objective": "Identify unsafe formatting and contrast vulnerable and safe formatting patterns.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 3 / Format-string vulnerability card",
+      "status": "covered",
+      "pdf_pages": [
+        21
+      ],
+      "evidence": "Format-string vulnerability card: root cause, local proof idea and fix/detection (p. 21).",
+      "source": "Uploaded cybersecurity prompt; C library docs",
+      "notes": "Local toy demonstration only; no third-party target or network exploitation is included."
+    },
+    {
+      "id": "S21",
+      "title": "Phase 3 - Integer overflow and truncation",
+      "learning_objective": "Explain range wrap/truncation, allocation-size mistakes and defensive checks.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 3 / Integer bug card",
+      "status": "covered",
+      "pdf_pages": [
+        21
+      ],
+      "evidence": "Integer overflow/truncation vulnerability card: bounds/root cause, safe arithmetic and detection (p. 21).",
+      "source": "Uploaded cybersecurity prompt; C language docs",
+      "notes": "Local toy demonstration only; no third-party target or network exploitation is included."
+    },
+    {
+      "id": "S22",
+      "title": "Phase 3 - pwntools and local process automation",
+      "learning_objective": "Use pwntools in a virtual environment for local process I/O and reproducible CTF automation.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 3 / pwntools setup and automation note",
+      "status": "covered",
+      "pdf_pages": [
+        21
+      ],
+      "evidence": "Pwntools local-process install and I/O workflow; example code supplied but pwntools unavailable on build host (p. 21).",
+      "source": "Uploaded cybersecurity prompt; pwntools documentation",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S23",
+      "title": "Phase 3 - Three staged exercises and specialization checkpoint",
+      "learning_objective": "Complete easy, medium and hard practice; compare tracks after Pwn/RE/Web sampling.",
+      "depth": [
+        "practise"
+      ],
+      "section": "Phase 3 / Exit checklist and specialization decision",
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "evidence": "Phase 3 exit checklist and easy/medium/hard challenges with hints, acceptance criteria and specialization checkpoint (pp. 22–23).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S24",
+      "title": "Phase 4 - ROP chain mechanics and stack layout",
+      "learning_objective": "Explain gadgets, stack-driven chaining, register side effects and alignment in a local CTF context.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 4 / ROP",
+      "status": "covered",
+      "pdf_pages": [
+        24
+      ],
+      "evidence": "ROP chain conceptual stack layout, gadget model and mitigation context (p. 24).",
+      "source": "Uploaded cybersecurity prompt; AMD64 psABI",
+      "notes": ""
+    },
+    {
+      "id": "S25",
+      "title": "Phase 4 - GOT, PLT, ret2libc and address disclosure",
+      "learning_objective": "Describe dynamic linking, relocation tables and how information disclosure weakens randomization.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 4 / GOT, PLT and ret2libc",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "evidence": "GOT/PLT dynamic-linking explanation, relocation and ret2libc concepts with local inspection commands (pp. 24–25).",
+      "source": "Uploaded cybersecurity prompt; ELF ABI",
+      "notes": ""
+    },
+    {
+      "id": "S26",
+      "title": "Phase 4 - Canary/ASLR limitations and bypass concepts",
+      "learning_objective": "Explain the role of entropy, disclosures and mitigation boundaries without a reusable bypass recipe.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Phase 4 / Intermediate pwn and mitigation notes",
+      "status": "covered",
+      "pdf_pages": [
+        25
+      ],
+      "evidence": "Canary/ASLR information-leak and bypass concepts at threat-model level, with mitigation notes; no operational bypass chain (p. 25).",
+      "source": "Uploaded cybersecurity prompt; GCC docs",
+      "notes": ""
+    },
+    {
+      "id": "S27",
+      "title": "Phase 4 - Heap allocation, tcache, UAF, double free and heap overflow",
+      "learning_objective": "Describe allocator lifetime bugs and version-specific tcache behavior; connect each to mitigations.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 4 / Heap internals and bug cards",
+      "status": "covered",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "evidence": "Heap lifecycle, tcache overview and UAF/double-free/heap-overflow cards with fixes/detection (pp. 25–26).",
+      "source": "Uploaded cybersecurity prompt; glibc docs",
+      "notes": ""
+    },
+    {
+      "id": "S28",
+      "title": "Phase 4 - seccomp",
+      "learning_objective": "Explain syscall filtering, threat-surface reduction, filter architecture checks and operational trade-offs.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Phase 4 / seccomp",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "seccomp purpose, filter limitations and policy design notes (p. 26).",
+      "source": "Uploaded cybersecurity prompt; Linux seccomp documentation",
+      "notes": ""
+    },
+    {
+      "id": "S29",
+      "title": "Phase 4 - Three staged exercises",
+      "learning_objective": "Practice gadget annotation, dynamic-linking inspection and heap lifetime analysis.",
+      "depth": [
+        "practise"
+      ],
+      "section": "Phase 4 / Exit checklist and challenges",
+      "status": "covered",
+      "pdf_pages": [
+        26
+      ],
+      "evidence": "Phase 4 checklist and three staged challenges with hints/acceptance criteria (p. 26).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S30",
+      "title": "Phase 5 - HTTP deep dive, Burp Suite Community and web workflow",
+      "learning_objective": "Use a dedicated browser profile, proxy/history and Repeater for approved lab requests.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / HTTP deep dive and Burp workflow",
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        31
+      ],
+      "evidence": "HTTP workflow, Burp Community proxy/repeater/certificate handling and practice steps (pp. 27, 31); Burp not installed on build host.",
+      "source": "Uploaded cybersecurity prompt; PortSwigger docs; OWASP WSTG",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S31",
+      "title": "Phase 5 - OWASP Top 10:2025 and WSTG 4.2",
+      "learning_objective": "Use the current awareness taxonomy and versioned testing methodology without treating Top 10 as a complete test plan.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Phase 5 / OWASP reference tables",
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "evidence": "OWASP Top 10:2025 and WSTG 4.2 mapping/reference tables (pp. 27–28).",
+      "source": "OWASP Top 10:2025; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S32",
+      "title": "Phase 5 - SQL injection and NoSQL injection",
+      "learning_objective": "Explain query-structure injection and fix it with bound parameters/schema validation.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / SQLi and additional vulnerability classes",
+      "status": "covered",
+      "pdf_pages": [
+        28
+      ],
+      "evidence": "SQL injection and NoSQL injection: root cause, safe query patterns, local SQLite proof and prevention (p. 28).",
+      "source": "Uploaded cybersecurity prompt; OWASP SQLi prevention cheat sheet",
+      "notes": "Local toy demonstration only; no third-party target or network exploitation is included."
+    },
+    {
+      "id": "S33",
+      "title": "Phase 5 - XSS",
+      "learning_objective": "Distinguish reflected/stored/DOM XSS and apply context-aware output encoding and safe sinks.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / XSS vulnerability card",
+      "status": "covered",
+      "pdf_pages": [
+        28
+      ],
+      "evidence": "XSS vulnerability card: contexts, root cause, safe output encoding and detection (p. 28).",
+      "source": "Uploaded cybersecurity prompt; OWASP XSS prevention cheat sheet",
+      "notes": ""
+    },
+    {
+      "id": "S34",
+      "title": "Phase 5 - CSRF",
+      "learning_objective": "Explain ambient browser credentials and server-side CSRF protections.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / CSRF vulnerability card",
+      "status": "covered",
+      "pdf_pages": [
+        28,
+        29
+      ],
+      "evidence": "CSRF threat model, browser credentials, mitigations and test cases (pp. 28–29).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S35",
+      "title": "Phase 5 - SSRF and XXE",
+      "learning_objective": "Model server-side trust boundaries and constrain outbound fetchers/external entity resolution.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / SSRF and additional vulnerability classes",
+      "status": "covered",
+      "pdf_pages": [
+        29
+      ],
+      "evidence": "SSRF/XXE trust-boundary explanation, root cause, URL/DNS/egress mitigations and practice prompt (p. 29).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S36",
+      "title": "Phase 5 - Broken access control and IDOR",
+      "learning_objective": "Test object ownership with two fake accounts and enforce authorization on every action.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / Access-control vulnerability card",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30
+      ],
+      "evidence": "Broken access control/IDOR card, ownership/role checks and two-user lab exercise (pp. 29–30).",
+      "source": "Uploaded cybersecurity prompt; OWASP ASVS 5.0.0",
+      "notes": ""
+    },
+    {
+      "id": "S37",
+      "title": "Phase 5 - Authentication and session flaws",
+      "learning_objective": "Review recovery, MFA, token entropy, cookie flags, rotation, revocation and rate limiting.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / Authentication and session card",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30
+      ],
+      "evidence": "Authentication/session lifecycle, session security and common failure/mitigation table (pp. 29–30).",
+      "source": "Uploaded cybersecurity prompt; OWASP ASVS 5.0.0",
+      "notes": ""
+    },
+    {
+      "id": "S38",
+      "title": "Phase 5 - File upload, command injection and insecure deserialization",
+      "learning_objective": "Explain upload trust, shell invocation risk and unsafe object deserialization with defensive fixes.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 5 / Vulnerability cards",
+      "status": "covered",
+      "pdf_pages": [
+        30,
+        31
+      ],
+      "evidence": "File upload, command injection and insecure deserialization vulnerability cards with root cause/fix/detection (pp. 30–31).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S39",
+      "title": "Phase 5 - Three staged web security labs",
+      "learning_objective": "Practise SQLi prevention, two-user access control and SSRF threat modelling in approved labs.",
+      "depth": [
+        "practise"
+      ],
+      "section": "Phase 5 / Exit checklist and challenges",
+      "status": "covered",
+      "pdf_pages": [
+        32
+      ],
+      "evidence": "Phase 5 easy/medium/hard web labs, hints, solution acceptance and SSRF reasoning prompt (p. 32).",
+      "source": "Uploaded cybersecurity prompt; PortSwigger Academy",
+      "notes": ""
+    },
+    {
+      "id": "S40",
+      "title": "Phase 6 - Rules of engagement and pentest methodology",
+      "learning_objective": "Produce written scope, permitted tests, exclusions, stop conditions, evidence handling and report.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 6 / Rules of engagement and assessment flow",
+      "status": "covered",
+      "pdf_pages": [
+        33,
+        34
+      ],
+      "evidence": "Rules of engagement and controlled assessment flow diagram with evidence/report stages (pp. 33–34).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S41",
+      "title": "Phase 6 - Reconnaissance and enumeration tools",
+      "learning_objective": "Use Nmap/gobuster/ffuf only on explicitly scoped lab assets; interpret results cautiously.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 6 / Authorized reconnaissance",
+      "status": "covered",
+      "pdf_pages": [
+        34
+      ],
+      "evidence": "Authorized localhost recon/enumeration workflow and Nmap/gobuster/ffuf tool notes (p. 34); scanners not installed on build host.",
+      "source": "Uploaded cybersecurity prompt; Nmap and tool documentation",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S42",
+      "title": "Phase 6 - Metasploit, privilege escalation and pivoting basics",
+      "learning_objective": "Understand these topics conceptually and practise only inside isolated intentionally vulnerable VMs/CTFs.",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "section": "Phase 6 / Methodology and lab-bound practice",
+      "status": "covered",
+      "pdf_pages": [
+        34,
+        35
+      ],
+      "evidence": "Metasploit context, Linux/Windows privilege-escalation categories and pivoting topology/authorization boundaries (pp. 34–35); no lateral-movement recipe.",
+      "source": "Uploaded cybersecurity prompt; platform-specific lab rules",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S43",
+      "title": "Phase 6 - Findings, evidence and reporting",
+      "learning_objective": "Write a reproducible finding with demonstrated impact, mitigation and retest plan.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 6 / Finding quality and reporting",
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "evidence": "Finding quality, evidence, root-cause, impact, remediation and retest report template (p. 35).",
+      "source": "Uploaded cybersecurity prompt; OWASP WSTG",
+      "notes": ""
+    },
+    {
+      "id": "S44",
+      "title": "Phase 6 - Three staged methodology exercises",
+      "learning_objective": "Draft scope, perform localhost inventory and write one minimal, evidence-based finding.",
+      "depth": [
+        "practise"
+      ],
+      "section": "Phase 6 / Exit checklist and challenges",
+      "status": "covered",
+      "pdf_pages": [
+        35
+      ],
+      "evidence": "Phase 6 exit checklist and staged methodology exercises (p. 35).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S45",
+      "title": "Phase 7 - Python automation with pwntools/requests",
+      "learning_objective": "Build narrow local automation with timeouts, input validation, bounded scope and structured output.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 7 / Python automation",
+      "status": "covered",
+      "pdf_pages": [
+        36
+      ],
+      "evidence": "Python automation patterns, requests/pwntools local workflow and reproducible task examples (p. 36); pwntools not installed.",
+      "source": "Uploaded cybersecurity prompt; pwntools and Python docs",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S46",
+      "title": "Phase 7 - Wireshark and tcpdump",
+      "learning_objective": "Capture self-owned lab traffic and distinguish encrypted payload from visible metadata.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 7 / Packet analysis",
+      "status": "covered",
+      "pdf_pages": [
+        36
+      ],
+      "evidence": "Packet analysis workflow and Wireshark/tcpdump capture/display-filter reference (p. 36); tools not installed.",
+      "source": "Uploaded cybersecurity prompt; Wireshark docs",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S47",
+      "title": "Phase 7 - AFL++ fuzzing",
+      "learning_objective": "Fuzz a small owned parser, minimize crashes and turn findings into regression tests.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Phase 7 / Fuzzing with AFL++",
+      "status": "covered",
+      "pdf_pages": [
+        37
+      ],
+      "evidence": "AFL++ workflow, local toy parser source and bounded run script; parser compiled/boundary-tested, AFL++ campaign not run (p. 37).",
+      "source": "Uploaded cybersecurity prompt; AFL++ Quick Start",
+      "notes": "The PDF teaches the workflow and provides bounded instructions; the named external tool was not installed/executed on the build host. Runtime status is disclosed separately in the execution evidence."
+    },
+    {
+      "id": "S48",
+      "title": "Phase 7 - Malware analysis concepts",
+      "learning_objective": "Perform static-first triage and explain safe isolated dynamic-analysis boundaries.",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "section": "Phase 7 / Malware analysis concepts",
+      "status": "covered",
+      "pdf_pages": [
+        37
+      ],
+      "evidence": "Malware analysis concepts, safe static-first workflow and disposable-VM precautions (p. 37).",
+      "source": "Uploaded cybersecurity prompt; defensive malware-analysis references",
+      "notes": ""
+    },
+    {
+      "id": "S49",
+      "title": "Phase 7 - Three staged tooling exercises",
+      "learning_objective": "Automate local HTTP metadata, annotate a packet capture and triage a fuzzed toy parser.",
+      "depth": [
+        "practise"
+      ],
+      "section": "Phase 7 / Exit checklist and challenges",
+      "status": "covered",
+      "pdf_pages": [
+        37
+      ],
+      "evidence": "Phase 7 exit checklist and staged tooling exercises with hints/acceptance criteria (p. 37).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S50",
+      "title": "Phase 8 - Capstone: 3 CTFs, 10 Pwn, 10 RE, 10 Web and 5 write-ups",
+      "learning_objective": "Meet the supplied portfolio targets with disclosure rules and safe write-ups.",
+      "depth": [
+        "practise",
+        "reference"
+      ],
+      "section": "Phase 8 / Capstone requirements and acceptance",
+      "status": "covered",
+      "pdf_pages": [
+        38
+      ],
+      "evidence": "Capstone requirements: 3 CTFs, 10 Pwn, 10 RE, 10 Web and 5 write-ups with evidence criteria (p. 38).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S51",
+      "title": "Phase 8 - Specialization comparison: Pwn, RE, Web, Malware, Red/Blue",
+      "learning_objective": "Use project evidence and preferences to choose a primary and secondary track.",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "section": "Phase 8 / Specialization comparison",
+      "status": "covered",
+      "pdf_pages": [
+        39
+      ],
+      "evidence": "Specialization comparison across Pwn, RE, Web, Malware, Red and Blue with fit/portfolio evidence (p. 39).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S52",
+      "title": "Phase 8 - Three staged capstone exercises",
+      "learning_objective": "Audit portfolio, trial one task per track and peer-reproduce a permitted lab.",
+      "depth": [
+        "practise"
+      ],
+      "section": "Phase 8 / Final exit checklist and challenges",
+      "status": "covered",
+      "pdf_pages": [
+        39
+      ],
+      "evidence": "Final exit checklist and three staged capstone exercises with hint/acceptance criteria (p. 39).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S53",
+      "title": "Universal learning format: diagrams, commands, output, mistakes, exercises and self-checks",
+      "learning_objective": "Provide a consistent learning loop and label output as verified, illustrative or not executed.",
+      "depth": [
+        "reference"
+      ],
+      "section": "Across all phases / How to use this guide",
+      "status": "covered",
+      "pdf_pages": [
+        3,
+        10,
+        14,
+        17,
+        22,
+        26,
+        32,
+        35,
+        37,
+        39
+      ],
+      "evidence": "Consistent teach → diagram → command/example → output → common mistake → practice → self-check structure, with phase exercises (pp. 3, 10, 14, 17, 22, 26, 32, 35, 37, 39).",
+      "source": "Uploaded cybersecurity prompt",
+      "notes": ""
+    },
+    {
+      "id": "S54",
+      "title": "Arch Linux package setup, AUR caution and Python venv",
+      "learning_objective": "Provide Arch-native install guidance and isolate Python tooling.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Phase 0 / Arch Linux tool setup",
+      "status": "covered",
+      "pdf_pages": [
+        9
+      ],
+      "evidence": "Arch Linux package setup, version/dependency verification, AUR safety, Python venv and tool installation steps (p. 9).",
+      "source": "Uploaded cybersecurity prompt; Arch Linux package database; pwntools docs",
+      "notes": ""
+    },
+    {
+      "id": "S55",
+      "title": "Vulnerability cards with root cause, proof idea, fix and detection",
+      "learning_objective": "Provide a card for each main memory-safety and web application bug family.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Phases 3-5 / Vulnerability cards",
+      "status": "covered",
+      "pdf_pages": [
+        19,
+        21,
+        22,
+        25,
+        26,
+        28,
+        29,
+        30
+      ],
+      "evidence": "Vulnerability cards consistently state root cause, safe local proof idea, fix and detection across Pwn/heap/web sections (pp. 19, 21–22, 25–26, 28–30).",
+      "source": "Uploaded cybersecurity prompt; OWASP cheat sheets",
+      "notes": ""
+    }
+  ]
+}

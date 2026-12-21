@@ -1,0 +1,4 @@
+device=cpu samples=1797 train=1437 test=360
+shape_trace=[(2, 1, 8, 8), (2, 16, 8, 8), (2, 16, 4, 4), (2, 10)]
+final_test_accuracy=0.9639 epochs=24
+Assertions: PASS

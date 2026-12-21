@@ -1,0 +1,325 @@
+/* Cybersecurity Field Manual — editorial print system */
+@page {
+  size: A4;
+  margin: 18mm 17mm 19mm 17mm;
+  @top-left {
+    content: "FIELD MANUAL  /  LINUX SECURITY";
+    font-family: Inter, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 650;
+    letter-spacing: 1pt;
+    color: #6f716d;
+    border-bottom: 0.6pt solid #d9d4c9;
+    padding-bottom: 3.2mm;
+  }
+  @top-right {
+    content: "CYBERSECURITY  •  V2.0";
+    font-family: Inter, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: .55pt;
+    color: #a34d3b;
+    border-bottom: 0.6pt solid #d9d4c9;
+    padding-bottom: 3.2mm;
+  }
+  @bottom-left {
+    content: "PWN  /  RE  /  WEB  /  SECURITY ENGINEERING";
+    font-family: Inter, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: .45pt;
+    color: #77766f;
+    border-top: 0.6pt solid #d9d4c9;
+    padding-top: 2.8mm;
+  }
+  @bottom-right {
+    content: counter(page) "  /  " counter(pages);
+    font-family: Inter, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 650;
+    color: #a34d3b;
+    border-top: 0.6pt solid #d9d4c9;
+    padding-top: 2.8mm;
+  }
+}
+
+:root {
+  --paper: #f7f5ef;
+  --ink: #232725;
+  --muted: #696e68;
+  --rust: #a84f3d;
+  --rust-pale: #f3e8e2;
+  --green: #4e685f;
+  --green-pale: #e8eee9;
+  --gold: #a9823f;
+  --gold-pale: #f3eedf;
+  --line: #d9d5ca;
+  --surface: #efede6;
+  --code-bg: #222a29;
+  --code-ink: #f2f0e8;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, sans-serif;
+  font-size: 10.6pt;
+  line-height: 1.43;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { width: 100%; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+strong { color: #202623; font-weight: 700; }
+em { color: #485850; }
+a { color: #974b39; text-decoration: none; overflow-wrap: anywhere; }
+
+h1, h2, h3, h4 {
+  font-family: "Noto Serif", Georgia, serif;
+  color: var(--ink);
+  line-height: 1.16;
+  break-after: avoid-page;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 23pt;
+  font-weight: 700;
+  letter-spacing: -.45pt;
+  margin: 17pt 0 9pt;
+  padding-bottom: 5pt;
+  border-bottom: 1.6pt solid var(--rust);
+}
+h2 {
+  font-size: 15.2pt;
+  font-weight: 650;
+  margin: 16pt 0 7pt;
+  color: #28342e;
+}
+h3 {
+  font-size: 11.6pt;
+  font-weight: 700;
+  margin: 11pt 0 4pt;
+  color: var(--rust);
+}
+h4 {
+  font-family: Inter, sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  margin: 9pt 0 4pt;
+  color: var(--green);
+}
+
+/* Phase openers are deliberately editorial rather than oversized decorative cards. */
+main > h1,
+body > h1,
+#content > h1,
+h1.chapter-opener {
+  break-before: page;
+  page-break-before: always;
+  padding-top: 3mm;
+  margin-top: 0;
+}
+.cover {
+  min-height: 246mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 19mm 13mm 18mm;
+  margin: 0;
+  color: #f6f3eb;
+  background: #242b29;
+  border-left: 5pt solid var(--rust);
+  break-after: page;
+  page-break-after: always;
+  position: relative;
+}
+.cover::before {
+  content: "SECURITY ENGINEERING  /  PRACTICAL FIELD MANUAL";
+  display: block;
+  color: #d4b98b;
+  letter-spacing: 1.8pt;
+  font: 700 8pt Inter, sans-serif;
+  margin-bottom: 24pt;
+}
+.cover h1 {
+  color: #fbf8ef;
+  border: 0;
+  font-size: 42pt;
+  line-height: 1.02;
+  letter-spacing: -1.4pt;
+  margin: 0 0 9pt;
+  padding: 0;
+  max-width: 145mm;
+}
+.cover h2 {
+  color: #d9b39f;
+  font: 600 14pt Inter, sans-serif;
+  line-height: 1.4;
+  margin: 0 0 25pt;
+  max-width: 145mm;
+}
+.cover p {
+  color: #e8e5dc;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  margin: 3pt 0;
+  max-width: 150mm;
+}
+.cover strong { color: #f4d4b5; }
+.cover::after {
+  content: "LINUX  •  X86-64  •  REVERSE ENGINEERING  •  WEB APPSEC";
+  color: #aebbb2;
+  font: 650 7pt Inter, sans-serif;
+  letter-spacing: 1.15pt;
+  margin-top: 34pt;
+}
+
+#TOC {
+  break-after: page;
+  page-break-after: always;
+  padding: 3mm 0 0;
+}
+#TOC::before {
+  content: "CONTENTS";
+  display: block;
+  color: var(--rust);
+  font: 700 8pt Inter, sans-serif;
+  letter-spacing: 1.9pt;
+  margin: 0 0 13pt;
+}
+#TOC ul { margin: 0 0 4pt 13pt; padding: 0; }
+#TOC li { padding: 4.0pt 0; margin: 0; font-size: 10pt; line-height: 1.28; }
+#TOC > ul { margin-left: 0; }
+#TOC a { color: #34423b; }
+
+ul, ol { margin: 3pt 0 8pt 19pt; padding: 0; }
+li { margin: 2.3pt 0; padding-left: 1pt; }
+blockquote {
+  margin: 8pt 0 10pt;
+  padding: 8pt 11pt;
+  background: var(--green-pale);
+  border-left: 2.8pt solid var(--green);
+  color: #35453e;
+}
+hr { border: 0; border-top: 0.8pt solid var(--line); margin: 14pt 0; }
+
+figure {
+  margin: 10pt auto 12pt;
+  padding: 7pt 8pt 6pt;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background: #fbfaf6;
+  border: 0.7pt solid var(--line);
+}
+figure img { max-width: 100%; max-height: 142mm; height: auto; object-fit: contain; }
+figcaption {
+  color: var(--muted);
+  font: 600 8.4pt Inter, sans-serif;
+  text-align: left;
+  margin: 5pt 2pt 0;
+}
+
+/* Code is designed for print at 8.5–9pt, not squeezed to fit an arbitrary page count. */
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-left: 3pt solid var(--rust);
+  padding: 9pt 10pt;
+  margin: 7pt 0 10pt;
+  font: 8.65pt/1.35 "DejaVu Sans Mono", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  tab-size: 4;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+code {
+  background: #eeece5;
+  color: #7b3f32;
+  padding: 1pt 2.5pt;
+  font: 8.8pt "DejaVu Sans Mono", monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Syntax highlighting: restrained, high-contrast and monochrome-safe. */
+pre .kw { color: #e5bd83; }
+pre .st { color: #a9c6a7; }
+pre .co { color: #aebbb2; }
+pre .fu { color: #d9b39f; }
+pre .op { color: #f1e7d3; }
+
+.table-wrap, table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 11pt;
+  font-size: 9.05pt;
+  line-height: 1.3;
+}
+thead { display: table-header-group; }
+tfoot { display: table-footer-group; }
+table tr { break-inside: avoid; page-break-inside: avoid; }
+th {
+  text-align: left;
+  background: #e8e3d8;
+  color: #29342e;
+  font-weight: 700;
+}
+th, td {
+  border-bottom: .65pt solid #d5d0c5;
+  padding: 5pt 6pt;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #f0eee7; }
+
+/* A restrained set of semantic callouts; no generic card wall. */
+.callout {
+  margin: 9pt 0 11pt;
+  padding: 8pt 10pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background: var(--gold-pale);
+  border-left: 2.8pt solid var(--gold);
+}
+.callout strong:first-child { color: #715522; }
+.warning, .safety, .danger {
+  background: var(--rust-pale);
+  border-left-color: var(--rust);
+}
+.tip, .key-idea, .takeaway {
+  background: var(--green-pale);
+  border-left-color: var(--green);
+}
+
+.small, .caption, .source-note { color: var(--muted); font-size: 8.3pt; }
+.source-note { border-top: .6pt solid var(--line); padding-top: 4pt; }
+
+@media print {
+  html, body { background: var(--paper); }
+  h1, h2, h3, h4 { break-after: avoid-page; page-break-after: avoid; }
+  figure, .callout { break-inside: avoid; page-break-inside: avoid; }
+  table { break-inside: auto; page-break-inside: auto; }
+  pre { break-inside: avoid; page-break-inside: avoid; }
+  a { color: #974b39; }
+}
+
+
+/* The phase plan is a self-contained reference page; do not split its rows. */
+.roadmap-table {
+  break-before: page;
+  page-break-before: always;
+}
+.roadmap-table h3 { margin-top: 0; }
+
+/* Keep each three-level challenge table with its associated reasoning prompt. */
+.challenge-set {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

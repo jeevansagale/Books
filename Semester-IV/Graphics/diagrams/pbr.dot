@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.22", nodesep="0.20", ranksep="0.22", fontname="Lato", label="PHYSICALLY BASED SHADING: INPUTS TO DISPLAY", labelloc=t, fontsize=23, fontcolor="#24282b"];
+  node [shape=box, style="rounded,filled", fillcolor="#e5f1ef", color="#147f83", penwidth=1.6, fontname="Lato", fontsize=15, fontcolor="#24282b", margin="0.18,0.12", width=5.8];
+  edge [color="#68757a", penwidth=1.5, arrowsize=0.8, fontname="Lato", fontsize=11, fontcolor="#51595d"];
+  input [label="MATERIAL + GEOMETRY INPUTS\nBase colour · metallic · roughness · normal N · view V · light L"];
+  brdf [label="MICROFACET BRDF\nFresnel F · normal distribution D · geometry / masking G", fillcolor="#f7e9e1", color="#b94f30"];
+  direct [label="DIRECT LIGHTING\nBRDF × incident radiance × max(N · L, 0)"];
+  indirect [label="INDIRECT LIGHTING\nImage-based lighting / environment integration"];
+  result [label="LINEAR HDR RADIANCE\nCombine direct and indirect contributions"];
+  tone [label="DISPLAY TRANSFORM\nExposure → tone mapping → display transfer function", fillcolor="#f5efdf", color="#a9782f"];
+  input -> brdf -> direct -> result;
+  indirect -> result;
+  result -> tone;
+}

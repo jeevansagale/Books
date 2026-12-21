@@ -1,0 +1,5 @@
+X.shape=(4, 3) W.shape=(3, 2) (X@W).shape=(4, 2)
+dot=4.0 norm_v=3.0
+mean=5.0 population_variance=4.0
+gradient_analytic=-2.400000 gradient_finite_difference=-2.400000
+math_drills=PASS

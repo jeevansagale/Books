@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="Security Engineering Study Notes" name="author"/>
+<meta content="2026-12-21" name="dcterms.date"/>
+<title>Cybersecurity Field Guide — Version 2.0</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+
+<section class="cover" id="cybersecurity">
+<h1>CYBERSECURITY</h1>
+<h2 id="binary-exploitation-reverse-engineering-web-security-pentesting">Binary
+Exploitation · Reverse Engineering · Web Security · Pentesting</h2>
+<p><strong>Type:</strong> Practical self-study field guide and lab
+workbook<br/>
+<strong>Audience:</strong> C/C++ programmer, basic Python, Arch Linux
+user, new to security<br/>
+<strong>Architecture focus:</strong> Linux x86-64 / ELF / System V AMD64
+ABI<br/>
+<strong>Roadmap:</strong> 9 phases · 27 staged exercises · 15 primary
+vulnerability cards<br/>
+<strong>Prepared:</strong> 21 December 2026 · <strong>Version:</strong>
+2.0<br/>
+<strong>Lab rule:</strong> owned systems, local toy programs, CTFs and
+platform-authorized labs only</p>
+<p><strong>Purpose:</strong> build transferable security fundamentals,
+then compare Pwn, Reverse Engineering, Web AppSec, Malware Analysis and
+Red/Blue Team work before committing to a specialization.</p>
+</section><nav id="TOC" role="doc-toc">
+<ul>
+
+<li><a href="#how-to-use-this-guide" id="toc-how-to-use-this-guide">How
+to use this guide</a></li>
+<li><a href="#scope-authorization-and-safety" id="toc-scope-authorization-and-safety">Scope, authorization and
+safety</a></li>
+<li><a href="#roadmap-and-estimated-effort" id="toc-roadmap-and-estimated-effort">Roadmap and estimated
+effort</a></li>
+<li><a href="#phase-0-foundations" id="toc-phase-0-foundations">Phase 0
+— Foundations</a>
+</li>
+<li><a href="#phase-1-computer-internals-for-security" id="toc-phase-1-computer-internals-for-security">Phase 1 — Computer
+internals for security</a>
+</li>
+<li><a href="#phase-2-reverse-engineering" id="toc-phase-2-reverse-engineering">Phase 2 — Reverse engineering</a>
+</li>
+<li><a href="#phase-3-binary-exploitation-fundamentals-pwn" id="toc-phase-3-binary-exploitation-fundamentals-pwn">Phase 3 — Binary
+exploitation fundamentals (Pwn)</a>
+</li>
+<li><a href="#phase-4-intermediate-pwn" id="toc-phase-4-intermediate-pwn">Phase 4 — Intermediate pwn</a>
+</li>
+<li><a href="#phase-5-web-application-security" id="toc-phase-5-web-application-security">Phase 5 — Web application
+security</a>
+</li>
+<li><a href="#phase-6-pentesting-methodology" id="toc-phase-6-pentesting-methodology">Phase 6 — Pentesting
+methodology</a>
+</li>
+<li><a href="#phase-7-tools-automation-and-fuzzing" id="toc-phase-7-tools-automation-and-fuzzing">Phase 7 — Tools,
+automation and fuzzing</a>
+</li>
+<li><a href="#phase-8-capstone-and-specialization" id="toc-phase-8-capstone-and-specialization">Phase 8 — Capstone and
+specialization</a>
+</li>
+<li><a href="#quick-reference" id="toc-quick-reference">Quick
+reference</a>
+</li>
+</ul>
+</nav>
+<h2 id="how-to-use-this-guide">How to use this guide</h2>
+<ul>
+<li>Follow the phases in order, but spend more time on the areas that
+hold your interest.</li>
+<li>Every exploit exercise in this guide is limited to a local toy
+binary, a disposable VM/container, a CTF or an explicitly authorized
+training platform.</li>
+<li>Read the mitigation beside every vulnerability. Understanding how to
+prevent a bug is part of understanding the bug.</li>
+<li>Record tool versions, commands, observations and the root cause in
+<code>examples/writeup_template.md</code>.</li>
+<li>Each topic follows a learning loop: core idea and mental model →
+diagram/table → commands or code → verified / illustrative /
+not-executed output → common mistake → exercise → self-check.</li>
+<li>Treat challenge platforms as scoped environments: follow their
+current rules and disclosure policies; never publish active flags or
+spoilers before permitted.</li>
+<li>The hours below are estimates for focused theory + implementation +
+practice, not deadlines.</li>
+</ul>
+<h2 id="scope-authorization-and-safety">Scope, authorization and
+safety</h2>
+<p><strong>A security tool is not permission.</strong> A system being
+publicly reachable, having a login page, or appearing in a search result
+does not authorize testing it. The default scope is only your own local
+machine, a lab you created, a CTF target while the event rules allow it,
+or a platform’s intentionally vulnerable training instance.</p>
+<p>Before a third-party assessment, obtain written authorization that
+identifies assets, dates, tester identities, permitted tests, prohibited
+actions, rate limits, test accounts, data handling and emergency
+contacts. Use <code>examples/scope_template.md</code>. Stop immediately
+if you cross scope, affect availability, encounter real user data, or
+expose secrets.</p>
+<p><strong>Never use these labs for:</strong> public-IP or third-party
+scanning without approval; credential harvesting; phishing;
+denial-of-service; persistence; destructive changes; lateral movement
+outside scope; data exfiltration; or malware execution on a host
+machine.</p>
+<figure>
+<img alt="Safe lab topology" src="diagrams/lab_isolation.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Safe lab topology</figcaption>
+</figure>
+<h3 id="lab-isolation-checklist">Lab isolation checklist</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Required setup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary exploitation</td>
+<td>Local console process; no network listener; non-root user;
+disposable build directory</td>
+</tr>
+<tr class="even">
+<td>Web applications</td>
+<td>Local Docker network or VM; bind ports to <code>127.0.0.1</code>;
+synthetic data only</td>
+</tr>
+<tr class="odd">
+<td>VM networking</td>
+<td>Host-only or isolated network; do not use bridged mode for
+intentionally vulnerable targets</td>
+</tr>
+<tr class="even">
+<td>Snapshots</td>
+<td>Snapshot before each lab; revert after unexpected behavior</td>
+</tr>
+<tr class="odd">
+<td>Secrets</td>
+<td>Use fake credentials and test tokens; never reuse real
+passwords</td>
+</tr>
+<tr class="even">
+<td>Malware concepts</td>
+<td>Static analysis first; isolated disposable VM; disable shared
+folders, clipboard, USB passthrough and normal network access</td>
+</tr>
+<tr class="odd">
+<td>Evidence</td>
+<td>Redact tokens, cookies, personal data and internal host details from
+write-ups</td>
+</tr>
+</tbody>
+</table>
+<h3 id="local-docker-network">Local Docker network</h3>
+<p>Pull required lab images before isolating the lab, then create a
+Docker internal network. <code>--internal</code> restricts connectivity
+to other networks; containers on that network can communicate with one
+another. Bind any published service to loopback only [R10, R30,
+R33].</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co"># Pull before creating the isolated run environment.</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">sudo</span> docker pull bkimminich/juice-shop</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="co"># Create an internal-only bridge network.</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">sudo</span> docker network create <span class="at">--driver</span> bridge <span class="at">--internal</span> cyber-lab</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="co"># Publish the lab only on this machine's loopback interface.</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="fu">sudo</span> docker run <span class="at">--rm</span> <span class="at">--name</span> juice-shop <span class="at">--network</span> cyber-lab <span class="dt">\</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>  <span class="at">-p</span> 127.0.0.1:3000:3000 bkimminich/juice-shop</span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a><span class="co"># In another terminal, verify the local lab responds.</span></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> http://127.0.0.1:3000/</span></code></pre></div>
+<p>Do not attach this container to a second, internet-connected network.
+Docker daemon access is highly privileged; treat membership in the
+<code>docker</code> group as root-equivalent, and use
+<code>sudo docker</code> unless you have deliberately reviewed that
+security trade-off.</p>
+<h2 id="roadmap-and-estimated-effort">Roadmap and estimated effort</h2>
+<figure>
+<img alt="Nine-phase roadmap" src="diagrams/roadmap.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Nine-phase roadmap</figcaption>
+</figure>
+<section class="roadmap-table" id="planning-range-and-exit-evidence">
+<h3>Planning range and exit evidence</h3>
+<table>
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 21%"/>
+<col style="width: 28%"/>
+<col style="width: 21%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Phase</th>
+<th>Focus</th>
+<th style="text-align: right;">Estimated hours</th>
+<th>Exit evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>Linux, networking, Python, Git, safe labs</td>
+<td style="text-align: right;">10–14</td>
+<td>Bandit levels + local HTTP capture</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>x86-64, stack/heap, ELF, ABI, compile/link/load</td>
+<td style="text-align: right;">12–16</td>
+<td>Explain a C function from source to disassembly</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td>Reverse engineering and debugging</td>
+<td style="text-align: right;">18–24</td>
+<td>Crackme-style program analysis + notes</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>Pwn fundamentals</td>
+<td style="text-align: right;">20–28</td>
+<td>Explain and reproduce local ret2win; describe defenses</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td>Intermediate pwn</td>
+<td style="text-align: right;">25–32</td>
+<td>Trace a basic ROP chain and heap bug in a CTF lab</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td>Web application security</td>
+<td style="text-align: right;">20–26</td>
+<td>Complete beginner PortSwigger labs + secure fixes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td>Pentest methodology</td>
+<td style="text-align: right;">12–18</td>
+<td>Written scope, evidence and report for a lab</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td>Tooling, scripting, fuzzing, malware concepts</td>
+<td style="text-align: right;">16–22</td>
+<td>Local automation + fuzzing report</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td>Capstone and specialization decision</td>
+<td style="text-align: right;">20–30</td>
+<td>CTFs, write-ups and portfolio review</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total planning range:</strong> approximately 153–210 focused
+hours. Pwn, RE and web are deliberately all sampled before choosing a
+primary track.</p>
+</section>
+<hr/>
+<h1 class="chapter-opener" id="phase-0-foundations">Phase 0 — Foundations</h1>
+<h2 id="linux-workflow">0.1 Linux workflow</h2>
+<p>You already use Arch and C/C++; focus on security-relevant Linux
+behavior rather than relearning shell basics.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Commands / concepts</th>
+<th>What to understand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Processes</td>
+<td><code>ps</code>, <code>top</code>, <code>pgrep</code>,
+<code>kill</code>, <code>/proc/&lt;pid&gt;/</code></td>
+<td>PID, parent process, environment, memory map</td>
+</tr>
+<tr class="even">
+<td>Files / permissions</td>
+<td><code>stat</code>, <code>file</code>, <code>chmod</code>,
+<code>chown</code>, <code>umask</code>, <code>getfacl</code></td>
+<td>owner/group/mode, execute bit, ACL</td>
+</tr>
+<tr class="odd">
+<td>Services / logs</td>
+<td><code>systemctl</code>, <code>journalctl</code></td>
+<td>unit state, boot logs, service boundaries</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td><code>findmnt</code>, <code>lsblk</code>, <code>mount</code></td>
+<td>filesystems, mount options, removable media</td>
+</tr>
+<tr class="odd">
+<td>Networking</td>
+<td><code>ip</code>, <code>ss</code>, <code>resolvectl</code>,
+<code>curl</code></td>
+<td>interfaces, routes, listeners, DNS</td>
+</tr>
+<tr class="even">
+<td>Packages</td>
+<td><code>pacman -Qi</code>, <code>pacman -Si</code>,
+<code>pacman -Qm</code></td>
+<td>package provenance and update state</td>
+</tr>
+<tr class="odd">
+<td>Debugging</td>
+<td><code>file</code>, <code>readelf</code>, <code>objdump</code>,
+<code>strace</code></td>
+<td>binary type, ELF metadata, disassembly, syscalls</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exercise:</strong> run <code>id</code>,
+<code>uname -a</code>, <code>ip addr</code>, <code>ip route</code>,
+<code>ss -tulpn</code>, <code>file /bin/ls</code>,
+<code>readelf -h /bin/ls</code>. Record what each command proves and
+what it does not prove.</p>
+<h2 id="networking-and-http-essentials">0.2 Networking and HTTP
+essentials</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Minimum useful model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IP</td>
+<td>Addressing and routing between networks</td>
+</tr>
+<tr class="even">
+<td>TCP</td>
+<td>Reliable, ordered byte stream; connection state</td>
+</tr>
+<tr class="odd">
+<td>UDP</td>
+<td>Datagram transport without TCP’s delivery/order guarantees</td>
+</tr>
+<tr class="even">
+<td>DNS</td>
+<td>Name-to-record resolution; cache and TTL matter</td>
+</tr>
+<tr class="odd">
+<td>Port</td>
+<td>Transport-layer endpoint identifier, not an application by
+itself</td>
+</tr>
+<tr class="even">
+<td>TLS</td>
+<td>Authenticated encrypted channel; certificate validation matters</td>
+</tr>
+<tr class="odd">
+<td>HTTP</td>
+<td>Request/response application protocol; methods, headers, status,
+body</td>
+</tr>
+<tr class="even">
+<td>Cookie</td>
+<td>Browser-stored name/value metadata, often used for sessions</td>
+</tr>
+<tr class="odd">
+<td>Same-origin</td>
+<td>Scheme + host + port boundary used by browser security models</td>
+</tr>
+<tr class="even">
+<td>CORS</td>
+<td>Server-controlled browser permission for cross-origin script reads;
+not authentication</td>
+</tr>
+</tbody>
+</table>
+<h3 id="http-request-shape">HTTP request shape</h3>
+<pre class="http"><code>GET /account HTTP/1.1
+Host: lab.local
+Cookie: session=LAB_FAKE_TOKEN
+Accept: text/html
+User-Agent: LabBrowser/1.0</code></pre>
+<p>A response contains a status line, headers and an optional body.
+Inspect the request and response; do not assume that a browser button
+sends only the visible form fields.</p>
+<figure>
+<img alt="Web request flow" src="diagrams/web_flow.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Web request flow</figcaption>
+</figure>
+<p><strong>Executed local demonstration:</strong>
+<code>examples/local_http_demo.py</code> binds to <code>127.0.0.1</code>
+on an ephemeral port, sends one HTTP request to itself and asserts the
+response. It never connects to an external host.</p>
+<pre class="text"><code>Request: GET /health HTTP/1.1 to 127.0.0.1:&lt;ephemeral-port&gt;
+Status: 200
+Content-Type: text/plain; charset=utf-8
+X-Lab-Only: true
+Body: CYBER_LAB_HTTP_OK
+Loopback HTTP assertions: PASS</code></pre>
+<h2 id="python-git-and-note-taking">0.3 Python, Git and note-taking</h2>
+<ul>
+<li>Python: functions, bytes vs strings, <code>struct</code>,
+<code>subprocess</code>, sockets, exceptions, virtual environments and
+<code>requests</code>/<code>urllib</code>.</li>
+<li>Git: commits, branches, diff, tags and a clean repository per
+lab.</li>
+<li>Notes: keep a <code>README.md</code>, exact tool versions, commands,
+expected vs observed output, root cause, fix and citations.</li>
+<li>Never commit challenge flags from active events, secrets, real
+target data or credentials.</li>
+</ul>
+<h3 id="arch-linux-tool-setup">Arch Linux tool setup</h3>
+<p>Arch is rolling-release. Refresh the system and inspect package
+details before installing; exact versions change independently of this
+guide. The following package names were checked against the Arch package
+database on 21 December 2026 [R11-R14].</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="fu">sudo</span> pacman <span class="at">-Syu</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="fu">sudo</span> pacman <span class="at">-S</span> <span class="at">--needed</span> base-devel gcc clang make binutils gdb pwndbg <span class="dt">\</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>  radare2 ghidra strace ltrace file git python python-pip <span class="dt">\</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>  nmap wireshark-qt tcpdump docker afl++ pax-utils openssl</span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a><span class="co"># Inspect current versions and dependency changes before heavy installs.</span></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="ex">pacman</span> <span class="at">-Si</span> gdb pwndbg ghidra radare2 nmap wireshark-qt docker afl++</span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a><span class="ex">pacman</span> <span class="at">-Q</span> gdb pwndbg ghidra radare2</span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a><span class="ex">archlinux-java</span> status</span></code></pre></div>
+<p>Notes:</p>
+<ul>
+<li><code>binutils</code> provides <code>objdump</code>,
+<code>readelf</code>, <code>nm</code> and related tools.
+<code>gdb</code> is the debugger; <code>pwndbg</code> is a GDB
+enhancement. GEF is an alternative. Enable one GDB enhancement at a time
+to avoid conflicting startup configurations [R11, R12].</li>
+<li>The current Arch <code>ghidra</code> package is Ghidra 12.2 and
+depends on a Java 25 environment. Your existing Android Studio JDK 21
+may be used by other projects; inspect the transaction and
+<code>archlinux-java status</code> before installing. Do not switch the
+system default blindly [R13].</li>
+<li><code>radare2</code> provides <code>r2</code>; Cutter is an optional
+GUI frontend. <code>strace</code> traces system calls;
+<code>ltrace</code> traces dynamic-library calls; Nmap is for authorized
+asset inventory; Wireshark/tcpdump inspect traffic; AFL++ fuzzes
+programs you own or are explicitly allowed to test [R11, R14].</li>
+<li>For optional AUR software, inspect the PKGBUILD, maintainer history,
+dependencies and build steps before installing. AUR recipes are
+user-submitted build instructions, not official binary packages. Do not
+run an unfamiliar install script as root.</li>
+<li>Docker is optional. Do not add yourself to the <code>docker</code>
+group casually: access to the Docker daemon is highly privileged and can
+effectively grant root-level host control [R10].</li>
+<li>Burp Suite Community Edition is installed using PortSwigger’s
+official Linux installer. Community provides the manual proxy/history,
+Repeater, Decoder, Sequencer and Comparer; Intruder is limited and the
+automated vulnerability scanner is a Professional feature [R15].</li>
+</ul>
+<h3 id="python-tool-isolation">Python tool isolation</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/security-labs/pwntools-demo</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="bu">cd</span> ~/security-labs/pwntools-demo</span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">--upgrade</span> pip</span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install pwntools</span>
+<span id="cb5-7"><a aria-hidden="true" href="#cb5-7" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">'from pwn import context; print("pwntools import: OK")'</span></span></code></pre></div>
+<p>Use a project virtual environment; do not use <code>sudo pip</code>.
+Pwntools documents Arch as a supported POSIX-like environment, while
+noting Ubuntu LTS as its best-supported platform [R16]. Record
+<code>python -c 'import pwnlib; print(pwnlib.__version__)'</code> in
+your lab notes.</p>
+<h2 id="phase-0-exit-checklist">Phase 0 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Navigate <code>/proc</code>, inspect
+permissions, processes and listeners.</label></li>
+<li><label><input type="checkbox"/>Explain DNS lookup, TCP handshake,
+HTTP request and TLS certificate role.</label></li>
+<li><label><input type="checkbox"/>Capture one local request/response
+and explain its headers.</label></li>
+<li><label><input type="checkbox"/>Create a Git repository and Python
+virtual environment.</label></li>
+<li><label><input type="checkbox"/>Start and stop a disposable isolated
+lab without publishing it to a LAN.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — Bandit early levels</td>
+<td>Use <code>ls</code>, <code>cat</code>, <code>file</code>,
+<code>find</code> and <code>grep</code>.</td>
+<td>Read the challenge text; inspect hidden files and permissions.</td>
+<td>Complete the beginner Bandit path; keep notes, never publish
+passwords.</td>
+</tr>
+<tr class="even">
+<td>Medium — local HTTP trace</td>
+<td>Run <code>local_http_demo.py</code>.</td>
+<td>Identify request line, response status and custom header.</td>
+<td>Explain each field and show the saved output.</td>
+</tr>
+<tr class="odd">
+<td>Hard — lab isolation</td>
+<td>Create a local-only container network.</td>
+<td>Use Docker’s <code>--internal</code> and a <code>127.0.0.1</code>
+port bind.</td>
+<td>Demonstrate local browser access and no external container route;
+remove the network afterwards.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why does a loopback bind reduce
+exposure compared with publishing on <code>0.0.0.0</code>?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-1-computer-internals-for-security">Phase 1 — Computer
+internals for security</h1>
+<h2 id="x86-64-registers-and-calling-convention">1.1 x86-64 registers
+and calling convention</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Register</th>
+<th>Common role in System V AMD64 ABI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>RAX</code></td>
+<td>Return value; syscall number in Linux syscall ABI</td>
+</tr>
+<tr class="even">
+<td><code>RDI</code>, <code>RSI</code>, <code>RDX</code>,
+<code>RCX</code>, <code>R8</code>, <code>R9</code></td>
+<td>First six integer/pointer function arguments in that order</td>
+</tr>
+<tr class="odd">
+<td><code>RSP</code></td>
+<td>Stack pointer</td>
+</tr>
+<tr class="even">
+<td><code>RBP</code></td>
+<td>Common frame pointer when compiler uses one; not guaranteed</td>
+</tr>
+<tr class="odd">
+<td><code>RBX</code>, <code>RBP</code>,
+<code>R12</code>–<code>R15</code></td>
+<td>Callee-saved registers</td>
+</tr>
+<tr class="even">
+<td><code>RIP</code></td>
+<td>Instruction pointer</td>
+</tr>
+<tr class="odd">
+<td><code>EFLAGS</code></td>
+<td>Condition/control flags</td>
+</tr>
+</tbody>
+</table>
+<p>The x86-64 System V ABI defines parameter passing, preserved
+registers, stack alignment and process calling conventions [R5].
+Compiler optimization can omit frame pointers and rearrange local
+variables; never assume a fixed stack layout without inspecting the
+binary.</p>
+<h3 id="endianness-how-multi-byte-values-occupy-memory">Endianness: how
+multi-byte values occupy memory</h3>
+<p><strong>Idea:</strong> Endianness defines the order of bytes in
+memory for a multi-byte scalar. x86-64 uses little-endian
+representation: the least-significant byte is stored at the lowest
+address [R5].</p>
+<p>For the 32-bit value <code>0x12345678</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Address (low → high)</th>
+<th style="text-align: right;">Byte</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>p + 0</code></td>
+<td style="text-align: right;"><code>0x78</code></td>
+<td>least significant</td>
+</tr>
+<tr class="even">
+<td><code>p + 1</code></td>
+<td style="text-align: right;"><code>0x56</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>p + 2</code></td>
+<td style="text-align: right;"><code>0x34</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>p + 3</code></td>
+<td style="text-align: right;"><code>0x12</code></td>
+<td>most significant</td>
+</tr>
+</tbody>
+</table>
+<p>The byte sequence is <code>78 56 34 12</code>, even though the
+numeric value is still <code>0x12345678</code>. This matters when
+reading memory dumps, network/file formats, binary protocols and packed
+structures. Network byte order is conventionally big-endian, so convert
+at protocol boundaries rather than assuming host order.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">// C17; build with: gcc -std=c17 -Wall -Wextra endianness_demo.c -o endianness_demo</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a></span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a>    <span class="dt">uint32_t</span> value <span class="op">=</span> UINT32_C<span class="op">(</span><span class="bn">0x12345678</span><span class="op">);</span></span>
+<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">unsigned</span> <span class="dt">char</span> <span class="op">*</span>bytes <span class="op">=</span> <span class="op">(</span><span class="dt">const</span> <span class="dt">unsigned</span> <span class="dt">char</span> <span class="op">*)&amp;</span>value<span class="op">;</span></span>
+<span id="cb6-8"><a aria-hidden="true" href="#cb6-8" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"numeric: 0x</span><span class="sc">%08x\n</span><span class="st">"</span><span class="op">,</span> value<span class="op">);</span></span>
+<span id="cb6-9"><a aria-hidden="true" href="#cb6-9" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"memory:  </span><span class="sc">%02x</span><span class="st"> </span><span class="sc">%02x</span><span class="st"> </span><span class="sc">%02x</span><span class="st"> </span><span class="sc">%02x\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb6-10"><a aria-hidden="true" href="#cb6-10" tabindex="-1"></a>           bytes<span class="op">[</span><span class="dv">0</span><span class="op">],</span> bytes<span class="op">[</span><span class="dv">1</span><span class="op">],</span> bytes<span class="op">[</span><span class="dv">2</span><span class="op">],</span> bytes<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
+<span id="cb6-11"><a aria-hidden="true" href="#cb6-11" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-12"><a aria-hidden="true" href="#cb6-12" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Verified on this x86-64 build host:</strong>
+<code>numeric: 0x12345678</code> and <code>memory: 78 56 34 12</code>.
+The included <code>examples/endianness_demo.c</code> is executable;
+output is recorded in the execution appendix.</p>
+<h2 id="stack-heap-and-process-memory">1.2 Stack, heap and process
+memory</h2>
+<ul>
+<li><strong>Stack:</strong> automatic call frames and local storage;
+each thread has its own stack.</li>
+<li><strong>Heap:</strong> dynamically allocated memory managed through
+allocators (<code>malloc</code>/<code>free</code>,
+<code>new</code>/<code>delete</code>).</li>
+<li><strong>Text/code:</strong> executable instructions.</li>
+<li><strong>Data/BSS:</strong> initialized and zero-initialized
+global/static storage.</li>
+<li><strong>Mapped regions:</strong> shared libraries, memory-mapped
+files and other process mappings.</li>
+</ul>
+<figure>
+<img alt="ELF file and process view" src="diagrams/elf_layout.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">ELF file and process view</figcaption>
+</figure>
+<h2 id="from-cc-source-to-process">1.3 From C/C++ source to process</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Main activity</th>
+<th>Useful tool</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Preprocess</td>
+<td>Expand headers/macros and conditional compilation</td>
+<td><code>gcc -E</code></td>
+</tr>
+<tr class="even">
+<td>Compile</td>
+<td>Translate source into assembly / compiler IR</td>
+<td><code>gcc -S</code>, <code>clang -S</code></td>
+</tr>
+<tr class="odd">
+<td>Assemble</td>
+<td>Produce relocatable object code</td>
+<td><code>as</code>, <code>gcc -c</code></td>
+</tr>
+<tr class="even">
+<td>Link</td>
+<td>Resolve symbols and relocations; create executable/shared
+object</td>
+<td><code>ld</code>, compiler driver</td>
+</tr>
+<tr class="odd">
+<td>Load</td>
+<td>Kernel + dynamic loader map segments and begin execution</td>
+<td><code>readelf -l</code>, <code>/proc/&lt;pid&gt;/maps</code></td>
+</tr>
+</tbody>
+</table>
+<p>ELF has headers, segments, sections, symbols and relocations. The
+loader maps <code>PT_LOAD</code> segments into the process; sections are
+important for linking/debugging, but not every section is independently
+mapped at runtime.</p>
+<h2 id="assembly-first-workflow">1.4 Assembly-first workflow</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c17 <span class="at">-O0</span> <span class="at">-g</span> <span class="at">-fno-omit-frame-pointer</span> <span class="at">-S</span> demo.c <span class="at">-o</span> demo.s</span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c17 <span class="at">-O0</span> <span class="at">-g</span> demo.c <span class="at">-o</span> demo</span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="ex">objdump</span> <span class="at">-d</span> <span class="at">-M</span> intel demo <span class="kw">|</span> <span class="fu">less</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-hW</span> demo</span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-lW</span> demo</span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-sW</span> demo <span class="kw">|</span> <span class="fu">less</span></span></code></pre></div>
+<p>Useful instruction patterns: <code>push</code>/<code>pop</code> save
+and restore values; <code>mov</code> copies values; <code>lea</code>
+computes an address; <code>call</code> transfers control and saves a
+return address; <code>ret</code> returns through the saved address;
+<code>cmp</code> + conditional jump implement branches;
+<code>test</code> often checks bits/zero.</p>
+<h3 id="syscalls-vs-library-calls">Syscalls vs library calls</h3>
+<p>A library function such as <code>printf</code> is not itself a Linux
+syscall. It may eventually use lower-level calls such as
+<code>write</code>. Use <code>strace</code> to observe kernel-interface
+activity and <code>ltrace</code> to observe dynamic-library calls:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="ex">strace</span> <span class="at">-f</span> <span class="at">-o</span> trace.syscalls ./your-local-program</span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="ex">ltrace</span> <span class="at">-o</span> trace.libs ./your-local-program</span></code></pre></div>
+<p>Only trace programs you own or are authorized to inspect.</p>
+<h2 id="phase-1-exit-checklist">Phase 1 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Identify the first six integer
+argument registers and return-value register.</label></li>
+<li><label><input type="checkbox"/>Explain stack vs heap vs mapped
+libraries.</label></li>
+<li><label><input type="checkbox"/>Distinguish ELF section headers from
+program headers/segments.</label></li>
+<li><label><input type="checkbox"/>Compile a short C function to
+assembly and map source lines to instructions.</label></li>
+<li><label><input type="checkbox"/>Explain which activities happen at
+preprocessing, compilation, linking and loading.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — register trace</td>
+<td>Compile a two-argument function.</td>
+<td>Break at the first instruction and inspect <code>RDI</code>,
+<code>RSI</code>.</td>
+<td>Match the arguments to registers using the ABI.</td>
+</tr>
+<tr class="even">
+<td>Medium — ELF survey</td>
+<td>Run <code>file</code>, <code>readelf -h</code>,
+<code>readelf -l</code>.</td>
+<td>Compare ELF type, machine and <code>PT_LOAD</code> segments.</td>
+<td>Write a one-page map of the executable.</td>
+</tr>
+<tr class="odd">
+<td>Hard — syscall/library trace</td>
+<td>Trace a file-reading C program.</td>
+<td>Compare <code>strace</code> and <code>ltrace</code> outputs.</td>
+<td>Identify library calls separately from kernel syscalls.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why can one library call result in
+multiple kernel syscalls?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-2-reverse-engineering">Phase 2 — Reverse engineering</h1>
+<h2 id="static-vs-dynamic-analysis">2.1 Static vs dynamic analysis</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Static analysis</th>
+<th>Dynamic analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inspect file without executing it</td>
+<td>Observe behavior while executing in an isolated environment</td>
+</tr>
+<tr class="even">
+<td>Imports, strings, symbols, control flow, decompiled pseudocode</td>
+<td>Registers, memory, syscalls, files, network behavior</td>
+</tr>
+<tr class="odd">
+<td>Tools: <code>file</code>, <code>strings</code>,
+<code>readelf</code>, <code>objdump</code>, Ghidra, radare2</td>
+<td>GDB, <code>strace</code>, <code>ltrace</code>, controlled VM,
+Wireshark</td>
+</tr>
+<tr class="even">
+<td>Limitation: obfuscation/packing can hide intent</td>
+<td>Limitation: behavior may depend on inputs, environment or
+anti-debugging</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repeatable-re-workflow">2.2 Repeatable RE workflow</h2>
+<ol type="1">
+<li><strong>Identify:</strong> <code>file sample</code>; record hash
+(<code>sha256sum</code>) and source/license.</li>
+<li><strong>Metadata:</strong> <code>readelf -hW</code>,
+<code>readelf -lW</code>, <code>readelf -dW</code>, <code>nm -D</code>
+where applicable.</li>
+<li><strong>Strings/imports:</strong> <code>strings -a</code>,
+<code>objdump -T</code>, <code>readelf -Ws</code>.</li>
+<li><strong>Static flow:</strong> open a copy in Ghidra or radare2;
+rename functions, annotate branches and track inputs/outputs.</li>
+<li><strong>Dynamic behavior:</strong> execute only benign owned
+challenge files in a disposable non-privileged sandbox; compare
+<code>strace</code>, <code>ltrace</code> and debugger observations.</li>
+<li><strong>Hypothesis:</strong> identify checks, transformations and
+success/failure branches.</li>
+<li><strong>Patch only for study:</strong> change a local toy binary or
+crackme you are permitted to modify; document the exact change and
+behavior difference.</li>
+</ol>
+<h3 id="gdb-command-reference">GDB command reference</h3>
+<pre class="gdb"><code>break main
+run
+next
+step
+continue
+info registers
+info args
+info locals
+disassemble /m main
+x/16gx $rsp
+x/8i $rip
+bt</code></pre>
+<p><code>x/nfu address</code> examines memory; <code>x/8gx $rsp</code>
+means eight giant-word (8-byte) units in hexadecimal from the current
+stack pointer. GDB documents <code>info registers</code>,
+<code>disassemble</code> and <code>x</code> in its current manual [R6].
+The examples above are commands, not universal expected register values;
+values vary per run and build.</p>
+<h3 id="ghidra-radare2">Ghidra / radare2</h3>
+<ul>
+<li>Ghidra: import file → analyze → inspect entry point and strings →
+locate cross-references → inspect functions and decompiler → rename
+variables and functions → write hypotheses.</li>
+<li>radare2: <code>r2 -A ./challenge</code>; <code>afl</code> lists
+functions, <code>pdf @ main</code> prints disassembly, <code>iz</code>
+lists strings, <code>axt @ address</code> searches cross-references,
+<code>q</code> exits. Command details can change; check <code>?</code> /
+help in the installed version.</li>
+<li>Do not interpret decompiler output as original source. It is a
+reconstruction that can be incomplete or misleading.</li>
+</ul>
+<h2 id="crackme-methodology">2.3 Crackme methodology</h2>
+<p>Start with simple license-check or password-check challenges
+explicitly offered for reverse-engineering practice. Identify input
+parsing, comparison functions, control-flow branches and success/failure
+outputs. First solve statically; then verify the hypothesis dynamically.
+Never use the workflow to bypass licensing, authentication or access
+controls in a commercial product.</p>
+<h3 id="anti-debugging-and-packing-recognition-not-evasion">Anti-debugging
+and packing: recognition, not evasion</h3>
+<p><strong>Anti-debugging</strong> is logic that changes behavior when a
+program detects or suspects observation. Examples include checking Linux
+<code>TracerPid</code>, calling <code>ptrace</code>, timing-sensitive
+checks, or inspecting the process environment. Treat such checks as
+evidence to record, not as instructions to defeat protections in
+third-party software. In a permitted crackme or malware-analysis lab,
+compare the static branch with the observed behavior and explain what
+assumption the check makes.</p>
+<p><strong>Packing</strong> transforms or compresses a program so the
+original code is not immediately visible in the on-disk file. A runtime
+stub may reconstruct or map the original code. Useful analyst clues
+include unusual section layouts, high-entropy regions, sparse imports
+and a mismatch between on-disk and in-memory code. None is proof on its
+own; ordinary software can also have unusual sections or compressed
+resources.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Analyst step</th>
+<th>Safe observation</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Triage</td>
+<td><code>file</code>, SHA-256, ELF headers, section and segment
+tables</td>
+<td>Calling a file malware because it is packed</td>
+</tr>
+<tr class="even">
+<td>Static inspection</td>
+<td>Strings, imports, entry point, section names and
+cross-references</td>
+<td>Treating missing strings as proof of maliciousness</td>
+</tr>
+<tr class="odd">
+<td>Controlled runtime</td>
+<td>Observe a benign, permitted sample in a disposable VM</td>
+<td>Running unknown samples on the host or with shared folders</td>
+</tr>
+<tr class="even">
+<td>Report</td>
+<td>Separate observed facts from hypotheses</td>
+<td>Claiming a packer/anti-debug technique without evidence</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-2-exit-checklist">Phase 2 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Produce a file triage note including
+SHA-256 and ELF metadata.</label></li>
+<li><label><input type="checkbox"/>Locate <code>main</code>, relevant
+strings and a success/failure branch.</label></li>
+<li><label><input type="checkbox"/>Set breakpoints and inspect
+registers/stack in GDB.</label></li>
+<li><label><input type="checkbox"/>Explain one function from Ghidra
+pseudocode and confirm the key behavior dynamically.</label></li>
+<li><label><input type="checkbox"/>Keep a clean reverse-engineering
+notebook with screenshots/commands.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — strings and imports</td>
+<td>Start with <code>file</code>, <code>strings</code>,
+<code>readelf</code>.</td>
+<td>Search for error and success messages.</td>
+<td>Explain how each string is referenced or why it may be unused.</td>
+</tr>
+<tr class="even">
+<td>Medium — local crackme</td>
+<td>Find input comparisons.</td>
+<td>Trace data from input parsing to a conditional branch.</td>
+<td>Solve the permitted challenge and document the check; no commercial
+software.</td>
+</tr>
+<tr class="odd">
+<td>Hard — static vs dynamic</td>
+<td>Form a hypothesis before running.</td>
+<td>Compare imports/cross-references with observed syscalls.</td>
+<td>Report at least one static prediction and the matching runtime
+observation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why can static and dynamic
+observations disagree without either tool being broken?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-3-binary-exploitation-fundamentals-pwn">Phase 3 — Binary
+exploitation fundamentals (Pwn)</h1>
+<p><strong>Boundary:</strong> all demonstrations below use an
+intentionally vulnerable toy binary compiled locally. Do not expose it
+as a service or reuse its payload against another process.</p>
+<h2 id="stack-buffer-overflow">3.1 Stack buffer overflow</h2>
+<p>A stack buffer overflow happens when a write exceeds a
+stack-allocated object’s bounds and corrupts adjacent memory. The
+possible result ranges from a crash to corrupted control data; actual
+exploitability depends on compiler, ABI, binary layout and
+mitigations.</p>
+<figure>
+<img alt="Conceptual stack frame before overflow explanation" src="diagrams/stack_frame.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Conceptual stack frame before overflow
+explanation</figcaption>
+</figure>
+<p>For a frame-pointer build, a common conceptual order is local buffer
+→ padding → saved frame pointer → saved return address. This is not a
+guaranteed layout: the compiler may omit <code>RBP</code>, reorder
+locals, add padding, use a different prologue or optimize the object
+away. Inspect the exact disassembly.</p>
+<h3 id="vulnerability-card-stack-overflow">Vulnerability card — stack
+overflow</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Copy/read length is not bounded by destination capacity</td>
+</tr>
+<tr class="even">
+<td>Local CTF proof</td>
+<td>In the supplied toy, <code>strcpy(name, input)</code> writes beyond
+<code>char name[16]</code> for long input</td>
+</tr>
+<tr class="odd">
+<td>Detection</td>
+<td>AddressSanitizer, compiler warnings, GDB, fuzzing, code review</td>
+</tr>
+<tr class="even">
+<td>Fix</td>
+<td>Validate length; use a bounded API correctly; redesign interfaces
+around pointer + capacity</td>
+</tr>
+<tr class="odd">
+<td>Defense in depth</td>
+<td>Stack canary, ASLR, PIE, NX, RELRO, FORTIFY, CFI where
+available</td>
+</tr>
+</tbody>
+</table>
+<p><code>strncpy</code> is not a universal drop-in fix: it can leave
+strings unterminated and can hide truncation. Prefer explicit length
+validation and APIs whose size contract is clear.</p>
+<h3 id="executed-example-addresssanitizer">Executed example:
+AddressSanitizer</h3>
+<p>Files: <code>examples/stack_lab.c</code> (deliberately unsafe) and
+<code>examples/stack_lab_safe.c</code> (bounded counterpart). Run:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="ex">./examples/build_and_test_stack.sh</span></span></code></pre></div>
+<p>Actual output excerpt from the build environment:</p>
+<pre class="text"><code>Name accepted: Alice
+Rejected: input is too long (maximum 15 bytes).
+ERROR: AddressSanitizer: stack-buffer-overflow
+WRITE of size 33
+[32, 48) 'name' ... Memory access at offset 48 overflows this variable
+SUMMARY: AddressSanitizer: stack-buffer-overflow</code></pre>
+<p>The sanitizer correctly identifies the 16-byte destination and the
+write beyond it. The exact addresses and stack trace are run-specific;
+do not copy them as constants.</p>
+<h2 id="ret2win-local-control-flow-demonstration">3.2 Ret2win: local
+control-flow demonstration</h2>
+<figure>
+<img alt="Local ret2win stack payload layout" src="diagrams/ret2win_layout.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Local ret2win stack payload
+layout</figcaption>
+</figure>
+<p>In a simple CTF ret2win challenge, a controlled overflow changes the
+saved return address so the function returns to a benign
+<code>win()</code> function inside the same toy binary. This
+demonstrates control-flow corruption without launching a shell, opening
+a network connection or changing privileges.</p>
+<p>The supplied <code>examples/ret2win_lab.c</code> has a fixed local
+<code>win()</code> function that only prints
+<code>CTF_LAB: ret2win reached</code> and exits. The helper derives the
+local symbol address from <code>nm</code> and uses the layout confirmed
+by this exact build’s disassembly. The offset and address are
+compiler/build specific; they are not transferable.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="ex">./examples/build_ret2win.sh</span></span></code></pre></div>
+<p>Executed local output:</p>
+<pre class="text"><code>0000000000401156 t win
+&lt;... vulnerable() disassembly: buffer at [rbp-0x20], read size 0x80 ...&gt;
+CTF_LAB: ret2win reached
+CTF{local_ret2win}
+RET2WIN local assertion: PASS</code></pre>
+<h3 id="gdb-trace-for-the-same-lab">GDB trace for the same lab</h3>
+<p>GDB was not installed in the build environment, so this session is
+provided as a command sequence and is marked <strong>not executed
+here</strong>:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="fu">gdb</span> <span class="at">-q</span> build/bin/ret2win_lab</span></code></pre></div>
+<pre class="gdb"><code>set disassembly-flavor intel
+break vulnerable
+run
+info registers
+p/x $rbp
+p/x $rsp
+disassemble vulnerable
+x/8gx $rbp-0x20</code></pre>
+<p>Expected observations (not fixed addresses): <code>vulnerable</code>
+has a local stack allocation, the input buffer begins at the address
+formed from <code>RBP</code> in this unoptimized build, and the epilogue
+uses <code>leave; ret</code>. Step through the <code>read</code> call
+and inspect the memory before and after a short input. Use the
+disassembly, not a memorized offset. The commands are <strong>not
+executed here</strong> because GDB is not installed in the PDF build
+environment.</p>
+<h3 id="pwntools-automate-local-process-io">pwntools: automate local
+process I/O</h3>
+<p>Pwntools is a Python toolkit commonly used to automate CTF
+interactions. Start with process control and byte I/O; do not begin by
+copying exploit payloads. The following script only launches the
+supplied safe program with a short argument. It is <strong>not executed
+here</strong> because pwntools is not installed in this environment
+[R16].</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="co"># Python 3; run inside the pwntools virtual environment.</span></span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="im">from</span> pwn <span class="im">import</span> context, process</span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a></span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a>context.log_level <span class="op">=</span> <span class="st">"error"</span>  <span class="co"># Keep routine process output readable.</span></span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a>target <span class="op">=</span> <span class="st">"build/bin/stack_lab_safe"</span></span>
+<span id="cb16-6"><a aria-hidden="true" href="#cb16-6" tabindex="-1"></a>p <span class="op">=</span> process([target, <span class="st">"Alice"</span>])  <span class="co"># Spawn only the local, safe example.</span></span>
+<span id="cb16-7"><a aria-hidden="true" href="#cb16-7" tabindex="-1"></a>output <span class="op">=</span> p.recvall(timeout<span class="op">=</span><span class="dv">2</span>).decode(<span class="st">"utf-8"</span>, errors<span class="op">=</span><span class="st">"replace"</span>)</span>
+<span id="cb16-8"><a aria-hidden="true" href="#cb16-8" tabindex="-1"></a><span class="bu">print</span>(output, end<span class="op">=</span><span class="st">""</span>)</span>
+<span id="cb16-9"><a aria-hidden="true" href="#cb16-9" tabindex="-1"></a><span class="cf">assert</span> <span class="st">"Name accepted: Alice"</span> <span class="kw">in</span> output</span></code></pre></div>
+<p>Run from the project root after
+<code>examples/build_and_test_stack.sh</code> creates
+<code>build/bin/stack_lab_safe</code>. Expected output is
+<code>Name accepted: Alice</code>; the assertion checks the known safe
+program result. Never point this example at a remote service.</p>
+<h2 id="format-string-and-integer-bugs">3.3 Format-string and integer
+bugs</h2>
+<h3 id="vulnerability-card-format-string">Vulnerability card — format
+string</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Untrusted text is treated as a formatting template,
+e.g. <code>printf(user_input)</code></td>
+</tr>
+<tr class="even">
+<td>Exploit idea in a local lab</td>
+<td>Observe how format directives make the formatter read arguments that
+were not supplied; write-capable directives can be more dangerous</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Use a constant format string: <code>printf("%s", user_input)</code>;
+validate log fields</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Compiler format warnings, static analysis, review of
+<code>printf</code>/<code>syslog</code> call sites</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vulnerability-card-integer-overflow-truncation">Vulnerability
+card — integer overflow / truncation</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Arithmetic exceeds type range, signed overflow invokes undefined
+behavior in C, or conversion truncates a value</td>
+</tr>
+<tr class="even">
+<td>Exploit idea in a local lab</td>
+<td>A byte-count calculation wraps or becomes smaller than the
+allocation requirement</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Validate before arithmetic; use appropriate unsigned/range-checked
+types; check multiplication/addition; avoid trusting converted
+values</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>UBSan, static analysis, boundary tests, fuzzing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shellcode-and-memory-protections">3.4 Shellcode and memory
+protections</h2>
+<p>Shellcode is machine code supplied as data and executed by a
+vulnerable program. Study its history and calling conventions in a local
+CTF, but do not use shell-spawning payloads or test them against
+external services. The key defensive lesson is that data memory should
+not be executable and writable code/data transitions must be tightly
+controlled.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mitigation</th>
+<th>What it changes</th>
+<th>What it does not guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NX / non-executable stack</td>
+<td>Prevents instruction execution from marked non-executable memory
+pages</td>
+<td>Does not stop return-oriented code reuse</td>
+</tr>
+<tr class="even">
+<td>Stack canary</td>
+<td>Detects many stack-frame overwrites before function return</td>
+<td>Does not protect every memory bug or every function</td>
+</tr>
+<tr class="odd">
+<td>ASLR</td>
+<td>Randomizes locations of stack, libraries and mappings</td>
+<td>Information leaks and partial randomization can weaken it</td>
+</tr>
+<tr class="even">
+<td>PIE</td>
+<td>Allows executable code to be relocated</td>
+<td>PIE alone is not randomization; it works with ASLR</td>
+</tr>
+<tr class="odd">
+<td>RELRO</td>
+<td>Protects relocation-related data; <code>full RELRO</code> resolves
+relocations early and makes relevant tables read-only</td>
+<td>Does not fix a memory corruption bug</td>
+</tr>
+<tr class="even">
+<td>FORTIFY / bounds checks</td>
+<td>Adds checks for certain operations when size information is
+available</td>
+<td>Coverage depends on compiler, optimization and code shape</td>
+</tr>
+<tr class="odd">
+<td>CFI / CET</td>
+<td>Restricts certain invalid control-flow transfers on supported
+toolchain/hardware</td>
+<td>Coverage depends on build and runtime support</td>
+</tr>
+</tbody>
+</table>
+<p>GCC documents <code>-fstack-protector-strong</code> and related
+instrumentation; GCC link options document PIE behavior [R7, R8].</p>
+<h3 id="defensive-build-example">Defensive build example</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-O2</span> <span class="at">-g</span> <span class="at">-fstack-protector-strong</span> <span class="at">-D_FORTIFY_SOURCE</span><span class="op">=</span>3 <span class="dt">\</span></span>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a>  <span class="at">-fPIE</span> <span class="at">-pie</span> <span class="at">-Wl,-z,relro,-z,now</span> <span class="at">-Wl,-z,noexecstack</span> <span class="dt">\</span></span>
+<span id="cb17-3"><a aria-hidden="true" href="#cb17-3" tabindex="-1"></a>  safe_program.c <span class="at">-o</span> safe_program</span>
+<span id="cb17-4"><a aria-hidden="true" href="#cb17-4" tabindex="-1"></a></span>
+<span id="cb17-5"><a aria-hidden="true" href="#cb17-5" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-hW</span> safe_program</span>
+<span id="cb17-6"><a aria-hidden="true" href="#cb17-6" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-lW</span> safe_program <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'GNU_STACK|GNU_RELRO'</span></span>
+<span id="cb17-7"><a aria-hidden="true" href="#cb17-7" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-dW</span> safe_program <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'BIND_NOW|FLAGS'</span></span></code></pre></div>
+<p>The flags are not magic. Verify the resulting ELF and test the actual
+build configuration. Do not compile normal production code with
+protections disabled.</p>
+<h2 id="phase-3-exit-checklist">Phase 3 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Draw a stack frame and explain each
+field before discussing an overwrite.</label></li>
+<li><label><input type="checkbox"/>Reproduce the ASan report and
+explain the violated object bound.</label></li>
+<li><label><input type="checkbox"/>Explain ret2win using the exact
+local disassembly and symbol address.</label></li>
+<li><label><input type="checkbox"/>Distinguish NX, canary, ASLR, PIE
+and RELRO.</label></li>
+<li><label><input type="checkbox"/>Explain format-string and integer
+bugs with a safe correction.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — ASan overflow</td>
+<td>Run the supplied build script.</td>
+<td>Find the buffer range and overflowing write in the sanitizer
+output.</td>
+<td>Explain why a 33-byte write crosses a 16-byte object.</td>
+</tr>
+<tr class="even">
+<td>Medium — ret2win</td>
+<td>Inspect <code>vulnerable()</code> and <code>win()</code>
+symbols.</td>
+<td>Compare the local disassembly with the stack diagram.</td>
+<td>Run the supplied local helper; output must contain the lab
+marker.</td>
+</tr>
+<tr class="odd">
+<td>Hard — hardening audit</td>
+<td>Build the safe binary with all flags.</td>
+<td>Inspect ELF type, GNU_STACK, GNU_RELRO and BIND_NOW.</td>
+<td>Produce a one-page mitigation table; explain each defense’s
+limit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why is a security flag on the
+compile command not proof that the final ELF has the intended
+property?</p>
+</div>
+<h2 id="choose-a-direction-after-phase-3">Choose a direction after Phase
+3</h2>
+<p>Do not specialize based on tool popularity. Compare the kind of
+problem you enjoy solving.</p>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Track</th>
+<th>Main question</th>
+<th>Core work</th>
+<th>Good signal that you enjoy it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pwn / binary exploitation</td>
+<td>How can memory/control-flow bugs alter execution?</td>
+<td>C, assembly, ABI, GDB, mitigations, ROP and heap internals</td>
+<td>You enjoy tracing bytes/registers and reasoning about exact
+layouts</td>
+</tr>
+<tr class="even">
+<td>Reverse engineering</td>
+<td>What does an unknown program actually do?</td>
+<td>Disassembly, decompilation, tracing, file formats, program
+behavior</td>
+<td>You enjoy reconstructing intent from incomplete evidence</td>
+</tr>
+<tr class="odd">
+<td>Web AppSec</td>
+<td>Where does trust break between browser, server and data?</td>
+<td>HTTP, auth, access control, injection, Burp, secure code</td>
+<td>You enjoy request/response analysis and application logic</td>
+</tr>
+<tr class="even">
+<td>Malware analysis</td>
+<td>What does suspicious code do and how can it be contained?</td>
+<td>Static/dynamic analysis, OS behavior, indicators, sandboxing</td>
+<td>You enjoy careful behavioral analysis and defensive response</td>
+</tr>
+<tr class="odd">
+<td>Red team</td>
+<td>Can an approved attack simulation expose a security gap?</td>
+<td>Scoping, assessment, exploitation within rules, reporting</td>
+<td>You enjoy varied systems and communicating risk</td>
+</tr>
+<tr class="even">
+<td>Blue team / detection</td>
+<td>Can suspicious behavior be found and contained?</td>
+<td>Logs, telemetry, incident response, detections, hardening</td>
+<td>You enjoy investigation, systems visibility and response</td>
+</tr>
+</tbody>
+</table>
+<p>You can combine tracks. RE supports malware analysis and pwn; web
+testing and blue-team detection overlap in logging, identity and
+incident response.</p>
+<hr/>
+<h1 class="chapter-opener" id="phase-4-intermediate-pwn">Phase 4 — Intermediate pwn</h1>
+<h2 id="return-oriented-programming-rop">4.1 Return-oriented programming
+(ROP)</h2>
+<figure>
+<img alt="Conceptual ROP stack layout" src="diagrams/rop_layout.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Conceptual ROP stack layout</figcaption>
+</figure>
+<p>ROP reuses short instruction sequences already present in executable
+memory. Each gadget ends with a control transfer, commonly
+<code>ret</code>, so the stack supplies the next gadget address and any
+data consumed by that gadget. ROP is a response to NX: the stack itself
+need not contain executable instructions.</p>
+<p>On System V AMD64, integer/pointer arguments are passed in
+<code>RDI</code>, <code>RSI</code>, <code>RDX</code>, <code>RCX</code>,
+<code>R8</code>, <code>R9</code>. A CTF exercise may use a gadget that
+loads a value into one of these registers, followed by a call/return
+into an existing function. Stack alignment and gadget side effects
+matter. Always draw the chain and validate register state in GDB before
+running the local lab.</p>
+<h2 id="got-plt-and-ret2libc">4.2 GOT, PLT and ret2libc</h2>
+<ul>
+<li><strong>PLT (Procedure Linkage Table):</strong> code stubs used by
+dynamically linked calls.</li>
+<li><strong>GOT (Global Offset Table):</strong> data entries used for
+address resolution.</li>
+<li><strong>Dynamic linker:</strong> resolves external symbols according
+to linking mode and relocation state.</li>
+<li><strong>Address disclosure:</strong> a program accidentally reveals
+a pointer/address. It can weaken ASLR if the disclosure is useful and
+correctly interpreted.</li>
+<li><strong>ret2libc:</strong> reuses existing library code rather than
+executing injected stack bytes. Learn it only against a local CTF binary
+with matching libraries.</li>
+</ul>
+<p>RELRO affects relocation-related data permissions. Partial and full
+RELRO differ; inspect the resulting binary rather than trusting the
+compile command. Do not apply a leak or chain to a service outside a
+CTF/lab scope.</p>
+<h3 id="canary-and-aslr-bypass-threat-model-concepts">Canary and ASLR
+bypass: threat-model concepts</h3>
+<p>A <strong>stack-canary bypass concept</strong> asks how an overwrite
+might avoid corrupting the guard value or how a challenge might reveal
+it. A <strong>ASLR bypass concept</strong> asks whether a useful address
+disclosure, weak entropy or a fixed mapping defeats the intended
+uncertainty. These are different problems: a canary protects a
+stack-frame boundary, while ASLR changes address placement. PIE makes
+the main executable relocatable so ASLR can randomize it. In a CTF,
+inspect the local build’s protections and record what information the
+challenge provides; this guide does not provide a reusable canary/ASLR
+bypass procedure.</p>
+<p><strong>Defensive review:</strong> remove information leaks, preserve
+full randomization, compile position-independent executables, enable
+stack protection, avoid unsafe memory operations, and test the final
+binary with <code>checksec</code>/ELF inspection tools whose output you
+understand. A mitigation is defense in depth, not a fix for the root
+memory-safety bug.</p>
+<h2 id="heap-internals-and-bugs">4.3 Heap internals and bugs</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+<th>Main mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>malloc</code> / <code>free</code></td>
+<td>Dynamic allocation and release</td>
+<td>Ownership discipline, allocator checks, sanitizers</td>
+</tr>
+<tr class="even">
+<td>tcache</td>
+<td>Per-thread cache used by glibc malloc for certain freed chunks</td>
+<td>Avoid relying on allocator internals; update runtime; eliminate
+memory corruption</td>
+</tr>
+<tr class="odd">
+<td>Use-after-free</td>
+<td>Program accesses an object after release</td>
+<td>Clear ownership/lifetime design; avoid stale aliases;
+sanitizers</td>
+</tr>
+<tr class="even">
+<td>Double free</td>
+<td>Same allocation is released more than once</td>
+<td>Single-owner rule; state/ownership tracking; sanitizer tests</td>
+</tr>
+<tr class="odd">
+<td>Heap overflow</td>
+<td>Write exceeds allocated object bounds</td>
+<td>Bounds checking, safe abstractions, fuzzing and ASan</td>
+</tr>
+</tbody>
+</table>
+<p>Allocator metadata and tcache details vary across glibc versions.
+Treat offsets, freelist encoding and exploitability as version-specific;
+record <code>ldd --version</code> and the challenge’s libc. This guide
+does not provide a reusable heap exploit recipe.</p>
+<h3 id="vulnerability-cards-heap-lifetime-and-bounds">Vulnerability
+cards — heap lifetime and bounds</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bug</th>
+<th>Root cause and local proof idea</th>
+<th>Fix / detection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Use-after-free (UAF)</td>
+<td>A pointer is used after its allocation is released; a tiny
+owner/alias exercise can show stale access under ASan.</td>
+<td>Make ownership/lifetime explicit; clear or invalidate aliases; use
+sanitizers and static analysis.</td>
+</tr>
+<tr class="even">
+<td>Double free</td>
+<td>The same allocation is released more than once; allocator checks may
+abort, but exact behavior is runtime-dependent.</td>
+<td>Single-owner release path; state tracking; test error paths under
+sanitizers.</td>
+</tr>
+<tr class="odd">
+<td>Heap overflow</td>
+<td>A write exceeds the requested allocation and corrupts adjacent
+allocator/application data.</td>
+<td>Validate lengths and arithmetic before allocation/copy; use bounded
+APIs, fuzzing and ASan.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not build an exploit chain from these cards. The learning
+objective is to recognize the lifetime/bounds error, reproduce it in a
+local test where safe, and show the corrected ownership or size
+contract.</p>
+<h2 id="seccomp">4.4 seccomp</h2>
+<p>seccomp filters restrict the system calls a process may make. They
+reduce the kernel attack surface for a process but do not make unsafe
+application logic safe. Review the allowed syscall set, architecture
+checks and filter mode. A seccomp policy must be tested against the
+actual application workload; overly broad allow-lists weaken
+containment, overly narrow lists break valid behavior [R31].</p>
+<h2 id="phase-4-exit-checklist">Phase 4 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Draw a ROP chain before explaining
+gadget execution.</label></li>
+<li><label><input type="checkbox"/>Explain why NX does not prevent
+code-reuse attacks.</label></li>
+<li><label><input type="checkbox"/>Explain how PLT/GOT participate in
+dynamic linking.</label></li>
+<li><label><input type="checkbox"/>Distinguish a pointer disclosure
+from control of execution.</label></li>
+<li><label><input type="checkbox"/>Explain UAF, double free, tcache and
+seccomp at the concept level.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — gadget reading</td>
+<td>Disassemble a local challenge binary.</td>
+<td>Identify short instruction sequences ending in
+<code>ret</code>.</td>
+<td>Annotate their register/stack side effects; no payload
+required.</td>
+</tr>
+<tr class="even">
+<td>Medium — dynamic linking</td>
+<td>Inspect imports and relocations.</td>
+<td>Compare <code>readelf -r</code>, <code>objdump -T</code> and
+<code>objdump -d</code>.</td>
+<td>Explain one imported function’s PLT/GOT path.</td>
+</tr>
+<tr class="odd">
+<td>Hard — heap lifetime</td>
+<td>Write a small C ownership exercise under ASan.</td>
+<td>Track allocation, alias, free and later access.</td>
+<td>Fix the ownership bug and show a clean sanitizer run.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why does freeing an object not
+automatically invalidate every pointer that referred to it?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-5-web-application-security">Phase 5 — Web application
+security</h1>
+<h2 id="http-deep-dive-and-testing-workflow">5.1 HTTP deep dive and
+testing workflow</h2>
+<p>Study methods, status codes, content types, cookies, session
+lifecycle, redirects, caching, TLS, CORS, CSP, same-origin policy and
+browser storage. Use Burp Community’s Proxy and Repeater to compare
+requests; change one variable at a time and observe server-side
+behavior. Keep Burp pointed only at the local lab or the authorized
+PortSwigger Academy target.</p>
+<p><strong>OWASP Top 10:2025</strong> is the current released Top 10
+awareness document as of this guide date. Its categories are [R1]:</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A01:2025</td>
+<td>Broken Access Control</td>
+</tr>
+<tr class="even">
+<td>A02:2025</td>
+<td>Security Misconfiguration</td>
+</tr>
+<tr class="odd">
+<td>A03:2025</td>
+<td>Software Supply Chain Failures</td>
+</tr>
+<tr class="even">
+<td>A04:2025</td>
+<td>Cryptographic Failures</td>
+</tr>
+<tr class="odd">
+<td>A05:2025</td>
+<td>Injection</td>
+</tr>
+<tr class="even">
+<td>A06:2025</td>
+<td>Insecure Design</td>
+</tr>
+<tr class="odd">
+<td>A07:2025</td>
+<td>Authentication Failures</td>
+</tr>
+<tr class="even">
+<td>A08:2025</td>
+<td>Software or Data Integrity Failures</td>
+</tr>
+<tr class="odd">
+<td>A09:2025</td>
+<td>Security Logging and Alerting Failures</td>
+</tr>
+<tr class="even">
+<td>A10:2025</td>
+<td>Mishandling of Exceptional Conditions</td>
+</tr>
+</tbody>
+</table>
+<p>OWASP Top 10 is an awareness list, not a complete test plan. For test
+methodology use the versioned OWASP WSTG 4.2; the WSTG project states
+that 5.0 is still in development [R2]. For verifiable application
+security requirements, use OWASP ASVS 5.0.0 as a checklist and map
+requirements to application context; it is a stable release published 30
+May 2025 [R26]. PortSwigger Academy provides interactive labs across
+SQLi, XSS, CSRF, SSRF, access control, authentication, file upload,
+command injection, deserialization and more [R3].</p>
+<h2 id="vulnerability-cards">5.2 Vulnerability cards</h2>
+<h3 id="sql-injection-sqli">SQL injection (SQLi)</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>User-controlled input becomes part of SQL syntax rather than a bound
+value</td>
+</tr>
+<tr class="even">
+<td>Impact</td>
+<td>Data disclosure or modification, depending on query privileges and
+database features</td>
+</tr>
+<tr class="odd">
+<td>Lab idea</td>
+<td>Use a PortSwigger SQLi lab or a local SQLite toy; compare raw
+concatenation with parameter binding</td>
+</tr>
+<tr class="even">
+<td>Fix</td>
+<td>Parameterized queries; allow-list identifiers that cannot be
+parameterized; least-privilege DB account</td>
+</tr>
+<tr class="odd">
+<td>Detection</td>
+<td>Code review, SAST, authorized DAST, SQL error analysis and
+regression tests</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unsafe pattern (do not use in a real app):</strong>
+<code>query = "... WHERE name = '" + name + "'"</code>. <strong>Safe
+pattern:</strong>
+<code>cursor.execute("SELECT ... WHERE name = ?", (name,))</code>. OWASP
+recommends parameterized queries and allow-listed structural choices
+over manual escaping [R17].</p>
+<p>The supplied <code>examples/secure_query_demo.py</code> executes only
+against an in-memory SQLite database and asserts that an
+injection-shaped input is treated as data, not SQL syntax.</p>
+<h3 id="cross-site-scripting-xss">Cross-site scripting (XSS)</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Untrusted data is inserted into an executable browser context
+without the correct encoding/sanitization</td>
+</tr>
+<tr class="even">
+<td>Types</td>
+<td>Reflected, stored and DOM-based</td>
+</tr>
+<tr class="odd">
+<td>Lab idea</td>
+<td>PortSwigger XSS labs; inspect where data enters the DOM and which
+context receives it</td>
+</tr>
+<tr class="even">
+<td>Fix</td>
+<td>Context-aware output encoding; safe templating; avoid unsafe HTML
+sinks; sanitize only when HTML is truly required; CSP as defense in
+depth</td>
+</tr>
+<tr class="odd">
+<td>Detection</td>
+<td>Source/sink review, browser devtools, authorized tests and
+regression cases</td>
+</tr>
+</tbody>
+</table>
+<p>For plain text in JavaScript, prefer
+<code>element.textContent = userInput</code> over
+<code>innerHTML</code>. HTML, attribute, URL and JavaScript contexts
+require different handling. OWASP’s XSS prevention guidance emphasizes
+context-appropriate encoding and safe sinks [R18].</p>
+<h3 id="cross-site-request-forgery-csrf">Cross-site request forgery
+(CSRF)</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>A browser sends ambient credentials with a request that the user did
+not intentionally initiate</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>PortSwigger CSRF lab using a test account and controlled
+browser</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Unpredictable anti-CSRF token bound to session, SameSite cookie
+policy, origin checks where appropriate, re-authentication for sensitive
+actions</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Test state-changing requests with and without token/origin context;
+verify server validation</td>
+</tr>
+</tbody>
+</table>
+<p>SameSite is defense in depth, not a replacement for robust
+server-side request validation in every application design.</p>
+<h3 id="server-side-request-forgery-ssrf">Server-side request forgery
+(SSRF)</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Server fetches a user-controlled URL without adequately restricting
+destination and redirects</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>PortSwigger SSRF labs or a local mock service; observe the trust
+boundary, not real internal services</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Strict destination allow-list; resolve and validate addresses; block
+private/link-local/loopback ranges unless explicitly required;
+revalidate redirects; enforce egress policy</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Review URL-fetching code, DNS/redirect behavior, outbound logs and
+allow-list tests</td>
+</tr>
+</tbody>
+</table>
+<p>Do not probe cloud metadata endpoints or internal corporate ranges.
+Demonstrate SSRF only in a platform-provided lab or with mock services
+you own.</p>
+<h3 id="broken-access-control-idor">Broken access control / IDOR</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Server trusts a client-supplied object identifier or UI hiding
+instead of checking permission for that object and action</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>Use two fake users in a PortSwigger access-control lab; compare
+server authorization for each object</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Enforce authorization server-side on every object/action; deny by
+default; use role/attribute checks; audit sensitive changes</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Role matrix tests, direct-object reference tests with test accounts,
+authorization unit tests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="authentication-and-session-flaws">Authentication and session
+flaws</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Weak recovery/reset flows, predictable tokens, missing rate limits,
+insecure session lifecycle or inconsistent identity checks.</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>Use dedicated fake accounts in platform authentication labs.</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Strong password hashing (Argon2id/bcrypt/scrypt per platform
+guidance), MFA, secure random session IDs, rotate on login/privilege
+change, revoke on logout/reset, rate limits and safe recovery.</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Threat-model auth flows, inspect cookie flags, test recovery and
+session invalidation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-upload-flaws">File upload flaws</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Trusting filename or browser-provided MIME type; unsafe storage
+location; missing size/content checks.</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>Use a purpose-built PortSwigger file-upload lab; never upload
+executable files to a production system.</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Allow-list required file types; verify content/signature; generate
+server-side names; store outside web root; size limits; malware scanning
+where appropriate; serve as inert downloads.</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Upload validation tests, storage permission review, response/header
+checks.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="command-injection">Command injection</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Untrusted input is concatenated into a shell command.</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>Use a local toy program or PortSwigger command-injection lab
+only.</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Avoid invoking a shell; call a process with an argument array;
+allow-list arguments; run with least privilege; isolate the
+process.</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Search for shell execution APIs and string concatenation; use SAST
+and controlled regression tests.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="insecure-deserialization">Insecure deserialization</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root cause</td>
+<td>Application trusts serialized object data from an untrusted source
+or invokes unsafe constructors/hooks.</td>
+</tr>
+<tr class="even">
+<td>Lab idea</td>
+<td>Controlled PortSwigger deserialization lab with synthetic data.</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Prefer simple data formats; validate schema; avoid
+polymorphic/unsafe type resolution; authenticate data where appropriate;
+keep libraries patched.</td>
+</tr>
+<tr class="even">
+<td>Detection</td>
+<td>Inventory serialization APIs and types; inspect trust boundaries and
+dependency versions.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-classes-from-the-prompt">Additional classes from the
+prompt</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Main failure</th>
+<th>Defensive control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NoSQL injection</td>
+<td>Untrusted input changes a query object/operator</td>
+<td>Validate types and schema; build query objects from fixed keys;
+never pass raw client objects as filters</td>
+</tr>
+<tr class="even">
+<td>SSRF / XXE</td>
+<td>Server-side parser or fetcher accesses untrusted
+destinations/resources</td>
+<td>Disable unsafe external entity resolution; allow-list destinations;
+restrict egress</td>
+</tr>
+<tr class="odd">
+<td>Security misconfiguration</td>
+<td>Defaults, debug endpoints, weak headers, excess permissions</td>
+<td>Hardened baselines, secure defaults, configuration review and drift
+detection</td>
+</tr>
+<tr class="even">
+<td>Software supply-chain failure</td>
+<td>Compromised dependency/build/update path</td>
+<td>Pin and review dependencies, verify provenance/signatures, protect
+CI secrets and build permissions</td>
+</tr>
+<tr class="odd">
+<td>Exceptional-condition mishandling</td>
+<td>Errors expose data, bypass authorization or leave partial state</td>
+<td>Fail safely, roll back operations, avoid verbose production errors,
+log with correlation IDs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="burp-suite-community-workflow">5.3 Burp Suite Community
+workflow</h2>
+<ol type="1">
+<li>Start Burp and use a dedicated browser profile.</li>
+<li>Configure browser proxy to <code>127.0.0.1:8080</code> (default;
+verify your Burp listener).</li>
+<li>Install Burp’s CA certificate only in that dedicated test profile
+when HTTPS interception is needed; never globally trust it for normal
+browsing.</li>
+<li>Browse only the local lab / explicitly authorized Academy lab.</li>
+<li>Use Proxy history to understand traffic; send a request to Repeater
+to change one parameter at a time.</li>
+<li>Record request, response, hypothesis, evidence and mitigation. Clear
+cookies/project history containing lab tokens after the exercise.</li>
+</ol>
+<h2 id="phase-5-exit-checklist">Phase 5 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Explain HTTP request/response,
+cookies, session, origin and CORS.</label></li>
+<li><label><input type="checkbox"/>Complete beginner SQLi and XSS labs
+with mitigations written down.</label></li>
+<li><label><input type="checkbox"/>Explain CSRF, SSRF and IDOR using a
+trust-boundary diagram.</label></li>
+<li><label><input type="checkbox"/>Test authentication and upload
+behavior with fake accounts/files.</label></li>
+<li><label><input type="checkbox"/>Map observed issues to OWASP Top
+10:2025 and WSTG test areas.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — SQLi prevention</td>
+<td>Run <code>secure_query_demo.py</code>.</td>
+<td>Compare raw concatenation with <code>?</code> parameter
+binding.</td>
+<td>Explain why the probe string remains a value; assertions pass.</td>
+</tr>
+<tr class="even">
+<td>Medium — access control</td>
+<td>Use a two-user Academy lab.</td>
+<td>Change only the object identifier and observe server
+authorization.</td>
+<td>Show the authorization flaw and the server-side ownership/role
+fix.</td>
+</tr>
+<tr class="odd">
+<td>Hard — SSRF reasoning</td>
+<td>Use the SSRF Academy topic.</td>
+<td>Draw browser → app → URL fetcher → destination trust
+boundaries.</td>
+<td>Produce a defense checklist: allow-list, DNS/redirect validation,
+egress block, logging.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why is validating only the URL
+string before DNS resolution insufficient?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-6-pentesting-methodology">Phase 6 — Pentesting
+methodology</h1>
+<h2 id="rules-of-engagement-and-assessment-flow">6.1 Rules of engagement
+and assessment flow</h2>
+<figure>
+<img alt="Controlled assessment workflow" src="diagrams/pentest_method.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Controlled assessment
+workflow</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Work</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>Confirm owner, scope, testing dates, identities and rules</td>
+<td>Signed scope / rules of engagement</td>
+</tr>
+<tr class="even">
+<td>Plan</td>
+<td>Test accounts, safe windows, rate limits, stop conditions</td>
+<td>Test plan</td>
+</tr>
+<tr class="odd">
+<td>Reconnaissance</td>
+<td>Discover only listed assets; passive before active where
+possible</td>
+<td>Asset inventory</td>
+</tr>
+<tr class="even">
+<td>Enumeration</td>
+<td>Identify exposed services/features and versions within scope</td>
+<td>Evidence-backed service map</td>
+</tr>
+<tr class="odd">
+<td>Validation</td>
+<td>Confirm suspected weaknesses with minimal non-destructive proof</td>
+<td>Reproducible finding</td>
+</tr>
+<tr class="even">
+<td>Risk analysis</td>
+<td>Assess demonstrated impact, likelihood and affected assets</td>
+<td>Severity rationale</td>
+</tr>
+<tr class="odd">
+<td>Reporting</td>
+<td>State evidence, root cause, impact, fix and retest steps</td>
+<td>Technical + executive report</td>
+</tr>
+<tr class="even">
+<td>Retest / closure</td>
+<td>Verify remediation, remove lab artifacts, close access</td>
+<td>Retest record and closure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authorized-reconnaissance-on-localhost">6.2 Authorized
+reconnaissance on localhost</h2>
+<p>Use Nmap only against <code>127.0.0.1</code> or an explicit lab IP
+included in written scope.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a><span class="co"># Safe local example: inspect services listening on this machine.</span></span>
+<span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a><span class="fu">nmap</span> <span class="at">-sV</span> <span class="at">-oN</span> localhost-services.txt 127.0.0.1</span></code></pre></div>
+<p>The result is an inventory, not a vulnerability verdict. A service
+banner may be wrong, hidden, proxied or patched. Validate versions and
+configuration with the owner before reporting.</p>
+<p>For web path discovery (<code>gobuster</code>, <code>ffuf</code>) or
+exploitation frameworks (Metasploit), use only a deliberately vulnerable
+local app or a named platform lab. Keep request rate low and follow the
+lab terms. Metasploit is a framework for validating known weaknesses in
+controlled exercises; a module’s availability is not proof that a target
+is vulnerable. Record the exact target version and the lab rule
+authorizing the test.</p>
+<p><strong>Privilege escalation</strong> studies how a low-privilege
+account may gain permissions because of an unsafe local configuration or
+software flaw. For Linux, learn the categories (overly broad sudo rules,
+writable service paths, unsafe file permissions/capabilities, exposed
+secrets); for Windows, learn service permissions, scheduled tasks,
+token/ACL boundaries and insecure configuration. Practice only in
+purpose-built local VMs/rooms and write the remediation beside the
+finding.</p>
+<p><strong>Pivoting</strong> is a network-topology concept: an approved
+assessment may include a second lab subnet reachable only through a
+designated jump host. For this guide, draw the permitted route, list
+every in-scope subnet and explain where segmentation should block
+traffic. Do not use pivoting techniques to move beyond an explicitly
+authorized lab boundary; no tunnelling or lateral-movement recipe is
+provided here.</p>
+<h2 id="finding-quality-and-reporting">6.3 Finding quality and
+reporting</h2>
+<p>A useful finding includes: title, severity rationale, affected
+endpoint/component, preconditions, concise reproduction in authorized
+scope, observed evidence, impact that was actually demonstrated, root
+cause, remediation, references and retest case. Avoid exaggerated
+severity and do not include real tokens or personal information.</p>
+<h3 id="example-finding-shape">Example finding shape</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Example (illustrative only)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Title</td>
+<td>Authenticated user can access another test user’s record</td>
+</tr>
+<tr class="even">
+<td>Root cause</td>
+<td>Server checks login state but not record ownership</td>
+</tr>
+<tr class="odd">
+<td>Evidence</td>
+<td>Test user A requested a record ID assigned to test user B; server
+returned it</td>
+</tr>
+<tr class="even">
+<td>Impact</td>
+<td>Cross-account data exposure within the tested application role
+model</td>
+</tr>
+<tr class="odd">
+<td>Fix</td>
+<td>Enforce owner/role authorization on every read and write; add
+regression tests</td>
+</tr>
+<tr class="even">
+<td>Retest</td>
+<td>Repeat cross-user request; expect a deny response and no data in
+body</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-6-exit-checklist">Phase 6 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Produce written scope before any
+third-party assessment.</label></li>
+<li><label><input type="checkbox"/>Inventory only authorized local/lab
+services.</label></li>
+<li><label><input type="checkbox"/>Separate observation, hypothesis and
+confirmed finding.</label></li>
+<li><label><input type="checkbox"/>Include minimal evidence and a
+concrete fix.</label></li>
+<li><label><input type="checkbox"/>State what was not tested and any
+limitations.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — scope draft</td>
+<td>Use <code>scope_template.md</code>.</td>
+<td>Define hosts, dates, exclusions and stop conditions.</td>
+<td>Complete a sample scope for Juice Shop on localhost.</td>
+</tr>
+<tr class="even">
+<td>Medium — local recon</td>
+<td>Start a local lab service.</td>
+<td>Scan only <code>127.0.0.1</code>.</td>
+<td>Save Nmap output and distinguish open service from a confirmed
+vulnerability.</td>
+</tr>
+<tr class="odd">
+<td>Hard — mini assessment</td>
+<td>Use two test roles in a local app.</td>
+<td>Test one access-control boundary and stop at proof.</td>
+<td>Deliver a concise finding with evidence, impact, fix and retest
+case.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why is a confirmed authorization
+defect stronger evidence than a service banner or scanner alert?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-7-tools-automation-and-fuzzing">Phase 7 — Tools,
+automation and fuzzing</h1>
+<h2 id="python-automation">7.1 Python automation</h2>
+<p>Automate repeatable tasks: parse a local file, compare HTTP responses
+in a lab, normalize findings, compute hashes, generate a report, or run
+test cases. Avoid building a broad scanner before you understand its
+target, scope and false-positive behavior.</p>
+<p><strong>Acceptance for a small lab helper:</strong></p>
+<ul>
+<li>accepts an explicit local target / input file;</li>
+<li>validates user-provided values;</li>
+<li>sets a timeout and a low request rate;</li>
+<li>never scans a range or arbitrary URL by default;</li>
+<li>logs only non-sensitive metadata;</li>
+<li>returns exit codes and structured output;</li>
+<li>has a regression test.</li>
+</ul>
+<p><strong>Local pwntools example:</strong>
+<code>examples/pwntools_local_demo.py</code> launches only
+<code>build/bin/stack_lab_safe</code> with the safe argument
+<code>Alice</code>. It demonstrates process I/O without crafting an
+exploit payload. This example is syntax-checked but not run here because
+pwntools is not installed in the build environment.</p>
+<h2 id="wireshark-and-tcpdump">7.2 Wireshark and tcpdump</h2>
+<p>Capture traffic only on your own machine/lab interface. Useful
+Wireshark display filters include:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Filter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dns</code></td>
+<td>DNS messages</td>
+</tr>
+<tr class="even">
+<td><code>tcp</code></td>
+<td>TCP packets</td>
+</tr>
+<tr class="odd">
+<td><code>http</code></td>
+<td>Decoded HTTP where visible</td>
+</tr>
+<tr class="even">
+<td><code>tcp.port == 8080</code></td>
+<td>TCP packets using port 8080</td>
+</tr>
+<tr class="odd">
+<td><code>ip.addr == 127.0.0.1</code></td>
+<td>Loopback-address traffic</td>
+</tr>
+<tr class="even">
+<td><code>tls</code></td>
+<td>TLS protocol records</td>
+</tr>
+</tbody>
+</table>
+<p>TLS encrypts application content; a packet capture alone does not
+reveal HTTPS plaintext. Use an explicitly configured local proxy and
+test browser profile only when authorized.</p>
+<h2 id="fuzzing-with-afl">7.3 Fuzzing with AFL++</h2>
+<p>Fuzzing repeatedly mutates input to explore program behavior and
+detect crashes or sanitizer findings. Use it against a small
+parser/program you own and build with AFL++ instrumentation. Keep
+corpus, output directory and resource limits separate.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a aria-hidden="true" href="#cb19-1" tabindex="-1"></a><span class="co"># Run from the guide's examples directory; only the supplied local parser is targeted.</span></span>
+<span id="cb19-2"><a aria-hidden="true" href="#cb19-2" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ../build/afl-seeds ../build/afl-findings</span>
+<span id="cb19-3"><a aria-hidden="true" href="#cb19-3" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'MSG:hello'</span> <span class="op">&gt;</span> ../build/afl-seeds/seed1</span>
+<span id="cb19-4"><a aria-hidden="true" href="#cb19-4" tabindex="-1"></a><span class="va">AFL_USE_ASAN</span><span class="op">=</span>1 <span class="ex">afl-cc</span> <span class="at">-g</span> <span class="at">-O1</span> toy_parser.c <span class="at">-o</span> ../build/toy_parser_fuzz</span>
+<span id="cb19-5"><a aria-hidden="true" href="#cb19-5" tabindex="-1"></a><span class="ex">afl-fuzz</span> <span class="at">-i</span> ../build/afl-seeds <span class="at">-o</span> ../build/afl-findings <span class="at">--</span> ../build/toy_parser_fuzz @@</span></code></pre></div>
+<p><code>examples/toy_parser.c</code> is a bounded toy parser included
+with the package. AFL++ is not installed in the build environment, so
+the AFL++ run is <strong>not executed</strong>; the source is compiled
+and boundary-tested with the available compiler. A crash is a starting
+point, not automatically a security vulnerability. Minimize the input,
+reproduce, identify root cause, fix and add a regression test.</p>
+<h2 id="malware-analysis-concepts">7.4 Malware analysis concepts</h2>
+<p>Start with hashes, metadata, strings, imports, file format, static
+behavior and sandbox reports from reputable training sources. Dynamic
+analysis belongs in a disposable VM with snapshots, no shared
+folders/clipboard/USB, no personal accounts and no normal network path.
+Do not fetch or execute live malware samples on your everyday host. Do
+not attempt persistence, evasion or deployment; the goal here is
+classification, containment and defensive indicators.</p>
+<h2 id="phase-7-exit-checklist">Phase 7 exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Write a Python helper with explicit
+input scope and timeouts.</label></li>
+<li><label><input type="checkbox"/>Explain a packet capture while
+distinguishing TLS metadata from plaintext.</label></li>
+<li><label><input type="checkbox"/>Run a fuzzer against a small owned
+parser and triage a crash.</label></li>
+<li><label><input type="checkbox"/>Produce a minimal reproduction and
+regression test.</label></li>
+<li><label><input type="checkbox"/>Explain safe static/dynamic
+malware-analysis boundaries.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — HTTP metadata parser</td>
+<td>Use <code>local_http_demo.py</code> output.</td>
+<td>Extract status, headers and body into a dictionary.</td>
+<td>Unit tests pass; script only uses loopback.</td>
+</tr>
+<tr class="even">
+<td>Medium — packet reading</td>
+<td>Capture a local HTTP exchange.</td>
+<td>Filter on loopback and the local port.</td>
+<td>Annotate one request and response; do not claim TLS payload is
+readable.</td>
+</tr>
+<tr class="odd">
+<td>Hard — fuzz a toy parser</td>
+<td>Build with AFL++ instrumentation and ASan.</td>
+<td>Begin with one valid seed and a small time budget.</td>
+<td>Save one minimized crash or document no crash found; fix and
+regression-test if found.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> Why must a fuzz crash be minimized
+and reproduced before it becomes a reported defect?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="phase-8-capstone-and-specialization">Phase 8 — Capstone and
+specialization</h1>
+<h2 id="capstone-requirements">Capstone requirements</h2>
+<ul>
+<li>Participate in <strong>3 live CTF events</strong> or official
+practice competitions. Follow event rules and do not publish active
+flags/solutions.</li>
+<li>Publish <strong>5 high-quality write-ups</strong> after the relevant
+challenge/event permits disclosure.</li>
+<li>Solve <strong>10 Pwn + 10 RE + 10 Web</strong> challenges across
+legal platforms. Track difficulty and the concepts learned, not only
+completion count.</li>
+<li>Build one small portfolio project: local binary triage helper, CTF
+note/report generator, HTTP diff tool or a safe test harness.</li>
+</ul>
+<h3 id="capstone-acceptance-table">Capstone acceptance table</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Deliverable</th>
+<th>Acceptance criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Challenge tracker</td>
+<td>30 solves with category, date, difficulty, source and key
+concept</td>
+</tr>
+<tr class="even">
+<td>Write-ups</td>
+<td>5 posts with summary, environment, evidence, root cause, impact,
+mitigation and references</td>
+</tr>
+<tr class="odd">
+<td>CTF participation</td>
+<td>3 event records; no rule violations; write-ups published only when
+permitted</td>
+</tr>
+<tr class="even">
+<td>Automation project</td>
+<td>Reproducible install, tests, scoped inputs, clear README and no
+hardcoded secrets</td>
+</tr>
+<tr class="odd">
+<td>Specialization choice</td>
+<td>Choose primary track + secondary track using evidence from phases
+2–7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-specialization-comparison">Final specialization
+comparison</h2>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Track</th>
+<th>Foundation</th>
+<th>Next advanced topics</th>
+<th>Portfolio evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pwn</td>
+<td>C, x86-64, GDB, ELF</td>
+<td>ROP, libc, heap, mitigations, fuzzing</td>
+<td>Local CTF write-ups and root-cause/fix analyses</td>
+</tr>
+<tr class="even">
+<td>RE</td>
+<td>ELF, assembly, control flow, Ghidra</td>
+<td>compiler optimizations, packers, obfuscation, dynamic tracing</td>
+<td>Crackme/reversing notes and a benign binary-analysis tool</td>
+</tr>
+<tr class="odd">
+<td>Web</td>
+<td>HTTP, sessions, access control, Burp</td>
+<td>API testing, OAuth, SSRF, business logic, secure code</td>
+<td>PortSwigger progress + secure code patches</td>
+</tr>
+<tr class="even">
+<td>Malware analysis</td>
+<td>OS internals, ELF/PE, static analysis</td>
+<td>sandboxing, behavior analysis, detection engineering</td>
+<td>Safe sample reports with indicators and containment notes</td>
+</tr>
+<tr class="odd">
+<td>Red team</td>
+<td>networks, identity, methodology</td>
+<td>enterprise assessment, AD labs, reporting</td>
+<td>Approved lab assessment report and rules-of-engagement evidence</td>
+</tr>
+<tr class="even">
+<td>Blue team</td>
+<td>Linux/Windows logs, networking</td>
+<td>SIEM, detection engineering, incident response, threat hunting</td>
+<td>Detection rules, incident timeline and hardening guide</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-exit-checklist">Final exit checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"/>Three CTF participation records and
+permitted write-ups.</label></li>
+<li><label><input type="checkbox"/>Ten completed challenges in each of
+Pwn, RE and Web.</label></li>
+<li><label><input type="checkbox"/>Five public write-ups reviewed for
+safety, accuracy and clarity.</label></li>
+<li><label><input type="checkbox"/>One automation/project repository
+with tests and documentation.</label></li>
+<li><label><input type="checkbox"/>Specialization decision supported by
+actual challenge experience.</label></li>
+</ul>
+<div class="challenge-set">
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Challenge</th>
+<th>Hint 1</th>
+<th>Hint 2</th>
+<th>Solution / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy — portfolio audit</td>
+<td>Review the last five lab notes.</td>
+<td>Add tool versions, mitigations and sources.</td>
+<td>Every write-up is reproducible and has no secrets/active flags.</td>
+</tr>
+<tr class="even">
+<td>Medium — specialization trial</td>
+<td>Pick one Pwn, one RE and one Web challenge.</td>
+<td>Compare time, curiosity, frustration and learning retention.</td>
+<td>Write a one-page decision with evidence for primary + secondary
+tracks.</td>
+</tr>
+<tr class="odd">
+<td>Hard — capstone review</td>
+<td>Audit all deliverables against acceptance criteria.</td>
+<td>Ask a peer to reproduce one lab from your write-up.</td>
+<td>Fix gaps and publish only after scope, accuracy and disclosure
+checks pass.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why does it work?</strong> What evidence would convince
+another learner that your write-up is reproducible and safe to
+publish?</p>
+</div>
+<hr/>
+<h1 class="chapter-opener" id="quick-reference">Quick reference</h1>
+<h2 id="gdb-essentials">GDB essentials</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>break main</code></td>
+<td>Set breakpoint at function</td>
+</tr>
+<tr class="even">
+<td><code>run</code></td>
+<td>Start the program</td>
+</tr>
+<tr class="odd">
+<td><code>next</code> / <code>step</code></td>
+<td>Step over / into source line</td>
+</tr>
+<tr class="even">
+<td><code>continue</code></td>
+<td>Continue to next stop</td>
+</tr>
+<tr class="odd">
+<td><code>info registers</code></td>
+<td>Inspect registers</td>
+</tr>
+<tr class="even">
+<td><code>disassemble /m function</code></td>
+<td>Source + machine code</td>
+</tr>
+<tr class="odd">
+<td><code>x/16gx $rsp</code></td>
+<td>Examine 16 8-byte words at stack pointer</td>
+</tr>
+<tr class="even">
+<td><code>x/8i $rip</code></td>
+<td>Examine next eight instructions</td>
+</tr>
+<tr class="odd">
+<td><code>bt</code></td>
+<td>Backtrace</td>
+</tr>
+<tr class="even">
+<td><code>info proc mappings</code></td>
+<td>Inspect process mappings (platform support varies)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="binary-triage-quick-sheet">Binary triage quick sheet</h2>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a aria-hidden="true" href="#cb20-1" tabindex="-1"></a><span class="fu">file</span> ./challenge</span>
+<span id="cb20-2"><a aria-hidden="true" href="#cb20-2" tabindex="-1"></a><span class="fu">sha256sum</span> ./challenge</span>
+<span id="cb20-3"><a aria-hidden="true" href="#cb20-3" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-hW</span> ./challenge</span>
+<span id="cb20-4"><a aria-hidden="true" href="#cb20-4" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-lW</span> ./challenge</span>
+<span id="cb20-5"><a aria-hidden="true" href="#cb20-5" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-dW</span> ./challenge</span>
+<span id="cb20-6"><a aria-hidden="true" href="#cb20-6" tabindex="-1"></a><span class="ex">readelf</span> <span class="at">-sW</span> ./challenge <span class="kw">|</span> <span class="fu">less</span></span>
+<span id="cb20-7"><a aria-hidden="true" href="#cb20-7" tabindex="-1"></a><span class="fu">strings</span> <span class="at">-a</span> ./challenge <span class="kw">|</span> <span class="fu">less</span></span>
+<span id="cb20-8"><a aria-hidden="true" href="#cb20-8" tabindex="-1"></a><span class="ex">objdump</span> <span class="at">-d</span> <span class="at">-M</span> intel ./challenge <span class="kw">|</span> <span class="fu">less</span></span>
+<span id="cb20-9"><a aria-hidden="true" href="#cb20-9" tabindex="-1"></a><span class="fu">nm</span> <span class="at">-D</span> ./challenge</span></code></pre></div>
+<h2 id="web-test-quick-sheet">Web test quick sheet</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Tool / observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inspect request</td>
+<td>Burp Proxy history or browser DevTools</td>
+</tr>
+<tr class="even">
+<td>Change one parameter</td>
+<td>Burp Repeater (lab only)</td>
+</tr>
+<tr class="odd">
+<td>Check access control</td>
+<td>Two test accounts / role matrix</td>
+</tr>
+<tr class="even">
+<td>Check SQLi defenses</td>
+<td>Code review for parameterized queries; authorized training lab</td>
+</tr>
+<tr class="odd">
+<td>Check XSS defenses</td>
+<td>Context-aware output encoding and safe DOM sinks</td>
+</tr>
+<tr class="even">
+<td>Check CSRF defenses</td>
+<td>Token/session/origin checks on state-changing routes</td>
+</tr>
+<tr class="odd">
+<td>Check SSRF defenses</td>
+<td>URL allow-list, DNS/redirect validation, egress policy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tool-roles">Tool roles</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Main role</th>
+<th>Reminder</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GDB + pwndbg</td>
+<td>Debugging, registers, stack and control flow</td>
+<td>Local binaries / authorized labs</td>
+</tr>
+<tr class="even">
+<td>objdump / readelf / nm</td>
+<td>Disassembly, ELF metadata and symbols</td>
+<td>Static inspection</td>
+</tr>
+<tr class="odd">
+<td>Ghidra</td>
+<td>Static analysis and decompiler</td>
+<td>Decompiler output is an approximation</td>
+</tr>
+<tr class="even">
+<td>radare2 / Cutter</td>
+<td>RE, disassembly and analysis</td>
+<td>Check command version/help</td>
+</tr>
+<tr class="odd">
+<td>pwntools</td>
+<td>Python CTF automation</td>
+<td>Use a virtual environment</td>
+</tr>
+<tr class="even">
+<td>Burp Community</td>
+<td>Manual web proxy and request analysis</td>
+<td>Only local or authorized targets</td>
+</tr>
+<tr class="odd">
+<td>Nmap</td>
+<td>Authorized service inventory</td>
+<td>Explicit scope only</td>
+</tr>
+<tr class="even">
+<td>Wireshark / tcpdump</td>
+<td>Traffic capture and protocol analysis</td>
+<td>Capture your own lab traffic</td>
+</tr>
+<tr class="odd">
+<td>AFL++</td>
+<td>Coverage-guided fuzzing</td>
+<td>Fuzz software you own or may test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="learning-resources">Learning resources</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Best use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://overthewire.org/wargames/bandit/">OverTheWire
+Bandit</a></td>
+<td>Linux CLI and basic security workflow</td>
+</tr>
+<tr class="even">
+<td><a href="https://pwn.college/">pwn.college</a></td>
+<td>Structured systems, binary exploitation and related learning</td>
+</tr>
+<tr class="odd">
+<td>picoCTF</td>
+<td>Beginner-friendly CTF practice across categories</td>
+</tr>
+<tr class="even">
+<td><a href="https://ropemporium.com/">ROP Emporium</a></td>
+<td>Focused, staged ROP challenges</td>
+</tr>
+<tr class="odd">
+<td><a href="https://guyinatuxedo.github.io/">Nightmare</a></td>
+<td>Binary exploitation notes and challenge walkthroughs; cross-check
+tool/version assumptions</td>
+</tr>
+<tr class="even">
+<td><a href="https://crackmes.one/">crackmes.one</a></td>
+<td>Purpose-built permitted reverse-engineering practice programs; not
+commercial software cracking</td>
+</tr>
+<tr class="odd">
+<td>PortSwigger Web Security Academy</td>
+<td>Free interactive web-security topics and labs</td>
+</tr>
+<tr class="even">
+<td><a href="https://ctftime.org/">CTFtime</a></td>
+<td>CTF event discovery; check team/individual eligibility and each
+event’s rules</td>
+</tr>
+<tr class="odd">
+<td><a href="https://liveoverflow.com/">LiveOverflow</a></td>
+<td>Conceptual videos on binary exploitation and security</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references-sources-used">References — sources used</h2>
+<ul>
+<li>[R1] OWASP, <em>Top 10:2025</em>. <a class="uri" href="https://top10.owasp.org/">https://top10.owasp.org/</a></li>
+<li>[R2] OWASP, <em>Web Security Testing Guide</em>; v4.2 is the latest
+versioned release and v5.0 is in development. <a class="uri" href="https://owasp.org/www-project-web-security-testing-guide/">https://owasp.org/www-project-web-security-testing-guide/</a></li>
+<li>[R3] PortSwigger, <em>Web Security Academy — all topics and
+labs</em>. <a class="uri" href="https://portswigger.net/web-security/all-labs">https://portswigger.net/web-security/all-labs</a></li>
+<li>[R4] OverTheWire, <em>Bandit</em>. <a class="uri" href="https://overthewire.org/wargames/bandit/">https://overthewire.org/wargames/bandit/</a></li>
+<li>[R5] Linux Foundation, <em>System V Application Binary Interface:
+AMD64 Architecture Processor Supplement</em>. <a class="uri" href="https://refspecs.linuxfoundation.org/elf/x86_64-SysV-psABI.pdf">https://refspecs.linuxfoundation.org/elf/x86_64-SysV-psABI.pdf</a></li>
+<li>[R6] GNU Project, <em>Debugging with GDB</em> (current online
+manual). <a class="uri" href="https://sourceware.org/gdb/current/onlinedocs/gdb.html">https://sourceware.org/gdb/current/onlinedocs/gdb.html</a></li>
+<li>[R7] GNU Compiler Collection, <em>Instrumentation Options</em>
+(<code>-fstack-protector-strong</code>, sanitizers and hardening). <a class="uri" href="https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html">https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html</a></li>
+<li>[R8] GNU Compiler Collection, <em>Link Options</em>
+(<code>-pie</code>, <code>-no-pie</code>). <a class="uri" href="https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html">https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html</a></li>
+<li>[R9] Docker, <em>docker network create</em> —
+<code>--internal</code> behavior. <a class="uri" href="https://docs.docker.com/reference/cli/docker/network/create/">https://docs.docker.com/reference/cli/docker/network/create/</a></li>
+<li>[R10] Docker, <em>docker run</em> networking reference. <a class="uri" href="https://docs.docker.com/reference/cli/docker/container/run/">https://docs.docker.com/reference/cli/docker/container/run/</a></li>
+<li>[R11] Arch Linux package database: GDB, radare2, Nmap, Docker,
+binutils, tcpdump and related package details. <a class="uri" href="https://archlinux.org/packages/">https://archlinux.org/packages/</a></li>
+<li>[R12] Arch Linux package database: <code>pwndbg</code>. <a class="uri" href="https://archlinux.org/packages/extra/any/pwndbg/">https://archlinux.org/packages/extra/any/pwndbg/</a></li>
+<li>[R13] Arch Linux package database: <code>ghidra</code> and its Java
+environment dependency. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/ghidra/">https://archlinux.org/packages/extra/x86_64/ghidra/</a></li>
+<li>[R14] Arch Linux package database: <code>wireshark-qt</code> and
+<code>afl++</code>. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/wireshark-qt/">https://archlinux.org/packages/extra/x86_64/wireshark-qt/</a>
+and <a class="uri" href="https://archlinux.org/packages/extra/x86_64/afl%2B%2B/">https://archlinux.org/packages/extra/x86_64/afl%2B%2B/</a></li>
+<li>[R15] PortSwigger, <em>Burp Suite Community Edition</em>. <a class="uri" href="https://portswigger.net/burp/communitydownload">https://portswigger.net/burp/communitydownload</a></li>
+<li>[R16] Pwntools, <em>Installation Guide</em> (4.15.1 docs). <a class="uri" href="https://docs.pwntools.com/en/stable/install.html">https://docs.pwntools.com/en/stable/install.html</a></li>
+<li>[R17] OWASP, <em>SQL Injection Prevention Cheat Sheet</em>. <a class="uri" href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</a></li>
+<li>[R18] OWASP, <em>Cross Site Scripting Prevention Cheat Sheet</em>.
+<a class="uri" href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html</a></li>
+<li>[R19] AFL++, official documentation and project site. <a class="uri" href="https://aflplus.plus/">https://aflplus.plus/</a></li>
+<li>[R20] pwn.college, official learning platform. <a class="uri" href="https://pwn.college/">https://pwn.college/</a></li>
+<li>[R21] ROP Emporium, official challenge site. <a class="uri" href="https://ropemporium.com/">https://ropemporium.com/</a></li>
+<li>[R22] crackmes.one, FAQ and submission policy for educational
+reverse-engineering challenges. <a class="uri" href="https://crackmes.one/faq">https://crackmes.one/faq</a></li>
+<li>[R23] guyinatuxedo, <em>Nightmare</em> binary exploitation /
+reverse-engineering course. <a class="uri" href="https://guyinatuxedo.github.io/">https://guyinatuxedo.github.io/</a></li>
+<li>[R24] LiveOverflow, educational security and CTF material. <a class="uri" href="https://liveoverflow.com/">https://liveoverflow.com/</a></li>
+<li>[R25] CTFtime, competition calendar and organizer information. <a class="uri" href="https://ctftime.org/">https://ctftime.org/</a></li>
+<li>[R26] OWASP, <em>Application Security Verification Standard
+5.0.0</em> — stable release published 30 May 2025. <a class="uri" href="https://asvs.owasp.org/">https://asvs.owasp.org/</a>
+and <a class="uri" href="https://asvs.owasp.org/downloads/">https://asvs.owasp.org/downloads/</a></li>
+<li>[R27] Arch Linux package database, <em>Ghidra 12.2-1</em> — current
+package and Java 25 dependency, checked 21 December 2026. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/ghidra/">https://archlinux.org/packages/extra/x86_64/ghidra/</a></li>
+<li>[R28] Arch Linux package database, <em>GDB 18.1-4</em> and
+<em>pwndbg 2026.09.15-1</em>, checked 21 December 2026. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/gdb/">https://archlinux.org/packages/extra/x86_64/gdb/</a> and <a class="uri" href="https://archlinux.org/packages/extra/any/pwndbg/">https://archlinux.org/packages/extra/any/pwndbg/</a></li>
+<li>[R29] Arch Linux security package database, <em>radare2 6.2.2-1</em>
+in Extra, checked 21 December 2026. <a class="uri" href="https://security.archlinux.org/package/radare2">https://security.archlinux.org/package/radare2</a></li>
+<li>[R30] Docker Docs, <em>docker network create</em> —
+<code>--internal</code> isolates containers from other networks. <a class="uri" href="https://docs.docker.com/reference/cli/docker/network/create/">https://docs.docker.com/reference/cli/docker/network/create/</a></li>
+<li>[R31] Linux man-pages project, <em>seccomp(2)</em> — syscall
+filtering modes and caveats. <a class="uri" href="https://man7.org/linux/man-pages/man2/seccomp.2.html">https://man7.org/linux/man-pages/man2/seccomp.2.html</a></li>
+<li>[R32] AFL++, <em>Quick Start Guide</em> — instrumented target, seed
+corpus and bounded fuzz workflow. <a class="uri" href="https://aflplus.plus/docs/quickstartguide/">https://aflplus.plus/docs/quickstartguide/</a></li>
+<li>[R33] Docker Docs, <em>docker run</em> — port publishing and host
+bind-address behavior. <a class="uri" href="https://docs.docker.com/reference/cli/docker/container/run/">https://docs.docker.com/reference/cli/docker/container/run/</a></li>
+</ul>
+<h2 id="execution-and-version-notes">Execution and version notes</h2>
+<p><strong>Build environment checked 21 December 2026:</strong> Python
+3.13.5; GCC 14.2.0; Clang 17.0.0; Node.js 22.16.0; Graphviz 2.42.4;
+Pandoc 3.1.11.1; WeasyPrint 68.0. The PDF build environment did not
+contain GDB, Ghidra, Burp Suite, Nmap, Wireshark/tshark, Docker, AFL++
+or pwntools.</p>
+<ul>
+<li><strong>Endianness demonstration:</strong> compiled and executed on
+x86-64; output was <code>numeric: 0x12345678</code> and
+<code>memory: 78 56 34 12</code>.</li>
+<li><strong>Toy parser:</strong> compiled with Clang AddressSanitizer +
+UndefinedBehaviorSanitizer; valid input accepted, bad header rejected
+and oversized input rejected; all boundary assertions passed. AFL++
+itself was not installed, so a fuzz campaign was not executed.</li>
+<li><strong>Python SQL-injection demonstration:</strong> executed
+successfully against an in-memory SQLite database; parameterized-query
+assertions passed.</li>
+<li><strong>Local HTTP demonstration:</strong> executed successfully;
+request/response assertions passed on <code>127.0.0.1</code>.</li>
+<li><strong>ASan stack-overflow demonstration:</strong> intentionally
+unsafe toy program compiled and executed; AddressSanitizer reported a
+stack-buffer-overflow. The safe counterpart rejected oversized
+input.</li>
+<li><strong>Local ret2win demonstration:</strong> intentionally
+vulnerable x86-64 toy program compiled; the local-only helper reached
+the benign <code>win()</code> function and assertion passed. This exact
+offset/address belongs only to this build.</li>
+<li><strong>ELF hardening inspection:</strong> executed using
+<code>file</code>, <code>readelf</code>, <code>objdump</code> and
+<code>nm</code>; the safe binary was PIE, had a non-executable
+GNU_STACK, GNU_RELRO and BIND_NOW.</li>
+<li><strong>GDB command session:</strong> not executed in the build
+environment because GDB was not installed here. Commands are provided
+for the user’s Arch environment.</li>
+<li><strong>Burp, Ghidra, Nmap, Wireshark, Docker and AFL++
+labs:</strong> not executed in the build environment. Setup commands and
+exercises are supplied; install and run them only in the intended
+authorized lab.</li>
+</ul>
+<p><strong>Version 2.0 · 21 Dec 2026:</strong> Rebuilt using the
+<code>create-educational-pdfs</code> skill; added a 56-item coverage
+matrix, improved page design and print typography, explicit missing
+topics (endianness, anti-debugging/packing, heap bug cards, pwntools,
+Metasploit/privesc/pivoting), updated OWASP/Arch references and repeated
+PDF render/inspect QA.</p>
+</body>
+</html>

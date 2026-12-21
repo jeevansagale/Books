@@ -1,0 +1,12 @@
+digraph BT {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.42, ranksep=0.48, label="Backtracking: a partial assignment is extended or undone", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.12,0.08"];
+  edge [color="#60758b", arrowsize=0.7];
+  r [label="Place queen in row 1", fillcolor="#eaf1f8", color="#285579"];
+  a [label="Column 1", fillcolor="#eaf4f4", color="#0f8b8d"];
+  b [label="Column 2", fillcolor="#eaf4f4", color="#0f8b8d"];
+  c [label="Next row has no\nlegal position", fillcolor="#fceeed", color="#b5473c"];
+  d [label="Continue with a\nnon-attacking choice", fillcolor="#eaf4f4", color="#0f8b8d"];
+  e [label="Undo last choice\nand try next column", fillcolor="#fff5e6", color="#c17a35"];
+  r -> a; r -> b; a -> c; c -> e; b -> d;
+}

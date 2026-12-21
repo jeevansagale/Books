@@ -1,0 +1,14 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.32",ranksep="0.5",fontname="DejaVu Sans",label="DATA RESOURCE MANAGEMENT AND ANALYTICS PIPELINE",labelloc=t,fontsize=18,fontcolor="#162B4D"];
+ node [shape=box,style="rounded,filled",fillcolor="#E8F5F4",color="#0F8B8D",penwidth=1.4,fontname="DejaVu Sans",fontsize=10,fontcolor="#162B4D",margin="0.14,0.10"];
+ edge [color="#54718C",penwidth=1.3,arrowsize=0.75,fontname="DejaVu Sans",fontsize=9,fontcolor="#364A63"];
+ A [label="Operational sources\nPOS / ERP / CRM / web"];
+ B [label="Extract\nCollect data"];
+ C [label="Transform\nClean / validate / conform"];
+ D [label="Load\nBatch or incremental"];
+ E [label="Data warehouse\nIntegrated historical data",fillcolor="#DCEAF6",color="#2B5A86"];
+ F [label="Data mart / semantic model"];
+ G [label="BI / OLAP / dashboards"];
+ H [label="Mining / prediction\nPatterns and forecasts",fillcolor="#FFF5E6",color="#C17A19"];
+ A -> B -> C -> D -> E -> F -> G; E -> H;
+}

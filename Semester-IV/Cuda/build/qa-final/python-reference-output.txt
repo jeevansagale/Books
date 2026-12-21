@@ -1,0 +1,23 @@
+Vector add: PASS -> [4.0, 2.0, 1.0, 10.0]
+RGB inversion: PASS -> [255, 245, 127, 0, 191, 254]
+Rectangular transpose: PASS -> [[1, 4], [2, 5], [3, 6]]
+Reduction: PASS -> 6.0
+Inclusive scan: PASS -> [2, 3, 6, 8, 12]
+Histogram: PASS -> bins 0..3 = [2, 2, 3, 0]
+Three-point stencil: PASS -> [3, 6, 9, 7]
+Matrix multiply (2x3 by 3x2): PASS -> [[58, 64], [139, 154]]
+Worked 2x2 GEMM: PASS -> [[19, 22], [43, 50]]
+2D CUDA index trace: PASS -> grid=(40,30), pixel=(37,23), index=14757, RGB byte=44271
+Transfer invariant: PASS -> balances 4250 and 2750; total 7000
+GEMM arithmetic-intensity model: PASS -> 10.6667 FLOP/byte (minimum traffic model)
+All CPU reference assertions: PASS
+Vector-add workload: PASS -> N=1048576; first result=0.00
+Image inversion workload: PASS -> 640x480 RGB; 921600 bytes
+Transpose workload: PASS -> 1003x777; all 779331 destinations covered once
+Reduction workload: PASS -> N=1048576; reference sum=-2.00
+Scan workload: PASS -> N=256; last prefix=766
+Histogram workload: PASS -> 256 bins; each count=4096; total=1048576
+Stencil workload: PASS -> N=100003; output sum=1799985
+GEMM CPU references: PASS -> naive 127x113x131; tiled 129x117x131
+Stream workload: PASS -> N=1048576; output sum=549755289600
+3D indexing: PASS -> 7x5x3; 105 unique offsets

@@ -1,0 +1,11 @@
+{
+  "subject": "Cybersecurity Field Guide v2.0",
+  "built_with": {
+    "pandoc": "3.1.11.1",
+    "weasyprint": "68.0",
+    "pymupdf": "1.26.7"
+  },
+  "pdf_pages": 43,
+  "bookmark_count": 60,
+  "unmatched_headings": []
+}

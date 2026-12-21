@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#F7F4EE", pad="0.24", nodesep="0.26", ranksep="0.34", fontname="Noto Sans", label="TRANSPORTATION PROBLEM: FROM FEASIBLE TO OPTIMAL", labelloc=t, fontsize=16, fontcolor="#202326"];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFDF9", color="#D9D2C7", penwidth=1.2, fontname="Noto Sans", fontsize=12.2, fontcolor="#202326", margin="0.15,0.10"];
+  edge [color="#B48B43", penwidth=1.3, arrowsize=.7, fontname="Noto Sans", fontsize=10.2, fontcolor="#666A6C"];
+  input [label="Cost matrix + supplies + demands", fillcolor="#F2EAD8", color="#B48B43"];
+  balance [label="Balance totals\n(dummy row / column if needed)"];
+  initial [label="Initial basic feasible solution\nNWC · Least Cost · VAM", fillcolor="#F2DFD8", color="#B9533F"];
+  basis [label="Check independent basic cells\n(m+n−1 for non-degenerate basis)"];
+  modi [label="MODI: solve uᵢ + vⱼ = cᵢⱼ\nfor basic cells"];
+  delta [label="Compute reduced costs\nΔᵢⱼ = cᵢⱼ − uᵢ − vⱼ"];
+  decision [shape=diamond, label="Any Δᵢⱼ < 0?", fillcolor="#F2EAD8", color="#B48B43", width=1.8, height=.8];
+  optimal [label="Optimal allocation\n(all non-basic Δ ≥ 0)", fillcolor="#E6EEE9", color="#49645E"];
+  loop [label="Choose entering cell; form closed loop\n+ / − signs; θ = minimum minus allocation"];
+  update [label="Update allocations and repeat", fillcolor="#F2DFD8", color="#B9533F"];
+  input -> balance -> initial -> basis -> modi -> delta -> decision;
+  decision -> optimal [label="no"];
+  decision -> loop [label="yes"];
+  loop -> update -> modi;
+}

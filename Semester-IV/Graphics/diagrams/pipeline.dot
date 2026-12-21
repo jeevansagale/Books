@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.22", nodesep="0.18", ranksep="0.22", fontname="Lato", label="REAL-TIME GRAPHICS PIPELINE (SIMPLIFIED)", labelloc=t, fontsize=23, fontcolor="#24282b"];
+  node [shape=box, style="rounded,filled", color="#147f83", penwidth=1.6, fillcolor="#e5f1ef", fontname="Lato", fontsize=15, fontcolor="#24282b", margin="0.18,0.12", width=5.7];
+  edge [color="#68757a", penwidth=1.5, arrowsize=0.8, fontname="Lato", fontsize=11, fontcolor="#51595d"];
+  input [label="1  VERTEX INPUT\nVertex buffers, attributes and index buffer / VAO"];
+  vertex [label="2  VERTEX SHADER\nTransform positions; produce per-vertex outputs", fillcolor="#f7e9e1", color="#b94f30"];
+  optional [label="OPTIONAL PROGRAMMABLE STAGES\nTessellation control / evaluation and geometry shader", fillcolor="#f5efdf", color="#a9782f"];
+  assembly [label="3  PRIMITIVE ASSEMBLY + CLIPPING\nAssemble points / lines / triangles; clip invisible portions"];
+  raster [label="4  RASTERIZATION\nDetermine coverage and interpolate fragment inputs"];
+  fragment [label="5  FRAGMENT SHADER\nEvaluate material, textures, lighting and shader output", fillcolor="#f7e9e1", color="#b94f30"];
+  tests [label="6  PER-SAMPLE OPERATIONS + OUTPUT\nScissor, stencil, depth, blending and framebuffer write"];
+  input -> vertex -> optional -> assembly -> raster -> fragment -> tests;
+  compute [shape=note, width=5.7, fontsize=13, label="SEPARATE PATH: COMPUTE SHADERS\nGeneral-purpose workgroups; not a required stage in the graphics pipeline", fillcolor="#eee9df", color="#a59d91"];
+  tests -> compute [style=dashed, arrowhead=none, color="#a59d91"];
+}

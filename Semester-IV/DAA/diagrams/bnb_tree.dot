@@ -1,0 +1,12 @@
+digraph BNB {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.48, label="Branch-and-bound state-space tree (illustrative)", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.12,0.08"];
+  edge [color="#60758b", arrowsize=0.7];
+  r [label="Root\nlevel 0, bound 150", fillcolor="#eaf1f8", color="#285579"];
+  a [label="Take item 1\nbound 142", fillcolor="#eaf4f4", color="#0f8b8d"];
+  b [label="Skip item 1\nbound 110", fillcolor="#eaf4f4", color="#0f8b8d"];
+  c [label="Take item 2\nfeasible profit 120", fillcolor="#eaf4f4", color="#0f8b8d"];
+  d [label="Skip item 2\nbound 95", fillcolor="#fff5e6", color="#c17a35"];
+  e [label="Prune: bound <= best", fillcolor="#fceeed", color="#b5473c"];
+  r -> a; r -> b; a -> c; a -> d; b -> e;
+}

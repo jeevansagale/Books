@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.32", nodesep="0.42", ranksep="0.48", fontname="Lato", label="A FRAME SUBMISSION PATH", labelloc=t, fontsize=21, fontcolor="#24282b"];
+  node [shape=box, style="rounded,filled", fillcolor="#e5f1ef", color="#147f83", penwidth=1.5, fontname="Lato", fontsize=13, fontcolor="#24282b", margin="0.14,0.10"];
+  edge [color="#68757a", penwidth=1.4, arrowsize=0.8, fontname="Lato", fontsize=12, fontcolor="#51595d"];
+  host [label="HOST SETUP\nresources · descriptors\nframe data"];
+  record [label="RECORD COMMANDS\nbind pipeline · buffers\ndraw / dispatch", fillcolor="#f7e9e1", color="#b94f30"];
+  submit [label="QUEUE SUBMISSION\ncommands become GPU work"];
+  present [label="PRESENT\nswapchain image to display"];
+  host -> record -> submit -> present;
+  barrier [shape=note, label="PIPELINE / MEMORY BARRIER\norders conflicting GPU accesses", fillcolor="#f5efdf", color="#a9782f"];
+  semaphore [shape=note, label="SEMAPHORE\norders queue/device work", fillcolor="#f5efdf", color="#a9782f"];
+  fence [shape=note, label="FENCE\nlets host observe completion", fillcolor="#f5efdf", color="#a9782f"];
+  record -> barrier [style=dashed, arrowhead=none, color="#a9782f"];
+  submit -> semaphore [style=dashed, arrowhead=none, color="#a9782f"];
+  submit -> fence [style=dashed, arrowhead=none, color="#a9782f"];
+}

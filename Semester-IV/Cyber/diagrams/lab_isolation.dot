@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.22", nodesep="0.28", ranksep="0.40", splines=polyline, fontname="Inter", label="SAFE CYBERSECURITY LAB TOPOLOGY", labelloc=t, fontsize=17, fontcolor="#28342e"];
+  node [shape=box, style="rounded,filled", fillcolor="#e8eee9", color="#4e685f", penwidth=1.4, fontname="Inter", fontsize=10.5, fontcolor="#232725", margin="0.14,0.10", width=2.15];
+  edge [color="#66776e", penwidth=1.25, arrowsize=0.72, fontname="Inter", fontsize=9, fontcolor="#46564d"];
+  host [label="ARCH LINUX HOST\nEditor / browser / debugger", fillcolor="#f3eedf", color="#a9823f", width=3.3];
+  vm [label="Disposable VM\nHost-only network\nSnapshot before each lab"];
+  docker [label="Internal Docker network\nJuice Shop / DVWA / toy services"];
+  local [label="Local binaries\nstdin / file / debugger\nNo network listener"];
+  academy [label="Authorized platform\nCTF / PortSwigger Academy\nFollow platform scope", fillcolor="#e8eee9", color="#4e685f"];
+  out [label="PUBLIC INTERNET / unrelated systems\nOUT OF SCOPE", fillcolor="#f3e8e2", color="#a84f3d", fontcolor="#723b30", width=3.6];
+  host -> vm [label="host-only / isolated"];
+  host -> docker [label="loopback-only port"];
+  vm -> local [label="local files / debugger"];
+  docker -> academy [label="browser + explicit scope", style=dashed];
+  {rank=same; vm; docker}
+  {rank=same; local; academy}
+  vm -> out [style=dashed, color="#a84f3d", label="no bridged mode", arrowhead=tee, constraint=false];
+  docker -> out [style=dashed, color="#a84f3d", label="no external route", arrowhead=tee, constraint=false];
+}

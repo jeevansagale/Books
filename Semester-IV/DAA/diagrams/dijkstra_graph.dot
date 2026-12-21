@@ -1,0 +1,8 @@
+graph Dijkstra {
+  graph [layout=neato, bgcolor="white", pad=0.25, label="Weighted undirected graph used for Dijkstra dry run", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+  node [shape=circle, style=filled, fillcolor="#eaf4f4", color="#0f8b8d", fontname="DejaVu Sans", fontsize=11, width=0.48, fixedsize=true];
+  edge [color="#60758b", fontname="DejaVu Sans", fontsize=10, penwidth=1.4];
+  A [pos="0,0!"]; B [pos="1.7,1.1!"]; C [pos="1.8,-1.1!"]; D [pos="3.6,0!"]; E [pos="5.3,-0.9!"];
+  A -- B [label="4"]; A -- C [label="3"]; B -- D [label="5"]; C -- D [label="2"]; C -- E [label="7"]; D -- E [label="3"];
+  U [label="U", pos="6.9,1.0!", fillcolor="#fff5e6", color="#c17a35"];
+}

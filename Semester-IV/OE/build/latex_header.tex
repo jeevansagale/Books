@@ -1,0 +1,112 @@
+% Editorial mathematics-first PDF system: warm paper, charcoal ink, terracotta and ochre.
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Serif}[Ligatures=TeX]
+\setsansfont{Noto Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+\setmathfont[Path=/usr/share/texlive/texmf-dist/fonts/opentype/public/libertinus-fonts/]{LibertinusMath-Regular.otf}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{pagecolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{bookmark}
+\usepackage{xurl}
+\usepackage{needspace}
+
+\definecolor{Paper}{HTML}{F7F4EE}
+\definecolor{PaperStrong}{HTML}{FFFDF9}
+\definecolor{Ink}{HTML}{202326}
+\definecolor{Muted}{HTML}{666A6C}
+\definecolor{Rule}{HTML}{D9D2C7}
+\definecolor{Rust}{HTML}{B9533F}
+\definecolor{RustDark}{HTML}{813727}
+\definecolor{RustSoft}{HTML}{F2DFD8}
+\definecolor{Gold}{HTML}{B48B43}
+\definecolor{GoldSoft}{HTML}{F2EAD8}
+\definecolor{Green}{HTML}{49645E}
+\definecolor{GreenSoft}{HTML}{E6EEE9}
+\definecolor{CodeBG}{HTML}{EEEAE2}
+
+\pagecolor{Paper}
+\color{Ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{7pt}
+\allowdisplaybreaks[1]
+
+\setlist[itemize]{leftmargin=1.35em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=2.5pt,topsep=3pt,parsep=0pt}
+
+\titleformat{\section}
+  {\sffamily\bfseries\color{Rust}\fontsize{24}{28}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{12pt}
+\titleformat{\subsection}
+  {\sffamily\bfseries\color{Ink}\fontsize{15}{18}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{16pt}{6pt}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\color{Green}\fontsize{11.5}{14}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+\captionsetup{font=small,labelfont={bf,color=Rust},textfont={color=Muted},skip=5pt}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4.5pt}}
+\AtBeginEnvironment{tabular}{\small\setlength{\tabcolsep}{4.5pt}}
+\rowcolors{2}{PaperStrong}{Paper}
+
+% Formula/caution callouts: a quote in Markdown becomes a breakable terracotta note.
+\renewenvironment{quote}
+  {\begin{tcolorbox}[enhanced,breakable,colback=RustSoft,colframe=Rust,boxrule=0pt,
+    borderline west={2.6pt}{0pt}{Rust},left=8pt,right=8pt,top=6pt,bottom=6pt,arc=0mm,
+    before skip=7pt,after skip=8pt]}
+  {\end{tcolorbox}}
+
+% Readable code examples on a soft neutral panel.
+\renewenvironment{Shaded}
+  {\begin{tcolorbox}[enhanced,breakable,colback=CodeBG,colframe=Rule,boxrule=0.45pt,
+    left=7pt,right=7pt,top=6pt,bottom=6pt,arc=1mm,before skip=5pt,after skip=8pt]}
+  {\end{tcolorbox}}
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{fontsize=\small,commandchars=\\\{\}}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+
+% Page furniture: section-aware header and restrained folio.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Muted} BSH24OE07\; /\; COMPUTATIONAL TECHNIQUES}
+\fancyhead[R]{\sffamily\footnotesize\color{Rust} NUMERICAL FIELD GUIDE\; ·\; V3.0}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted} PCCOE\; ·\; Regulation 2023\; ·\; 21 Dec 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{Muted} Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{7mm}
+\setlength{\footskip}{10mm}
+
+\AtBeginDocument{%
+  \hypersetup{colorlinks=true,linkcolor=RustDark,urlcolor=Green,citecolor=RustDark,
+    pdftitle={Computational Techniques - BSH24OE07},
+    pdfauthor={Study Reference Guide},
+    pdfsubject={PCCOE Semester IV Open Elective numerical study guide},
+    pdfkeywords={statistics, probability, hypothesis testing, transportation, assignment}}%
+}
+
+\makeatletter
+\def\arraystretch{1.20}
+\makeatother

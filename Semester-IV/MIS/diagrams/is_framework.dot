@@ -1,0 +1,9 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.35",ranksep="0.45",fontname="DejaVu Sans",label="INFORMATION SYSTEM: COMPONENTS AND ACTIVITIES",labelloc=t,fontsize=18,fontcolor="#162B4D"];
+ node [shape=box,style="rounded,filled",fillcolor="#E8F5F4",color="#0F8B8D",penwidth=1.4,fontname="DejaVu Sans",fontsize=10,fontcolor="#162B4D",margin="0.14,0.10"];
+ edge [color="#54718C",penwidth=1.3,arrowsize=0.75,fontname="DejaVu Sans",fontsize=9,fontcolor="#364A63"];
+ subgraph cluster_resources {label="RESOURCES";color="#B8CAD9";style="rounded"; P [label="People"]; H [label="Hardware"]; S [label="Software"]; D [label="Data"]; N [label="Networks"]}
+ subgraph cluster_activities {label="ACTIVITIES";color="#B8CAD9";style="rounded"; I [label="Input"]; PR [label="Processing"]; O [label="Output"]; ST [label="Storage"]; C [label="Control / feedback"]}
+ P -> I [style=dashed]; H -> PR [style=dashed]; S -> PR [style=dashed]; D -> PR [style=dashed]; N -> O [style=dashed];
+ I -> PR -> O; PR -> ST [dir=both,label="read / write"]; O -> C -> I [label="feedback"];
+}

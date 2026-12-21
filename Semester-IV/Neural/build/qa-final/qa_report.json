@@ -1,0 +1,965 @@
+{
+  "pdf": "/mnt/data/NNML_Handbook/NNML_Study_Guide.pdf",
+  "file_size_bytes": 782928,
+  "page_count": 56,
+  "total_words": 21015,
+  "render_dpi": 150,
+  "contact_sheet": "build/qa-final/contact-sheet.png",
+  "pages": [
+    {
+      "page": 1,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 1371,
+      "text_block_count": 11,
+      "image_count": 0,
+      "min_font_size_pt": 10.51,
+      "tiny_text_character_ratio": 0.0,
+      "render": "build/qa-final/pages/page-001.png"
+    },
+    {
+      "page": 2,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 1781,
+      "text_block_count": 9,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0164,
+      "render": "build/qa-final/pages/page-002.png"
+    },
+    {
+      "page": 3,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 432,
+      "text_block_count": 18,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0286,
+      "render": "build/qa-final/pages/page-003.png"
+    },
+    {
+      "page": 4,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 414,
+      "text_block_count": 14,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0337,
+      "render": "build/qa-final/pages/page-004.png"
+    },
+    {
+      "page": 5,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 379,
+      "text_block_count": 21,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0302,
+      "render": "build/qa-final/pages/page-005.png"
+    },
+    {
+      "page": 6,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 424,
+      "text_block_count": 15,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.027,
+      "render": "build/qa-final/pages/page-006.png"
+    },
+    {
+      "page": 7,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 338,
+      "text_block_count": 21,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0366,
+      "render": "build/qa-final/pages/page-007.png"
+    },
+    {
+      "page": 8,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 164,
+      "text_block_count": 26,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.1112,
+      "render": "build/qa-final/pages/page-008.png"
+    },
+    {
+      "page": 9,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 316,
+      "text_block_count": 60,
+      "image_count": 0,
+      "min_font_size_pt": 5.06,
+      "tiny_text_character_ratio": 0.1313,
+      "render": "build/qa-final/pages/page-009.png"
+    },
+    {
+      "page": 10,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 365,
+      "text_block_count": 28,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0378,
+      "render": "build/qa-final/pages/page-010.png"
+    },
+    {
+      "page": 11,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 370,
+      "text_block_count": 19,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0412,
+      "render": "build/qa-final/pages/page-011.png"
+    },
+    {
+      "page": 12,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 388,
+      "text_block_count": 29,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.046,
+      "render": "build/qa-final/pages/page-012.png"
+    },
+    {
+      "page": 13,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 272,
+      "text_block_count": 29,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.051,
+      "render": "build/qa-final/pages/page-013.png"
+    },
+    {
+      "page": 14,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 366,
+      "text_block_count": 21,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0331,
+      "render": "build/qa-final/pages/page-014.png"
+    },
+    {
+      "page": 15,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 206,
+      "text_block_count": 25,
+      "image_count": 1,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0981,
+      "render": "build/qa-final/pages/page-015.png"
+    },
+    {
+      "page": 16,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 341,
+      "text_block_count": 25,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.039,
+      "render": "build/qa-final/pages/page-016.png"
+    },
+    {
+      "page": 17,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 344,
+      "text_block_count": 18,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0344,
+      "render": "build/qa-final/pages/page-017.png"
+    },
+    {
+      "page": 18,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 333,
+      "text_block_count": 29,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0349,
+      "render": "build/qa-final/pages/page-018.png"
+    },
+    {
+      "page": 19,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 487,
+      "text_block_count": 17,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0259,
+      "render": "build/qa-final/pages/page-019.png"
+    },
+    {
+      "page": 20,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 152,
+      "text_block_count": 7,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0797,
+      "render": "build/qa-final/pages/page-020.png"
+    },
+    {
+      "page": 21,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 348,
+      "text_block_count": 25,
+      "image_count": 0,
+      "min_font_size_pt": 4.3,
+      "tiny_text_character_ratio": 0.1121,
+      "render": "build/qa-final/pages/page-021.png"
+    },
+    {
+      "page": 22,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 220,
+      "text_block_count": 25,
+      "image_count": 0,
+      "min_font_size_pt": 5.06,
+      "tiny_text_character_ratio": 0.0819,
+      "render": "build/qa-final/pages/page-022.png"
+    },
+    {
+      "page": 23,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 276,
+      "text_block_count": 40,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0897,
+      "render": "build/qa-final/pages/page-023.png"
+    },
+    {
+      "page": 24,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 379,
+      "text_block_count": 19,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0553,
+      "render": "build/qa-final/pages/page-024.png"
+    },
+    {
+      "page": 25,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 429,
+      "text_block_count": 24,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0443,
+      "render": "build/qa-final/pages/page-025.png"
+    },
+    {
+      "page": 26,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 191,
+      "text_block_count": 9,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0789,
+      "render": "build/qa-final/pages/page-026.png"
+    },
+    {
+      "page": 27,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 306,
+      "text_block_count": 28,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.044,
+      "render": "build/qa-final/pages/page-027.png"
+    },
+    {
+      "page": 28,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 351,
+      "text_block_count": 22,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0541,
+      "render": "build/qa-final/pages/page-028.png"
+    },
+    {
+      "page": 29,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 410,
+      "text_block_count": 27,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0399,
+      "render": "build/qa-final/pages/page-029.png"
+    },
+    {
+      "page": 30,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 431,
+      "text_block_count": 34,
+      "image_count": 0,
+      "min_font_size_pt": 5.74,
+      "tiny_text_character_ratio": 0.0808,
+      "render": "build/qa-final/pages/page-030.png"
+    },
+    {
+      "page": 31,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 353,
+      "text_block_count": 16,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0346,
+      "render": "build/qa-final/pages/page-031.png"
+    },
+    {
+      "page": 32,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 329,
+      "text_block_count": 22,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0355,
+      "render": "build/qa-final/pages/page-032.png"
+    },
+    {
+      "page": 33,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 48,
+      "text_block_count": 13,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.2569,
+      "render": "build/qa-final/pages/page-033.png"
+    },
+    {
+      "page": 34,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 351,
+      "text_block_count": 20,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.029,
+      "render": "build/qa-final/pages/page-034.png"
+    },
+    {
+      "page": 35,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 397,
+      "text_block_count": 21,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0322,
+      "render": "build/qa-final/pages/page-035.png"
+    },
+    {
+      "page": 36,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 356,
+      "text_block_count": 19,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0414,
+      "render": "build/qa-final/pages/page-036.png"
+    },
+    {
+      "page": 37,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 367,
+      "text_block_count": 25,
+      "image_count": 0,
+      "min_font_size_pt": 5.24,
+      "tiny_text_character_ratio": 0.0798,
+      "render": "build/qa-final/pages/page-037.png"
+    },
+    {
+      "page": 38,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 459,
+      "text_block_count": 19,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0277,
+      "render": "build/qa-final/pages/page-038.png"
+    },
+    {
+      "page": 39,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 430,
+      "text_block_count": 23,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0505,
+      "render": "build/qa-final/pages/page-039.png"
+    },
+    {
+      "page": 40,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 86,
+      "text_block_count": 26,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.5013,
+      "render": "build/qa-final/pages/page-040.png"
+    },
+    {
+      "page": 41,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 373,
+      "text_block_count": 21,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0399,
+      "render": "build/qa-final/pages/page-041.png"
+    },
+    {
+      "page": 42,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 114,
+      "text_block_count": 22,
+      "image_count": 1,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.1124,
+      "render": "build/qa-final/pages/page-042.png"
+    },
+    {
+      "page": 43,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 139,
+      "text_block_count": 20,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0885,
+      "render": "build/qa-final/pages/page-043.png"
+    },
+    {
+      "page": 44,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 410,
+      "text_block_count": 21,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0372,
+      "render": "build/qa-final/pages/page-044.png"
+    },
+    {
+      "page": 45,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 333,
+      "text_block_count": 22,
+      "image_count": 0,
+      "min_font_size_pt": 5.06,
+      "tiny_text_character_ratio": 0.1323,
+      "render": "build/qa-final/pages/page-045.png"
+    },
+    {
+      "page": 46,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 364,
+      "text_block_count": 33,
+      "image_count": 0,
+      "min_font_size_pt": 5.06,
+      "tiny_text_character_ratio": 0.047,
+      "render": "build/qa-final/pages/page-046.png"
+    },
+    {
+      "page": 47,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 443,
+      "text_block_count": 20,
+      "image_count": 0,
+      "min_font_size_pt": 5.06,
+      "tiny_text_character_ratio": 0.0365,
+      "render": "build/qa-final/pages/page-047.png"
+    },
+    {
+      "page": 48,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 305,
+      "text_block_count": 24,
+      "image_count": 0,
+      "min_font_size_pt": 3.97,
+      "tiny_text_character_ratio": 0.1187,
+      "render": "build/qa-final/pages/page-048.png"
+    },
+    {
+      "page": 49,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 391,
+      "text_block_count": 16,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0288,
+      "render": "build/qa-final/pages/page-049.png"
+    },
+    {
+      "page": 50,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 382,
+      "text_block_count": 24,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0315,
+      "render": "build/qa-final/pages/page-050.png"
+    },
+    {
+      "page": 51,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 343,
+      "text_block_count": 13,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0362,
+      "render": "build/qa-final/pages/page-051.png"
+    },
+    {
+      "page": 52,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 347,
+      "text_block_count": 20,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0345,
+      "render": "build/qa-final/pages/page-052.png"
+    },
+    {
+      "page": 53,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 174,
+      "text_block_count": 8,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.067,
+      "render": "build/qa-final/pages/page-053.png"
+    },
+    {
+      "page": 54,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 346,
+      "text_block_count": 13,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0329,
+      "render": "build/qa-final/pages/page-054.png"
+    },
+    {
+      "page": 55,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 280,
+      "text_block_count": 9,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0398,
+      "render": "build/qa-final/pages/page-055.png"
+    },
+    {
+      "page": 56,
+      "width_pt": 595.28,
+      "height_pt": 841.89,
+      "word_count": 511,
+      "text_block_count": 15,
+      "image_count": 0,
+      "min_font_size_pt": 5.84,
+      "tiny_text_character_ratio": 0.0233,
+      "render": "build/qa-final/pages/page-056.png"
+    }
+  ],
+  "warnings": [
+    {
+      "page": 1,
+      "severity": "warning",
+      "kind": "dense_page",
+      "detail": "High text density: 1371 words. Inspect readability and spacing."
+    },
+    {
+      "page": 2,
+      "severity": "warning",
+      "kind": "dense_page",
+      "detail": "High text density: 1781 words. Inspect readability and spacing."
+    },
+    {
+      "page": 8,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (49%); inspect page image."
+    },
+    {
+      "page": 9,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (19%); inspect page image."
+    },
+    {
+      "page": 9,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (19%); inspect page image."
+    },
+    {
+      "page": 9,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (69%); inspect page image."
+    },
+    {
+      "page": 9,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (69%); inspect page image."
+    },
+    {
+      "page": 9,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (37%); inspect page image."
+    },
+    {
+      "page": 10,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (29%); inspect page image."
+    },
+    {
+      "page": 10,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (18%); inspect page image."
+    },
+    {
+      "page": 10,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (65%); inspect page image."
+    },
+    {
+      "page": 12,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (48%); inspect page image."
+    },
+    {
+      "page": 12,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (20%); inspect page image."
+    },
+    {
+      "page": 12,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (30%); inspect page image."
+    },
+    {
+      "page": 12,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (48%); inspect page image."
+    },
+    {
+      "page": 13,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (30%); inspect page image."
+    },
+    {
+      "page": 14,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (63%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (48%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (47%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (91%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (41%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (56%); inspect page image."
+    },
+    {
+      "page": 16,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (50%); inspect page image."
+    },
+    {
+      "page": 22,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (35%); inspect page image."
+    },
+    {
+      "page": 23,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (54%); inspect page image."
+    },
+    {
+      "page": 23,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (50%); inspect page image."
+    },
+    {
+      "page": 23,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (30%); inspect page image."
+    },
+    {
+      "page": 23,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (50%); inspect page image."
+    },
+    {
+      "page": 23,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (19%); inspect page image."
+    },
+    {
+      "page": 23,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (48%); inspect page image."
+    },
+    {
+      "page": 24,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (48%); inspect page image."
+    },
+    {
+      "page": 25,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (93%); inspect page image."
+    },
+    {
+      "page": 29,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (19%); inspect page image."
+    },
+    {
+      "page": 29,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (33%); inspect page image."
+    },
+    {
+      "page": 29,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (26%); inspect page image."
+    },
+    {
+      "page": 29,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (33%); inspect page image."
+    },
+    {
+      "page": 29,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (38%); inspect page image."
+    },
+    {
+      "page": 31,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (50%); inspect page image."
+    },
+    {
+      "page": 33,
+      "severity": "warning",
+      "kind": "tiny_text",
+      "detail": "26% of text characters use fonts smaller than 7.5 pt."
+    },
+    {
+      "page": 35,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (46%); inspect page image."
+    },
+    {
+      "page": 40,
+      "severity": "warning",
+      "kind": "tiny_text",
+      "detail": "50% of text characters use fonts smaller than 7.5 pt."
+    },
+    {
+      "page": 41,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (17%); inspect page image."
+    },
+    {
+      "page": 44,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (48%); inspect page image."
+    },
+    {
+      "page": 50,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 50,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (84%); inspect page image."
+    },
+    {
+      "page": 50,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 50,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 50,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 54,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (100%); inspect page image."
+    },
+    {
+      "page": 56,
+      "severity": "error",
+      "kind": "text_block_overlap",
+      "detail": "Two text blocks overlap materially (91%); inspect page image."
+    }
+  ],
+  "note": "Automated structural audit only. Visually inspect every page render; this report cannot certify semantic or visual correctness."
+}

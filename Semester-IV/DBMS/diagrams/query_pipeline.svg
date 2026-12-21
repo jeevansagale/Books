@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="490" viewBox="0 0 940 490" role="img" aria-labelledby="title desc">
+<title id="title">Simplified query-processing pipeline</title>
+<desc id="desc">A SQL statement is parsed and validated, optimized into an execution plan, run by the execution engine, serviced by the storage engine and buffer pool, and returned as result rows. The storage engine interacts with persistent files and memory buffers.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#54718C"/></marker>
+  <marker id="amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B77A22"/></marker>
+</defs>
+<rect width="940" height="490" rx="18" fill="#F8F7F2"/>
+<text x="470" y="34" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#233A55">SIMPLIFIED QUERY-PROCESSING PIPELINE</text>
+<g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+  <rect x="30" y="58" width="410" height="78" rx="12" fill="#E8F5F4" stroke="#0F8B8D" stroke-width="2"/>
+  <text x="235" y="89" font-size="21" font-weight="700" fill="#233A55">SQL statement</text>
+  <text x="235" y="115" font-size="16" fill="#3D596F">SELECT / INSERT / UPDATE / DELETE</text>
+
+  <rect x="500" y="58" width="410" height="78" rx="12" fill="#E8F5F4" stroke="#0F8B8D" stroke-width="2"/>
+  <text x="705" y="89" font-size="21" font-weight="700" fill="#233A55">Parser + validator</text>
+  <text x="705" y="115" font-size="16" fill="#3D596F">Syntax, names, types and privileges</text>
+
+  <rect x="30" y="190" width="410" height="78" rx="12" fill="#DCEAF6" stroke="#2B5A86" stroke-width="2"/>
+  <text x="235" y="221" font-size="21" font-weight="700" fill="#233A55">Optimizer</text>
+  <text x="235" y="247" font-size="16" fill="#3D596F">Alternative plans and cost estimates</text>
+
+  <rect x="500" y="190" width="410" height="78" rx="12" fill="#E8F5F4" stroke="#0F8B8D" stroke-width="2"/>
+  <text x="705" y="221" font-size="21" font-weight="700" fill="#233A55">Execution engine</text>
+  <text x="705" y="247" font-size="16" fill="#3D596F">Scans, joins, sorting and aggregation</text>
+
+  <rect x="30" y="322" width="410" height="78" rx="12" fill="#E8F5F4" stroke="#0F8B8D" stroke-width="2"/>
+  <text x="235" y="353" font-size="21" font-weight="700" fill="#233A55">Storage engine</text>
+  <text x="235" y="379" font-size="16" fill="#3D596F">Pages, indexes, locks and recovery logs</text>
+
+  <rect x="500" y="322" width="410" height="78" rx="12" fill="#F2F4F7" stroke="#8A98A8" stroke-width="2"/>
+  <text x="705" y="353" font-size="21" font-weight="700" fill="#233A55">Buffer pool + files</text>
+  <text x="705" y="379" font-size="16" fill="#3D596F">Memory cache and durable storage</text>
+
+  <rect x="270" y="432" width="400" height="44" rx="11" fill="#E9E5DC" stroke="#A69B87" stroke-width="1.5"/>
+  <text x="470" y="460" font-size="20" font-weight="700" fill="#3C403B">Result rows returned to the client</text>
+</g>
+<g fill="none" stroke="#54718C" stroke-width="2.4" marker-end="url(#arrow)">
+  <path d="M440 97 H496"/>
+  <path d="M705 136 V162 H235 V188"/>
+  <path d="M440 229 H496"/>
+  <path d="M705 268 V294 H235 V320"/>
+  <path d="M440 361 H496"/>
+  <path d="M705 400 V416 H470 V430"/>
+</g>
+</svg>

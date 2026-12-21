@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="CUDA Field Guide" name="author"/>
+<title>CUDA GPU Programming - Field Guide</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+
+<section class="cover" id="cuda-gpu-programming">
+<h1>CUDA GPU PROGRAMMING</h1>
+<h2 id="from-vector-addition-to-optimized-gpu-kernels">From vector
+addition to optimized GPU kernels</h2>
+<p><strong>Track:</strong> GPU Programming · CUDA C++ · Architecture /
+Systems / HPC<br/>
+<strong>Audience:</strong> Computer Engineering · strong C/C++
+background<br/>
+<strong>Platform:</strong> Arch Linux · NVIDIA GeForce RTX 5050
+Laptop<br/>
+<strong>Target toolkit:</strong> CUDA Toolkit 13.5.x · <strong>Target
+architecture:</strong> compute capability 12.0
+(<code>sm_120</code>)<br/>
+<strong>Starting point:</strong> vector-add kernel already
+completed<br/>
+<strong>Version:</strong> 1.3 · <strong>Prepared:</strong> 21 December
+2026<br/>
+<strong>Production method:</strong> <code>create_pdf.zip</code>
+educational-PDF workflow · coverage matrix · rendered-page QA<br/>
+<strong>Execution status:</strong> CPU reference checks executed; CUDA
+source files not compiled or run in this document-build environment (no
+<code>nvcc</code>, NVIDIA driver tools or visible GPU).</p>
+<p><strong>Outcome:</strong> understand the GPU execution and memory
+model, write correct kernels, measure them properly, optimize with
+profiler evidence, and connect CUDA to graphics and ML workloads.</p>
+</section><nav id="TOC" role="doc-toc">
+<ul>
+
+<li><a href="#module-0-verify-the-cuda-environment" id="toc-module-0-verify-the-cuda-environment">Module 0 — Verify the CUDA
+environment</a></li>
+<li><a href="#module-1-simt-execution-model" id="toc-module-1-simt-execution-model">Module 1 — SIMT execution
+model</a></li>
+<li><a href="#module-2-cuda-memory-model" id="toc-module-2-cuda-memory-model">Module 2 — CUDA memory
+model</a></li>
+<li><a href="#module-3-core-parallel-patterns" id="toc-module-3-core-parallel-patterns">Module 3 — Core parallel
+patterns</a></li>
+<li><a href="#module-4-matrix-multiplication-and-tiled-gemm" id="toc-module-4-matrix-multiplication-and-tiled-gemm">Module 4 — Matrix
+multiplication and tiled GEMM</a></li>
+<li><a href="#module-5-performance-engineering" id="toc-module-5-performance-engineering">Module 5 — Performance
+engineering</a></li>
+<li><a href="#module-6-advanced-cuda" id="toc-module-6-advanced-cuda">Module 6 — Advanced CUDA</a></li>
+<li><a href="#module-7-cuda-libraries-and-ecosystem" id="toc-module-7-cuda-libraries-and-ecosystem">Module 7 — CUDA libraries
+and ecosystem</a></li>
+<li><a href="#module-8-graphics-bridge-opengl-vulkan-and-cuda" id="toc-module-8-graphics-bridge-opengl-vulkan-and-cuda">Module 8 —
+Graphics bridge: OpenGL, Vulkan and CUDA</a></li>
+<li><a href="#module-9-capstone-and-portfolio-delivery" id="toc-module-9-capstone-and-portfolio-delivery">Module 9 — Capstone
+and portfolio delivery</a></li>
+<li><a href="#debugging-errors-and-api-reference" id="toc-debugging-errors-and-api-reference">Debugging, errors and API
+reference</a></li>
+</ul>
+</nav>
+<h2 id="how-to-use-this-guide">How to use this guide</h2>
+<p>Follow the modules in order. Your vector-add kernel is treated as
+prior knowledge, so setup is a verification step—not a beginner reset.
+Every module ends with a small build target and five interview checks.
+The accompanying <code>examples/</code> directory contains CUDA C++
+source files; <code>verify_reference.py</code> independently checks the
+mathematics and indexing on the CPU. It does <strong>not</strong>
+execute CUDA kernels.</p>
+<h2 id="your-starting-environment">Your starting environment</h2>
+<p>The last reported machine state used for this guide was Arch Linux,
+an NVIDIA RTX 5050 Laptop GPU with 8 GiB VRAM, driver 620.73.04 and
+<code>nvcc</code> 13.5.79. NVIDIA’s current compute-capability table
+lists the GeForce RTX 5050 under <strong>compute capability
+12.0</strong> [R2]. These are the last reported values, not a fresh
+probe of your laptop; re-run the commands in Module 0 before
+compiling.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Target / last reported value</th>
+<th>Verify</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GPU</td>
+<td>GeForce RTX 5050 Laptop</td>
+<td><code>nvidia-smi</code></td>
+</tr>
+<tr class="even">
+<td>Compute capability</td>
+<td>12.0 (<code>sm_120</code>)</td>
+<td><code>deviceQuery</code> / <code>cudaGetDeviceProperties</code></td>
+</tr>
+<tr class="odd">
+<td>Driver</td>
+<td>620.73.04 (last reported)</td>
+<td><code>nvidia-smi</code></td>
+</tr>
+<tr class="even">
+<td>CUDA compiler</td>
+<td>13.5.79 (last reported)</td>
+<td><code>nvcc --version</code></td>
+</tr>
+<tr class="odd">
+<td>Linux</td>
+<td>Arch Linux</td>
+<td><code>uname -r</code></td>
+</tr>
+<tr class="even">
+<td>Main language</td>
+<td>CUDA C++ / C++17 examples</td>
+<td><code>nvcc -std=c++17 ...</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Version distinction:</strong> <code>nvidia-smi</code>’s
+<code>CUDA Version</code> field reports the highest CUDA version
+supported by the installed driver; it does not prove which
+toolkit/compiler is installed. Use <code>nvcc --version</code> to
+identify the compiler toolkit. CUDA 13.5 release notes list the CUDA
+13.5 driver branch as R620 [R1].</p>
+<h2 id="roadmap-and-coverage">Roadmap and coverage</h2>
+<table>
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 21%"/>
+<col style="width: 28%"/>
+<col style="width: 21%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Module</th>
+<th>Core topics</th>
+<th style="text-align: right;">Study estimate</th>
+<th>Mini-project / acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>Arch setup, compiler, driver, tools</td>
+<td style="text-align: right;">2–3 h</td>
+<td>Hello kernel; print device properties</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>SIMT, threads, blocks, grids, indexing, warps</td>
+<td style="text-align: right;">3–4 h</td>
+<td>Vector add review; 2D RGB image inversion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td>Registers, global/shared/constant/local memory, coalescing, banks,
+pinned and managed memory</td>
+<td style="text-align: right;">5–7 h</td>
+<td>Naive vs tiled matrix transpose; exact output match</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>Map, reduction, scan, histogram, stencil, atomics</td>
+<td style="text-align: right;">4–6 h</td>
+<td>Reduction, one-block scan, 256-bin histogram</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td>Naive GEMM, tiled GEMM, register reuse, arithmetic intensity,
+Roofline</td>
+<td style="text-align: right;">6–8 h</td>
+<td>Compare correct matrix products; benchmark against cuBLAS later</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td>Profiling, divergence, occupancy, streams, events, async copies</td>
+<td style="text-align: right;">5–7 h</td>
+<td>Optimize one measured bottleneck; retain profiler evidence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td>Warp shuffles, Cooperative Groups, Tensor Cores, CUDA Graphs,
+multi-GPU</td>
+<td style="text-align: right;">4–6 h</td>
+<td>Fast softmax/layernorm or a graph-captured repeated pipeline</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td>Thrust, CUB, cuBLAS, cuDNN, Triton, PyTorch custom ops</td>
+<td style="text-align: right;">3–4 h</td>
+<td>Replace a hand-written primitive with a library baseline</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td>OpenGL/Vulkan compute, CUDA–OpenGL interop</td>
+<td style="text-align: right;">3–5 h</td>
+<td>CUDA-updated particle or vertex buffer</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td>Capstone and portfolio engineering</td>
+<td style="text-align: right;">6–10 h</td>
+<td>Image-processing pipeline, N-body or ray-tracing component; CPU/GPU
+benchmarks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning estimate:</strong> approximately 41–60 focused hours
+for the modules, excluding extended driver/toolchain troubleshooting and
+capstone polish. Your vector-add baseline is already complete; treat
+Module 0 as an environment verification pass, not a beginner reset.</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 00  /  ENVIRONMENT / TOOLCHAIN</p><h1 id="module-0-verify-the-cuda-environment">Module 0 — Verify the CUDA
+environment</h1><blockquote>
+<p><strong>Module outcome:</strong> Verify a working CUDA installation
+without disturbing the NVIDIA driver; identify the host, device,
+compiler, and target architecture.</p>
+</blockquote></section>
+
+<h2 id="what-runs-where">0.1 What runs where?</h2>
+<p>CUDA is a heterogeneous programming platform. The
+<strong>host</strong> is the CPU and its system memory. The
+<strong>device</strong> is the GPU and its device memory. Host code
+allocates and transfers data, launches kernels and synchronizes. A
+<strong>kernel</strong> is a function launched for execution by many GPU
+threads [R3].</p>
+<figure>
+<img alt="Figure 1. Heterogeneous CPU and GPU system" aria-describedby="" src="diagrams/hardware.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 1. Heterogeneous CPU and GPU
+system</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C++ host program</td>
+<td>Input generation, allocation, copies, launch configuration,
+validation</td>
+</tr>
+<tr class="even">
+<td>CUDA Runtime API</td>
+<td><code>cudaMalloc</code>, <code>cudaMemcpy</code>, events, streams,
+synchronization</td>
+</tr>
+<tr class="odd">
+<td>NVCC</td>
+<td>Compiles host and device portions of CUDA C++</td>
+</tr>
+<tr class="even">
+<td>NVIDIA driver</td>
+<td>Loads and schedules device work, manages device access</td>
+</tr>
+<tr class="odd">
+<td>GPU</td>
+<td>Executes thread blocks on its SMs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arch-linux-verification-commands">0.2 Arch Linux verification
+commands</h2>
+<p>Do not replace a working driver/toolkit just to follow a tutorial’s
+version. First inspect the current installation and package state:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">nvidia-smi</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">--version</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">--list-gpu-arch</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">--list-gpu-code</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ex">pacman</span> <span class="at">-Q</span> cuda nvidia-utils nvidia-open nsight-compute nsight-systems <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> compute-sanitizer nsys ncu cuda-gdb</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="co"># Optional portability tools (only relevant when testing AMD/HIP code)</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> hipcc rocprof rocprofv3</span></code></pre></div>
+<p>On Arch Linux, <code>cuda</code> is available in the official
+<strong>Extra</strong> repository. The package installs the toolkit
+under <code>/opt/cuda</code>; the ArchWiki documents the driver/runtime
+separation and development setup [R16, R17]. As checked on 21 December
+2026, Arch lists <code>cuda</code> 13.5.1-1; the package version is not
+the same notation as the compiler version printed by
+<code>nvcc --version</code> [R16].</p>
+<p>If the toolkit is genuinely missing and your NVIDIA driver is already
+installed and compatible, the official-repository install command
+is:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co"># Install only after reviewing the package transaction.</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">sudo</span> pacman <span class="at">-S</span> cuda</span></code></pre></div>
+<p><code>nsight-compute</code> and <code>nsight-systems</code> are
+optional packages in Arch’s CUDA packaging; install them only when you
+are ready to profile because they are large tools [R18, R19]. Do not
+change kernel modules or driver packages just to make a tutorial build.
+Avoid AUR alternatives when the official package is available. If
+<code>compute-sanitizer</code>, <code>nsys</code> or <code>ncu</code> is
+missing, record it as unavailable rather than assuming it is on
+<code>PATH</code>.</p>
+<h3 id="architecture-targeting">Architecture targeting</h3>
+<p>For the RTX 5050 (CC 12.0), the examples target
+<code>sm_120</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">-O2</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-arch</span><span class="op">=</span>sm_120 examples/00_hello_kernel.cu <span class="at">-o</span> hello_kernel</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="ex">./hello_kernel</span></span></code></pre></div>
+<p>Expected shape of output (the exact device name and reported
+properties depend on the machine):</p>
+<pre class="text"><code>Hello from the GPU: block 0, thread 0</code></pre>
+<p>If NVCC rejects <code>sm_120</code>, inspect
+<code>nvcc --list-gpu-arch</code> and the installed toolkit release
+before changing flags. Do not silently compile for a different
+architecture and assume the same feature/performance behavior. The
+<code>hipcc</code>/<code>rocprofv3</code> checks above are optional
+portability probes; they are not part of this NVIDIA CUDA build.</p>
+<h3 id="build-all-examples-with-cmake">Build all examples with
+CMake</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">-S</span> . <span class="at">-B</span> out/cmake-build <span class="dt">\</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a>  <span class="at">-DCMAKE_BUILD_TYPE</span><span class="op">=</span>Release <span class="dt">\</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a>  <span class="at">-DCMAKE_CUDA_ARCHITECTURES</span><span class="op">=</span>120</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> out/cmake-build <span class="at">-j</span></span></code></pre></div>
+<p>The source files are separate executables. Run
+<code>00_device_info</code> first, then <code>01_vector_add</code>.</p>
+<h2 id="the-first-cuda-program">0.3 The first CUDA program</h2>
+<p>Important launch syntax:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a>kernel<span class="op">&lt;&lt;&lt;</span>grid<span class="op">,</span> block<span class="op">,</span> dynamic_shared_bytes<span class="op">,</span> stream<span class="op">&gt;&gt;&gt;(</span>arguments<span class="op">);</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>grid</code></td>
+<td>Number/dimensions of blocks</td>
+</tr>
+<tr class="even">
+<td><code>block</code></td>
+<td>Number/dimensions of threads in each block</td>
+</tr>
+<tr class="odd">
+<td><code>dynamic_shared_bytes</code></td>
+<td>Optional dynamic shared-memory bytes per block</td>
+</tr>
+<tr class="even">
+<td><code>stream</code></td>
+<td>Optional CUDA stream; omitted means default stream behavior</td>
+</tr>
+<tr class="odd">
+<td><code>arguments</code></td>
+<td>Kernel parameters, usually pointers and sizes</td>
+</tr>
+</tbody>
+</table>
+<p><code>__global__</code> marks a kernel entry point callable from host
+code (and, in supported cases, device code). <code>__device__</code>
+marks device-callable functions. <code>__host__</code> marks host
+functions. These annotations affect where a function executes and where
+it can be called [R3].</p>
+<p><strong>Mini-project:</strong> run <code>00_device_info.cu</code> and
+save the output in <code>notes/device-info.txt</code>. Acceptance:
+device count, name, compute capability, SM count and total global memory
+are recorded.</p>
+<p><strong>Module 0 cheat table:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Need</th>
+<th>Command / API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Driver + device</td>
+<td><code>nvidia-smi</code></td>
+</tr>
+<tr class="even">
+<td>Toolkit compiler</td>
+<td><code>nvcc --version</code></td>
+</tr>
+<tr class="odd">
+<td>Target architecture</td>
+<td><code>-arch=sm_120</code></td>
+</tr>
+<tr class="even">
+<td>Device properties</td>
+<td><code>cudaGetDeviceProperties</code></td>
+</tr>
+<tr class="odd">
+<td>Optional AMD compiler</td>
+<td><code>hipcc --version</code> (only for HIP portability work)</td>
+</tr>
+<tr class="even">
+<td>Optional AMD profiler</td>
+<td><code>rocprofv3 --help</code> (tool availability/version
+varies)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What does <code>nvcc</code>
+compile? What does <code>nvidia-smi</code>’s CUDA Version mean? What is
+the host? What is a kernel? Why select <code>sm_120</code>
+explicitly?</p>
+<h3 id="read-the-version-reports-correctly">Read the version reports
+correctly</h3>
+<p>Do not compare the version strings from these tools as if they
+reported the same component:</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>What it tells you</th>
+<th>What it does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nvidia-smi</code> → CUDA Version</td>
+<td>Highest CUDA driver API level reported as supported by the installed
+driver</td>
+<td>Which toolkit compiler is installed</td>
+</tr>
+<tr class="even">
+<td><code>nvcc --version</code></td>
+<td>Installed CUDA compiler/toolkit release</td>
+<td>That the driver supports every binary target you might request</td>
+</tr>
+<tr class="odd">
+<td><code>nvcc --list-gpu-code</code></td>
+<td>GPU code-generation targets accepted by this compiler</td>
+<td>That your physical GPU is present or accessible</td>
+</tr>
+</tbody>
+</table>
+<p>Record the actual command output in your lab notes. Never copy a
+version string from another machine or infer toolkit version from the
+<code>nvidia-smi</code> CUDA label.</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 01  /  EXECUTION MODEL</p><h1 id="module-1-simt-execution-model">Module 1 — SIMT execution
+model</h1><blockquote>
+<p><strong>Module outcome:</strong> Trace a launch from grid to warp to
+thread; calculate 1D/2D indices; select a safe launch shape and
+synchronize correctly.</p>
+</blockquote></section>
+
+<h2 id="grid-block-warp-thread">1.1 Grid → block → warp → thread</h2>
+<p>A kernel launch creates a <strong>grid</strong> of <strong>thread
+blocks</strong>. Each block contains threads. Hardware groups threads
+into <strong>warps of 32 lanes</strong> for SIMT execution. A block runs
+on one SM; blocks are independently scheduled, and ordinary blocks must
+not assume an execution order [R4].</p>
+<figure>
+<img alt="Figure 2. CUDA execution hierarchy" aria-describedby="" src="diagrams/execution.svg" style="width:98.0%"/>
+<figcaption aria-hidden="true">Figure 2. CUDA execution
+hierarchy</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>CUDA identifier</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grid</td>
+<td><code>gridDim</code> / <code>blockIdx</code></td>
+<td>All blocks created by one kernel launch</td>
+</tr>
+<tr class="even">
+<td>Block</td>
+<td><code>blockDim</code> / <code>blockIdx</code></td>
+<td>Cooperative group scheduled on one SM</td>
+</tr>
+<tr class="odd">
+<td>Thread</td>
+<td><code>threadIdx</code></td>
+<td>Own instruction state and per-thread data</td>
+</tr>
+<tr class="even">
+<td>Warp</td>
+<td>32 lanes</td>
+<td>Hardware scheduling/execution group under SIMT</td>
+</tr>
+<tr class="odd">
+<td>SM</td>
+<td>Hardware multiprocessor</td>
+<td>Schedules resident warps and executes instructions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SIMT</strong> means Single Instruction, Multiple Threads.
+Threads in a warp execute the same instruction stream when their paths
+agree, but each thread has its own registers and logical state. If lanes
+take different branches, the warp may execute the different paths with
+inactive lanes masked. This is <strong>warp divergence</strong>; it is
+not automatically a correctness error, but it can reduce useful work per
+issued instruction [R4].</p>
+<h2 id="one-dimensional-indexing">1.2 One-dimensional indexing</h2>
+<p>The standard one-dimensional global index is:</p>
+<p><strong>Global index:</strong>
+<code>i = blockIdx.x * blockDim.x + threadIdx.x</code></p>
+<p>Example: <code>blockDim.x = 256</code>, <code>blockIdx.x = 2</code>,
+<code>threadIdx.x = 7</code> gives <code>i = 519</code>. The first
+thread in block 2 begins at index 512.</p>
+<p>Grid size for N elements:</p>
+<p><strong>Grid size:</strong>
+<code>blocks = (N + threadsPerBlock - 1) / threadsPerBlock</code>
+(integer division).</p>
+<p>Always guard the tail:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> i <span class="op">=</span> blockIdx<span class="op">.</span>x <span class="op">*</span> blockDim<span class="op">.</span>x <span class="op">+</span> threadIdx<span class="op">.</span>x<span class="op">;</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>i <span class="op">&lt;</span> n<span class="op">)</span> output<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> input<span class="op">[</span>i<span class="op">];</span></span></code></pre></div>
+<p>For N = 1000 and 256 threads per block, the grid has 4 blocks and
+launches 1024 logical threads. The last 24 lanes are out of range and
+must not access the arrays.</p>
+<h2 id="two-dimensional-indexing">1.3 Two-dimensional indexing</h2>
+<p>For an image or matrix:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> x <span class="op">=</span> blockIdx<span class="op">.</span>x <span class="op">*</span> blockDim<span class="op">.</span>x <span class="op">+</span> threadIdx<span class="op">.</span>x<span class="op">;</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> y <span class="op">=</span> blockIdx<span class="op">.</span>y <span class="op">*</span> blockDim<span class="op">.</span>y <span class="op">+</span> threadIdx<span class="op">.</span>y<span class="op">;</span></span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>x <span class="op">&lt;</span> width <span class="op">&amp;&amp;</span> y <span class="op">&lt;</span> height<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">int</span> index <span class="op">=</span> y <span class="op">*</span> width <span class="op">+</span> x<span class="op">;</span> <span class="co">// row-major</span></span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><code>x</code> moves across columns; <code>y</code> moves down rows.
+For RGB bytes, the byte offset is <code>(y * width + x) * 3</code>.</p>
+<p><strong>Worked trace — 640 × 480 RGB image:</strong> with
+<code>block=(16,16)</code>, the grid is <code>(40,30)</code>. For
+<code>blockIdx=(2,1)</code> and <code>threadIdx=(5,7)</code>, the pixel
+is <code>x=2×16+5=37</code>, <code>y=1×16+7=23</code>. Its row-major
+pixel index is <code>23×640+37=14,757</code>; its first RGB byte is at
+offset <code>14,757×3=44,271</code>. This thread owns exactly that
+pixel; adjacent <code>threadIdx.x</code> lanes own adjacent pixels.</p>
+<h2 id="launch-configuration-and-occupancy-basics">1.4 Launch
+configuration and occupancy basics</h2>
+<p>The launch configuration chooses the shape of a grid and each block.
+For a flat array of N elements, choose a block width B and compute
+<code>grid.x = ceil(N / B)</code>. A common starting experiment is 128
+or 256 threads per block, but the best choice depends on register use,
+shared-memory use, workload size and the GPU. For a 2D image, use a 2D
+block such as <code>dim3(16, 16)</code> and compute grid dimensions
+independently for width and height.</p>
+<p>A block is assigned to one SM. The number of blocks that can be
+resident at once is constrained by maximum resident blocks, threads and
+warps, registers allocated per thread/block, and shared memory per
+block. <strong>Occupancy</strong> is the ratio of active warps on an SM
+to the maximum supported active warps. It helps describe latency-hiding
+capacity, but maximizing occupancy is not the same as maximizing speed.
+Measure the kernel and use the occupancy calculator/profiler when
+resource limits matter [R5, R9].</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Launch decision</th>
+<th>First check</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Block size</td>
+<td>Work per thread and warp alignment</td>
+<td>Affects scheduling granularity and resource allocation</td>
+</tr>
+<tr class="even">
+<td>Grid size</td>
+<td>Enough blocks to cover N and expose parallel work</td>
+<td>Too few blocks can leave SMs idle</td>
+</tr>
+<tr class="odd">
+<td>Shared memory</td>
+<td>Bytes per block, including padding</td>
+<td>Can limit resident blocks</td>
+</tr>
+<tr class="even">
+<td>Registers</td>
+<td>Compiler register count per thread</td>
+<td>High register use can reduce resident warps or spill</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong> for N = 1000 and B = 256, use
+<code>grid.x = (1000 + 255) / 256 = 4</code>. The kernel launches 1024
+logical threads; 24 tail threads fail the bounds check and do no
+load/store. A launch does not guarantee that all blocks execute
+simultaneously or in block-index order. The GEMM example also uses
+two-dimensional launch geometry; a volume kernel extends the same rule
+independently across x, y and z.</p>
+<h2 id="synchronization-scope">1.5 Synchronization scope</h2>
+<p><code>__syncthreads()</code> is a block-wide barrier: every
+non-exited thread in the block must reach the same barrier point before
+any participating thread proceeds. It also orders prior shared/global
+memory accesses as specified for the block barrier. It does not
+synchronize arbitrary blocks in a grid. A block cannot wait for another
+ordinary block and assume it has already run; the scheduler is free to
+choose block order [R3, R4].</p>
+<p><strong>Critical rule:</strong> every non-exited thread in a block
+must reach the same block barrier in a valid, convergent way. Do not put
+<code>__syncthreads()</code> inside a branch that only some block
+threads take. For kernels using barriers, mask invalid work instead of
+returning early before the barrier.</p>
+<h2 id="code-2d-image-inversion">1.6 Code: 2D image inversion</h2>
+<p><code>02_image_invert.cu</code> assigns one thread to one pixel. It
+inverts each of the three colour channels: <code>out = 255 - in</code>.
+The <code>x/y</code> bounds check handles partial blocks such as a
+640×480 image when the block shape does not divide the dimensions
+exactly.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">-O2</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-arch</span><span class="op">=</span>sm_120 examples/02_image_invert.cu <span class="at">-o</span> image_invert</span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="ex">./image_invert</span></span></code></pre></div>
+<p>Expected output:
+<code>PASS: 640x480 RGB image inverted (921600 bytes).</code> This is an
+expected result from the deterministic test logic, not a GPU execution
+result from this document build.</p>
+<p><strong>Mini-project:</strong> modify the kernel to convert RGB to
+grayscale using <code>0.299R + 0.587G + 0.114B</code>; clamp/round to an
+8-bit output and verify against a CPU implementation.</p>
+<p><strong>Module 1 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Identifier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>threadIdx</code></td>
+<td>Thread coordinate inside a block</td>
+</tr>
+<tr class="even">
+<td><code>blockIdx</code></td>
+<td>Block coordinate inside a grid</td>
+</tr>
+<tr class="odd">
+<td><code>blockDim</code></td>
+<td>Threads per block</td>
+</tr>
+<tr class="even">
+<td><code>gridDim</code></td>
+<td>Blocks per grid</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What is a warp? How is
+<code>i</code> calculated? Why use ceiling division? Can blocks assume a
+fixed launch order? What does <code>__syncthreads()</code>
+synchronize?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 02  /  MEMORY HIERARCHY</p><h1 id="module-2-cuda-memory-model">Module 2 — CUDA memory model</h1><blockquote>
+<p><strong>Module outcome:</strong> Choose memory spaces by scope and
+lifetime; reason about coalescing and bank conflicts; implement and
+validate a tiled transpose.</p>
+</blockquote></section>
+
+<h2 id="the-mental-model">2.1 The mental model</h2>
+<p>CUDA exposes memory spaces with different <strong>scope</strong>,
+<strong>lifetime</strong>, <strong>capacity</strong> and <strong>access
+cost</strong>. Do not memorize only a speed ranking; understand who can
+access a space and how long its contents remain valid [R5].</p>
+<figure>
+<img alt="Figure 3. CUDA memory spaces and scope" aria-describedby="" src="diagrams/memory.svg" style="width:98.0%"/>
+<figcaption aria-hidden="true">Figure 3. CUDA memory spaces and
+scope</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Space</th>
+<th>Scope / lifetime</th>
+<th>Typical use</th>
+<th>Important detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Registers</td>
+<td>One thread / kernel</td>
+<td>Scalars, accumulators, indices</td>
+<td>Fast on-chip storage; register pressure limits active warps</td>
+</tr>
+<tr class="even">
+<td>Shared</td>
+<td>One block / kernel</td>
+<td>Reuse data, tile exchange, block reduction</td>
+<td>On-chip scratchpad shared by block threads; synchronize
+accesses</td>
+</tr>
+<tr class="odd">
+<td>Global</td>
+<td>Grid / allocation lifetime</td>
+<td>Main arrays and tensors</td>
+<td>Large device-memory space visible to device threads</td>
+</tr>
+<tr class="even">
+<td>Constant</td>
+<td>Grid / application allocation</td>
+<td>Read-only parameters shared across threads</td>
+<td>Efficient when lanes read the same address; update from host between
+uses</td>
+</tr>
+<tr class="odd">
+<td>Local</td>
+<td>One thread / kernel</td>
+<td>Per-thread arrays or register spills</td>
+<td>Logical scope is private, but physical storage is generally device
+memory—not a fast per-thread SRAM</td>
+</tr>
+<tr class="even">
+<td>Texture / read-only path</td>
+<td>Device read access</td>
+<td>Spatial or cached read patterns</td>
+<td>Use only when its access behavior matches the workload</td>
+</tr>
+<tr class="odd">
+<td>Managed memory</td>
+<td>Unified address space</td>
+<td>Simplified CPU/GPU data sharing</td>
+<td>Runtime manages migration; convenience does not guarantee best
+performance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>L1 and L2:</strong> L1 is associated with an SM; L2 is shared
+across the GPU. Shared memory and L1 use related on-chip resources on
+current NVIDIA architectures. Exact capacities/configuration depend on
+compute capability [R5].</p>
+<h2 id="global-memory-coalescing">2.2 Global-memory coalescing</h2>
+<p>A warp’s memory requests are most efficient when adjacent lanes
+access adjacent addresses. Consider 32 lanes loading
+<code>A[base + lane]</code>: the addresses form a contiguous region and
+can be served with fewer memory transactions than a large-stride access
+pattern. The exact transaction count depends on access size, alignment,
+cache state and architecture.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Addresses by lanes</th>
+<th>Likely effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contiguous</td>
+<td><code>A[0], A[1], A[2], ...</code></td>
+<td>Coalesced access</td>
+</tr>
+<tr class="even">
+<td>Strided</td>
+<td><code>A[0], A[32], A[64], ...</code></td>
+<td>More memory sectors/transactions may be required</td>
+</tr>
+<tr class="odd">
+<td>Broadcast</td>
+<td>All lanes read <code>constant[0]</code></td>
+<td>Constant cache can broadcast one address efficiently</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shared-memory-and-bank-conflicts">2.3 Shared memory and bank
+conflicts</h2>
+<p>Shared memory is a programmer-managed block-local scratchpad. Threads
+load a tile from global memory, synchronize, reuse the tile, synchronize
+before overwriting it, then move to the next tile. If multiple lanes
+access different words in the same memory bank, a bank conflict may
+serialize service. The layout and exact behavior depend on the access
+width and architecture.</p>
+<p>For a 32-bank shared-memory layout with 32-bit words, a warp reading
+<code>tile[lane][fixed_column]</code> from a row-major
+<code>tile[32][32]</code> accesses addresses separated by 32 words.
+Those addresses map to the same bank, creating a 32-way conflict.
+Changing the second dimension to 33 makes the stride 33 words;
+<code>(lane × 33 + fixed_column) mod 32</code> visits distinct banks.
+The transpose example therefore uses <code>tile[TILE][TILE + 1]</code>
+rather than a square tile. This classic padding fixes that access
+pattern; it is not a universal magic constant for every layout or data
+width [R5].</p>
+<h2 id="pinned-and-managed-memory">2.4 Pinned and managed memory</h2>
+<ul>
+<li><strong>Pinned/page-locked host memory</strong> stays resident in
+physical RAM for the allocation lifetime. It is useful for DMA transfers
+and is required for host-memory transfers to overlap asynchronously in
+the usual <code>cudaMemcpyAsync</code> path. It is a scarce system
+resource; do not pin huge allocations unnecessarily [R6].</li>
+<li><strong>Unified/managed memory</strong> (for example
+<code>cudaMallocManaged</code>) gives CPU and GPU code a unified pointer
+address and lets the runtime manage data migration/coherence. It can
+simplify correctness and prototyping. Explicit device memory and copies
+may still be preferable for predictable high-performance pipelines
+[R7].</li>
+<li><strong>Local memory</strong> is not the same as host stack memory
+and is not guaranteed to be on-chip. Large per-thread arrays or
+excessive register use can spill to local memory, increasing
+traffic.</li>
+</ul>
+<h2 id="code-naive-vs-tiled-transpose">2.5 Code: naive vs tiled
+transpose</h2>
+<p>A naive transpose reads rows contiguously but writes columns with a
+stride. The tiled version loads a small tile into shared memory,
+synchronizes, then writes the transposed tile with contiguous output
+lanes. The example uses a 1003×777 input to test non-divisible
+edges.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">-O2</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-arch</span><span class="op">=</span>sm_120 examples/03_transpose_tiled.cu <span class="at">-o</span> transpose</span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="ex">./transpose</span></span></code></pre></div>
+<p>The source includes both <code>transpose_naive</code> and
+<code>transpose_tiled</code>; switch the launched kernel to compare
+them. Record both kernel time and correctness. Do not assume the tiled
+version is faster for every matrix size—small workloads may be
+launch-bound.</p>
+<p><strong>Mini-project:</strong> implement a 2D box blur twice: direct
+global loads, then a shared-memory tile with halo pixels. Compare
+outputs exactly (for integer arithmetic) or within tolerance (for
+floating-point arithmetic).</p>
+<p><strong>Module 2 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Preferred memory idea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Per-thread scalar</td>
+<td>Registers</td>
+</tr>
+<tr class="even">
+<td>Reuse inside a block</td>
+<td>Shared memory</td>
+</tr>
+<tr class="odd">
+<td>Large arrays / tensors</td>
+<td>Global memory</td>
+</tr>
+<tr class="even">
+<td>Async H2D/D2H</td>
+<td>Pinned host memory + stream</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> Which memory is private to a
+thread? What is the lifetime of shared memory? What is coalescing? Why
+can shared-memory banks conflict? Why can pinned memory help
+<code>cudaMemcpyAsync</code>?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 03  /  PARALLEL PATTERNS</p><h1 id="module-3-core-parallel-patterns">Module 3 — Core parallel
+patterns</h1><blockquote>
+<p><strong>Module outcome:</strong> Recognize map, reduction, scan,
+histogram, stencil, scatter/gather, and atomic-update patterns; explain
+their synchronization needs.</p>
+</blockquote></section>
+
+<p>Most CUDA kernels are compositions of a few reusable patterns.
+Recognizing the pattern is more valuable than memorizing one kernel.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Input → output</th>
+<th>Common examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Map</td>
+<td>Each item transforms independently</td>
+<td>Vector add, image transform</td>
+</tr>
+<tr class="even">
+<td>Reduction</td>
+<td>Many values → one/few summaries</td>
+<td>Sum, min/max, norm, dot product</td>
+</tr>
+<tr class="odd">
+<td>Scan</td>
+<td>Each position gets a prefix result</td>
+<td>Prefix sum, compaction offsets</td>
+</tr>
+<tr class="even">
+<td>Histogram</td>
+<td>Values → counts per bin</td>
+<td>Pixel histogram, token counts</td>
+</tr>
+<tr class="odd">
+<td>Stencil</td>
+<td>Each output uses a local neighborhood</td>
+<td>Blur, finite difference, convolution</td>
+</tr>
+<tr class="even">
+<td>Scatter/gather</td>
+<td>Threads write/read indexed destinations</td>
+<td>Sparse operations, graph traversal</td>
+</tr>
+<tr class="odd">
+<td>Atomics</td>
+<td>Serialized update to one shared location</td>
+<td>Histogram counters, work queues</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reduction">3.1 Reduction</h2>
+<p>A sum reduction combines values in stages. A block first loads values
+into shared memory, then pairs threads to combine partial sums. The
+number of active participants halves each round. Each block emits one
+partial sum; a second stage combines those partials. The supplied
+example performs the block stage on GPU and combines the small partial
+array on CPU so the code stays focused.</p>
+<pre class="text"><code>Input:  [a0 a1 a2 a3 a4 a5 a6 a7]
+Stage1: [a0+a1, a2+a3, a4+a5, a6+a7]
+Stage2: [(a0+a1)+(a2+a3), (a4+a5)+(a6+a7)]
+Stage3: [total]</code></pre>
+<p><code>04_reduce_sum.cu</code> uses shared memory and
+<code>__syncthreads()</code>. It chooses a power-of-two block size to
+simplify the reduction tree. Production code should consider warp-level
+primitives or CUB, and should handle larger multi-stage reductions on
+the GPU.</p>
+<h2 id="scan-prefix-sum">3.2 Scan / prefix sum</h2>
+<p>An <strong>inclusive scan</strong> outputs
+<code>y[i] = x[0] + ... + x[i]</code>. An <strong>exclusive
+scan</strong> outputs <code>y[i] = x[0] + ... + x[i-1]</code>, with an
+identity at position 0. The example <code>05_block_scan.cu</code>
+implements a simple Hillis–Steele scan for one block (N ≤ 256) using two
+shared-memory buffers. It is for learning, not a scalable multi-block
+implementation. For production device-wide scan, use CUB
+<code>DeviceScan</code> or Thrust scan primitives [R8].</p>
+<h2 id="histogram-and-atomics">3.3 Histogram and atomics</h2>
+<p>A histogram increments the bin associated with each input value. Many
+threads may target the same bin, creating a write race if they use
+ordinary <code>hist[bin]++</code>. <code>atomicAdd</code> makes the
+update indivisible with respect to other atomic updates to that
+location. Heavy contention can still serialize updates. The example
+builds a per-block shared histogram first, then merges its 256 counters
+into global memory using atomics.</p>
+<h2 id="stencil">3.4 Stencil</h2>
+<p>A stencil computes each output from its neighborhood.
+<code>07_stencil_1d.cu</code> computes
+<code>out[i] = in[i-1] + in[i] + in[i+1]</code>, treating out-of-range
+neighbors as zero. The first version uses simple global loads. Optimize
+only after profiling; a shared-memory halo tile is the next step.</p>
+<p><strong>Mini-project:</strong> create a grayscale histogram with 256
+bins and validate that the sum of the bin counts equals the number of
+pixels. Try global atomics, then block-local shared histograms; compare
+correctness and timings.</p>
+<p><strong>Module 3 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Core operation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Map</td>
+<td>One/few independent outputs per thread</td>
+</tr>
+<tr class="even">
+<td>Reduction</td>
+<td>Combine many values</td>
+</tr>
+<tr class="odd">
+<td>Scan</td>
+<td>Prefix results at every position</td>
+</tr>
+<tr class="even">
+<td>Histogram</td>
+<td>Count values per bin</td>
+</tr>
+<tr class="odd">
+<td>Stencil</td>
+<td>Reuse a local neighborhood</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What is the difference between
+reduction and scan? Why does <code>hist[bin]++</code> race? What does
+<code>atomicAdd</code> guarantee? What is a stencil halo? Why might CUB
+beat a first custom scan?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 04  /  MATRIX COMPUTATION</p><h1 id="module-4-matrix-multiplication-and-tiled-gemm">Module 4 — Matrix
+multiplication and tiled GEMM</h1><blockquote>
+<p><strong>Module outcome:</strong> Derive a matrix product; understand
+tiled data reuse, register accumulators, arithmetic intensity, and
+Roofline limits.</p>
+</blockquote></section>
+
+<h2 id="the-operation">4.1 The operation</h2>
+<p>For row-major matrices <code>A[M,K]</code> and <code>B[K,N]</code>,
+the output is <code>C[M,N]</code>:</p>
+<p><strong>Element definition:</strong>
+<code>C[row, col] = sum(k = 0..K-1) A[row, k] * B[k, col]</code>.</p>
+<p>A direct implementation assigns one thread to each output element.
+That thread loops through K and accumulates the dot product. It is easy
+to reason about, but the same A and B values are loaded repeatedly by
+different output threads.</p>
+<p><strong>Worked 2×2 example:</strong></p>
+<pre class="text"><code>A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+
+C[0,0] = 1*5 + 2*7 = 19
+C[0,1] = 1*6 + 2*8 = 22
+C[1,0] = 3*5 + 4*7 = 43
+C[1,1] = 3*6 + 4*8 = 50
+
+C = A * B = [[19, 22], [43, 50]]</code></pre>
+<p>This is the mathematical contract both the naive and tiled kernels
+must satisfy. The CPU verifier independently computes and asserts this
+matrix before any CUDA implementation is trusted.</p>
+<h2 id="why-tiling-works">4.2 Why tiling works</h2>
+<p>A block computes a <code>TILE × TILE</code> region of C. It
+cooperatively loads a tile of A and B into shared memory. Each loaded
+value is reused by multiple multiply-adds before the next tile is
+loaded. Each output thread keeps its partial sum in a register.</p>
+<figure>
+<img alt="Figure 4. Tiled matrix multiplication data reuse" aria-describedby="" src="diagrams/tiled_matmul.svg" style="width:98.0%"/>
+<figcaption aria-hidden="true">Figure 4. Tiled matrix multiplication
+data reuse</figcaption>
+</figure>
+<p>The tiled kernel uses two barriers per K-tile:</p>
+<ol type="1">
+<li>after shared loads, so all threads see the loaded tiles;</li>
+<li>after multiply-accumulate work, so no thread overwrites the shared
+tiles while another still reads them.</li>
+</ol>
+<p>Out-of-range values in partial edge tiles are replaced with zero.
+This makes dimensions not divisible by TILE safe.</p>
+<h2 id="arithmetic-intensity-and-roofline">4.3 Arithmetic intensity and
+Roofline</h2>
+<p>Arithmetic intensity (AI) is work divided by memory traffic:</p>
+<p><strong>Arithmetic intensity:</strong>
+<code>AI = floating-point operations / bytes transferred</code>
+(FLOP/byte).</p>
+<p>A simplified Roofline bound is:</p>
+<p><strong>Simplified Roofline bound:</strong>
+<code>P &lt;= min(P_peak, BW_peak * AI)</code>.</p>
+<p>where <code>P_peak</code> is peak compute throughput and
+<code>BW_peak</code> is peak memory bandwidth. This is a model, not a
+measured prediction; real kernels also face occupancy, instruction,
+launch, cache and synchronization limits. Nsight Compute provides
+Roofline charts to help compare measured arithmetic intensity with
+achieved throughput [R10].</p>
+<p>For a square FP32 GEMM, if each of A, B and C is transferred once in
+the idealized minimum-traffic model, the arithmetic intensity is
+approximately <code>2N³ / (3N² × 4) = N/6 FLOP/byte</code>. Actual
+traffic depends on caching and implementation. The Python checker
+computes this illustrative value for N=64 as 10.6667 FLOP/byte.</p>
+<h2 id="register-blocking-reuse-within-a-thread">4.4 Register blocking:
+reuse within a thread</h2>
+<p>The tiled kernel gives each thread one output accumulator.
+<strong>Register blocking</strong> goes one step further: each thread
+computes a small rectangle of output values and keeps several
+accumulators in registers. While a thread holds one A value, it can
+reuse it across several output columns; while it holds one B value, it
+can reuse it across several output rows. This reduces repeated operand
+loads and can increase arithmetic intensity.</p>
+<p>A thread tile of <code>R_M × R_N</code> requires
+<code>R_M × R_N</code> accumulators, plus operand fragments and indices.
+That raises register demand. Too large a register tile can reduce the
+number of active warps or cause spills to local memory. Choose a small
+tile first, inspect compiler register usage and profiler metrics, then
+benchmark. The supplied <code>09_matmul_tiled.cu</code> is a
+shared-memory baseline with one output per thread; register blocking is
+the next optimization, not something that file already implements.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kernel stage</th>
+<th>Data reused</th>
+<th>Where it is held</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Naive GEMM</td>
+<td>Little explicit reuse</td>
+<td>Registers hold one output accumulator; operands are repeatedly
+loaded</td>
+</tr>
+<tr class="even">
+<td>Shared-memory tiled GEMM</td>
+<td>A/B tiles reused by threads in a block</td>
+<td>Shared memory + one accumulator per thread</td>
+</tr>
+<tr class="odd">
+<td>Register-blocked tiled GEMM</td>
+<td>A/B fragments reused across multiple outputs per thread</td>
+<td>Shared memory + multiple per-thread register accumulators</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-progression">4.5 Code progression</h2>
+<p><strong>Code progression:</strong> <code>08_matmul_naive.cu</code>
+computes a direct dot product per output thread;
+<code>09_matmul_tiled.cu</code> reuses shared-memory tiles and keeps one
+output accumulator per thread. - Next step: compare both against
+<code>cublasSgemm</code> for identical input shapes, data types, layout,
+and correctness tolerance.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">-O2</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-arch</span><span class="op">=</span>sm_120 examples/08_matmul_naive.cu <span class="at">-o</span> matmul_naive</span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">-O2</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-arch</span><span class="op">=</span>sm_120 examples/09_matmul_tiled.cu <span class="at">-o</span> matmul_tiled</span></code></pre></div>
+<p>The sample dimensions are deliberately not multiples of 16; this
+exercises boundary masks. Do not add a performance claim to a README
+until you have run repeated, synchronized measurements on your GPU.</p>
+<p><strong>Next optimizations:</strong> coalesced loads, register
+blocking (each thread computes multiple outputs), warp-level matrix
+instructions/Tensor Cores where appropriate, pipelined tile movement,
+and shape-specific tuning. Tile size is a resource trade-off: larger
+tiles may increase reuse but also consume more shared memory/registers
+and reduce active blocks.</p>
+<p><strong>Mini-project:</strong> benchmark naive and tiled GEMM over
+several M/N/K shapes. Record the median kernel time, effective GFLOP/s
+(<code>2MNK / seconds / 1e9</code>), correctness error, compiler flags
+and GPU clock/power state. Compare to cuBLAS as the library
+baseline.</p>
+<p><strong>Module 4 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GEMM</td>
+<td><code>C = A × B</code></td>
+</tr>
+<tr class="even">
+<td>Tile</td>
+<td>Reuse a submatrix in shared memory</td>
+</tr>
+<tr class="odd">
+<td>Accumulator</td>
+<td>Partial output kept in registers</td>
+</tr>
+<tr class="even">
+<td>Roofline</td>
+<td>Compute bound vs bandwidth × AI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What is the per-thread work in
+naive GEMM? Why use shared memory? Why are there two barriers per tile?
+Define arithmetic intensity. Why is 16×16 not universally optimal?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 05  /  PERFORMANCE ENGINEERING</p><h1 id="module-5-performance-engineering">Module 5 — Performance
+engineering</h1><blockquote>
+<p><strong>Module outcome:</strong> Separate CPU, kernel-only,
+end-to-end, and application timings; profile first and optimize from
+measured bottlenecks.</p>
+</blockquote></section>
+
+<p>The hardware model from Module 0 is the same model you profile: the
+CPU submits work, the GPU schedules blocks onto SMs, warps issue
+instructions, and memory movement feeds the arithmetic. Keep this
+picture in view when diagnosing a slowdown.</p>
+<figure>
+<img alt="Figure 5. Hardware mental model revisited for profiling" aria-describedby="" src="diagrams/hardware.svg" style="width:92.0%"/>
+<figcaption aria-hidden="true">Figure 5. Hardware mental model revisited
+for profiling</figcaption>
+</figure>
+<h2 id="profile-before-changing-code">5.1 Profile before changing
+code</h2>
+<p>Use an evidence-driven loop:</p>
+<ol type="1">
+<li>establish a correct baseline;</li>
+<li>measure end-to-end application time;</li>
+<li>use Nsight Systems to locate CPU gaps, transfers, synchronization
+and kernel launches;</li>
+<li>use Nsight Compute on the dominant kernel to inspect memory,
+compute, occupancy and instruction behavior;</li>
+<li>change one thing;</li>
+<li>rerun correctness checks and repeat the same measurement.</li>
+</ol>
+<p>NVIDIA’s current triage guidance recommends using Nsight Systems
+first when the limiting kernel/workload is unclear, then Nsight Compute
+for kernel analysis; focus on the largest measured limiter and
+re-profile each targeted change [R9].</p>
+<h2 id="correct-benchmarking">5.2 Correct benchmarking</h2>
+<p>GPU launches are asynchronous: the host call may return before the
+kernel finishes. Timing the host launch call alone does not measure
+device execution.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measurement</th>
+<th>Include</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CPU compute-only</td>
+<td>CPU algorithm, same data and output</td>
+<td><code>std::chrono</code>; repeat and use median</td>
+</tr>
+<tr class="even">
+<td>GPU kernel-only</td>
+<td>Kernel execution in a stream</td>
+<td>CUDA events around launches; sync the stop event</td>
+</tr>
+<tr class="odd">
+<td>GPU end-to-end</td>
+<td>H2D + kernel + D2H + required synchronization</td>
+<td>Host timer around full pipeline or separate events per stage</td>
+</tr>
+<tr class="even">
+<td>Application</td>
+<td>Allocation, preprocessing, transfers, kernels, postprocessing</td>
+<td>Nsight Systems / application timer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Required controls:</strong> warm up the GPU, synchronize
+before stopping the timer, repeat many times, report median or
+distribution, keep input sizes and precision identical, separate
+kernel-only from end-to-end, and note clocks/temperature/power. For tiny
+workloads, launch and transfer overhead may make CPU execution faster.
+This is a valid result.</p>
+<p>CUDA events are designed for stream timing: record a start event,
+enqueue work, record stop, synchronize stop, then query elapsed time
+[R11]. <code>01_vector_add.cu</code> includes CPU compute-only timing,
+kernel-only CUDA-event timing and end-to-end H2D+kernel+D2H timing.</p>
+<h2 id="profiling-commands">5.3 Profiling commands</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="co"># Application timeline: CPU, CUDA API, copies, kernels and streams</span></span>
+<span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a><span class="ex">nsys</span> profile <span class="at">--trace</span><span class="op">=</span>cuda,nvtx <span class="at">-o</span> reports/vector_add ./vector_add</span>
+<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a></span>
+<span id="cb14-4"><a aria-hidden="true" href="#cb14-4" tabindex="-1"></a><span class="co"># Kernel analysis (use a focused run; exact options vary by Nsight version)</span></span>
+<span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a><span class="ex">ncu</span> <span class="at">--set</span> full <span class="at">-o</span> reports/vector_add_ncu ./vector_add</span>
+<span id="cb14-6"><a aria-hidden="true" href="#cb14-6" tabindex="-1"></a></span>
+<span id="cb14-7"><a aria-hidden="true" href="#cb14-7" tabindex="-1"></a><span class="co"># Add source line information for source-correlated analysis</span></span>
+<span id="cb14-8"><a aria-hidden="true" href="#cb14-8" tabindex="-1"></a><span class="ex">nvcc</span> <span class="at">-O2</span> <span class="at">-lineinfo</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-arch</span><span class="op">=</span>sm_120 examples/09_matmul_tiled.cu <span class="at">-o</span> matmul_tiled</span></code></pre></div>
+<p>Nsight Systems exposes CUDA API and GPU workload traces on a timeline
+[R12]. Nsight Compute provides kernel-level metrics and guided analysis
+[R9, R10]. Profiling changes execution behavior; compare absolute
+kernel/application durations and keep capture settings stable.</p>
+<h2 id="optimization-levers">5.4 Optimization levers</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bottleneck</th>
+<th>Symptom / evidence</th>
+<th>Typical experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Low memory efficiency</td>
+<td>High memory traffic, poor coalescing</td>
+<td>Reorder data mapping; tile/reuse data</td>
+</tr>
+<tr class="even">
+<td>Low occupancy</td>
+<td>Too few resident warps/blocks due to registers or shared memory</td>
+<td>Reduce per-thread resources; retune block/tile size</td>
+</tr>
+<tr class="odd">
+<td>Warp divergence</td>
+<td>Lanes in a warp follow different paths</td>
+<td>Reorganize work/data; reduce divergent control where practical</td>
+</tr>
+<tr class="even">
+<td>Launch overhead</td>
+<td>Many tiny kernels and CPU gaps</td>
+<td>Fuse kernels when justified; CUDA Graphs for repeated launch
+sequences</td>
+</tr>
+<tr class="odd">
+<td>Transfer bottleneck</td>
+<td>Copy stages dominate the timeline</td>
+<td>Reduce bytes; batch; pinned memory and streams</td>
+</tr>
+<tr class="even">
+<td>Atomic contention</td>
+<td>Many updates target same address</td>
+<td>Local aggregation, privatized histograms, hierarchical
+reduction</td>
+</tr>
+<tr class="odd">
+<td>Instruction bottleneck</td>
+<td>Low memory pressure but poor issue/throughput</td>
+<td>Simplify operations; inspect generated code and dependencies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Occupancy</strong> is the ratio of active warps to the
+hardware maximum for an SM under the current resource allocation. When
+one warp waits on a long-latency operation (often memory), the scheduler
+can issue instructions from another ready warp; this is latency hiding.
+Higher occupancy can provide more eligible warps, but maximum occupancy
+is not the goal by itself. A lower-occupancy kernel can win if each
+thread does more useful work or has better data reuse. Use profiler
+evidence.</p>
+<h2 id="streams-and-asynchronous-copies">5.5 Streams and asynchronous
+copies</h2>
+<p>A <strong>stream</strong> is an ordered sequence of CUDA operations.
+Operations in a stream execute in order; different streams may overlap
+when hardware and dependencies permit. <code>cudaMemcpyAsync</code> can
+overlap host/device transfers with other work when the host buffers are
+pinned/page-locked. With pageable host memory, an asynchronous copy may
+revert to synchronous behavior for the host buffer [R6].</p>
+<p><code>10_stream_events.cu</code> demonstrates one stream with pinned
+host allocations, H2D copy, a scale kernel, D2H copy and event timing.
+It is a timing/ordering example; it does not prove overlap because it
+uses one stream and one chunk. A real overlap experiment needs multiple
+independent chunks/streams and hardware copy-engine support.</p>
+<p><strong>Mini-project:</strong> profile the tiled GEMM. Identify one
+measured limiter, make one targeted change, and include before/after
+reports. Acceptance: no correctness regression, repeatable median
+timing, and an explanation supported by profiler evidence.</p>
+<p><strong>Module 5 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Tool / method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CUDA events</td>
+<td>Kernel/stream timing</td>
+</tr>
+<tr class="even">
+<td>Nsight Systems</td>
+<td>Whole-app timeline</td>
+</tr>
+<tr class="odd">
+<td>Nsight Compute</td>
+<td>Kernel metrics</td>
+</tr>
+<tr class="even">
+<td>Compute Sanitizer</td>
+<td>Correctness hazards</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> Why can host timing under-report
+kernel time? What is the difference between kernel-only and end-to-end?
+What is occupancy? When does pinned memory matter? Which profiler
+answers timeline questions and which one answers kernel questions?</p>
+<h3 id="read-profiler-evidence-without-guessing">Read profiler evidence
+without guessing</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Next question</th>
+<th>Avoid this conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Low achieved memory throughput</td>
+<td>Are accesses coalesced? Is the workload large enough? Is the kernel
+compute-bound?</td>
+<td>“The GPU memory is slow.”</td>
+</tr>
+<tr class="even">
+<td>Low active/eligible warps</td>
+<td>Are registers or shared memory limiting residency? Are warps stalled
+on dependencies?</td>
+<td>“Maximum occupancy will always be faster.”</td>
+</tr>
+<tr class="odd">
+<td>High launch/API gaps in Systems</td>
+<td>Are kernels too small, serially submitted or synchronizing too
+often?</td>
+<td>“The kernel needs more threads.”</td>
+</tr>
+<tr class="even">
+<td>High kernel duration in Compute</td>
+<td>Which source-correlated stalls, memory operations or instruction
+groups dominate?</td>
+<td>“One metric alone identifies the fix.”</td>
+</tr>
+</tbody>
+</table>
+<p>Use the timeline to locate <em>where</em> time goes, then kernel
+metrics to explain <em>why</em>. Change one measured factor and repeat
+the same correctness and timing protocol.</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 06  /  ADVANCED EXECUTION</p><h1 id="module-6-advanced-cuda">Module 6 — Advanced CUDA</h1><blockquote>
+<p><strong>Module outcome:</strong> Explain warp shuffles, Cooperative
+Groups, Tensor Cores, CUDA Graphs, pipelines, and multi-GPU
+constraints.</p>
+</blockquote></section>
+
+<h2 id="warp-level-primitives">6.1 Warp-level primitives</h2>
+<p>A warp shuffle exchanges register values between lanes without first
+writing to shared memory. For example,
+<code>__shfl_down_sync(mask, value, delta)</code> reads the value from a
+lane <code>delta</code> positions higher. This supports a tree reduction
+inside one warp.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="co">// Illustrative device snippet; NOT COMPILED in this environment.</span></span>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="co">// Preconditions: 1-D blockDim.x is a multiple of 32; no lane returns early.</span></span>
+<span id="cb15-3"><a aria-hidden="true" href="#cb15-3" tabindex="-1"></a>__global__ <span class="dt">void</span> warp_partial_sum<span class="op">(</span><span class="at">const</span> <span class="dt">float</span><span class="op">*</span> input<span class="op">,</span> <span class="dt">float</span><span class="op">*</span> partial<span class="op">,</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-4"><a aria-hidden="true" href="#cb15-4" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">int</span> i <span class="op">=</span> blockIdx<span class="op">.</span>x <span class="op">*</span> blockDim<span class="op">.</span>x <span class="op">+</span> threadIdx<span class="op">.</span>x<span class="op">;</span></span>
+<span id="cb15-5"><a aria-hidden="true" href="#cb15-5" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">unsigned</span> lane <span class="op">=</span> threadIdx<span class="op">.</span>x <span class="op">&amp;</span> <span class="dv">31</span><span class="bu">u</span><span class="op">;</span></span>
+<span id="cb15-6"><a aria-hidden="true" href="#cb15-6" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">unsigned</span> warp_in_block <span class="op">=</span> threadIdx<span class="op">.</span>x <span class="op">/</span> <span class="dv">32</span><span class="bu">u</span><span class="op">;</span></span>
+<span id="cb15-7"><a aria-hidden="true" href="#cb15-7" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">unsigned</span> warp_global <span class="op">=</span> blockIdx<span class="op">.</span>x <span class="op">*</span> <span class="op">(</span>blockDim<span class="op">.</span>x <span class="op">/</span> <span class="dv">32</span><span class="bu">u</span><span class="op">)</span> <span class="op">+</span> warp_in_block<span class="op">;</span></span>
+<span id="cb15-8"><a aria-hidden="true" href="#cb15-8" tabindex="-1"></a>    <span class="dt">float</span> value <span class="op">=</span> <span class="op">(</span>i <span class="op">&lt;</span> n<span class="op">)</span> <span class="op">?</span> input<span class="op">[</span>i<span class="op">]</span> <span class="op">:</span> <span class="fl">0.0</span><span class="bu">f</span><span class="op">;</span> <span class="co">// Tail lanes still participate.</span></span>
+<span id="cb15-9"><a aria-hidden="true" href="#cb15-9" tabindex="-1"></a>    <span class="kw">constexpr</span> <span class="dt">unsigned</span> FULL_WARP <span class="op">=</span> <span class="bn">0xffffffff</span><span class="bu">u</span><span class="op">;</span> <span class="co">// All 32 lanes are active.</span></span>
+<span id="cb15-10"><a aria-hidden="true" href="#cb15-10" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> delta <span class="op">=</span> <span class="dv">16</span><span class="op">;</span> delta <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> delta <span class="op">&gt;&gt;=</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb15-11"><a aria-hidden="true" href="#cb15-11" tabindex="-1"></a>        value <span class="op">+=</span> __shfl_down_sync<span class="op">(</span>FULL_WARP<span class="op">,</span> value<span class="op">,</span> delta<span class="op">);</span></span>
+<span id="cb15-12"><a aria-hidden="true" href="#cb15-12" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>lane <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> partial<span class="op">[</span>warp_global<span class="op">]</span> <span class="op">=</span> value<span class="op">;</span></span>
+<span id="cb15-13"><a aria-hidden="true" href="#cb15-13" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The mask must correctly describe participating lanes. This example
+deliberately makes all 32 lanes participate, padding tail values with
+zero; it does not return early. A second reduction combines the per-warp
+partials. For arbitrary active-lane sets, derive the mask and lane
+participation from the actual control flow rather than copying
+<code>0xffffffff</code> blindly [R23].</p>
+<h2 id="cooperative-groups">6.2 Cooperative Groups</h2>
+<p>Cooperative Groups gives a typed handle to a set of cooperating
+threads. It makes the synchronization scope explicit and provides
+collectives such as <code>reduce</code> and scans. A group collective is
+a collective operation: all members of the group must participate
+consistently. It does not make ordinary independent blocks globally
+synchronizable without a supported cooperative launch or larger group
+mechanism [R24].</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="co">// Illustrative block/warp reduction fragment; NOT COMPILED here.</span></span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cooperative_groups.h&gt;</span></span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a><span class="kw">namespace</span> cg <span class="op">=</span> cooperative_groups<span class="op">;</span></span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a></span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a>__global__ <span class="dt">void</span> group_partial_sum<span class="op">(</span><span class="at">const</span> <span class="dt">int</span><span class="op">*</span> input<span class="op">,</span> <span class="dt">int</span><span class="op">*</span> partial<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-6"><a aria-hidden="true" href="#cb16-6" tabindex="-1"></a>    cg<span class="op">::</span>thread_block block <span class="op">=</span> cg<span class="op">::</span>this_thread_block<span class="op">();</span></span>
+<span id="cb16-7"><a aria-hidden="true" href="#cb16-7" tabindex="-1"></a>    cg<span class="op">::</span>thread_block_tile<span class="op">&lt;</span><span class="dv">32</span><span class="op">&gt;</span> warp <span class="op">=</span> cg<span class="op">::</span>tiled_partition<span class="op">&lt;</span><span class="dv">32</span><span class="op">&gt;(</span>block<span class="op">);</span></span>
+<span id="cb16-8"><a aria-hidden="true" href="#cb16-8" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">int</span> value <span class="op">=</span> input<span class="op">[</span>blockIdx<span class="op">.</span>x <span class="op">*</span> blockDim<span class="op">.</span>x <span class="op">+</span> threadIdx<span class="op">.</span>x<span class="op">];</span></span>
+<span id="cb16-9"><a aria-hidden="true" href="#cb16-9" tabindex="-1"></a>    <span class="at">const</span> <span class="dt">int</span> sum <span class="op">=</span> cg<span class="op">::</span>reduce<span class="op">(</span>warp<span class="op">,</span> value<span class="op">,</span> cg<span class="op">::</span>plus<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;());</span></span>
+<span id="cb16-10"><a aria-hidden="true" href="#cb16-10" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>warp<span class="op">.</span>thread_rank<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-11"><a aria-hidden="true" href="#cb16-11" tabindex="-1"></a>        <span class="at">const</span> <span class="dt">int</span> warp_id <span class="op">=</span> threadIdx<span class="op">.</span>x <span class="op">/</span> <span class="dv">32</span><span class="op">;</span></span>
+<span id="cb16-12"><a aria-hidden="true" href="#cb16-12" tabindex="-1"></a>        partial<span class="op">[</span>blockIdx<span class="op">.</span>x <span class="op">*</span> <span class="op">(</span>blockDim<span class="op">.</span>x <span class="op">/</span> <span class="dv">32</span><span class="op">)</span> <span class="op">+</span> warp_id<span class="op">]</span> <span class="op">=</span> sum<span class="op">;</span></span>
+<span id="cb16-13"><a aria-hidden="true" href="#cb16-13" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb16-14"><a aria-hidden="true" href="#cb16-14" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>This fragment assumes <code>blockDim.x</code> is a multiple of 32 and
+input bounds are handled by the caller. Use it to make a warp-level
+group visible in the code; the shuffle example in 6.1 makes the same
+reduction mechanics explicit.</p>
+<h2 id="tensor-cores">6.3 Tensor Cores</h2>
+<p>Tensor Cores are specialized matrix multiply-accumulate units.
+Conceptually, they compute a tile update such as
+<code>D = A × B + C</code> for supported tile shapes and data formats.
+On compute capability 12.x, the CUDA 13.5 programming guide lists Tensor
+Core input support for TF32, BF16, FP16, FP8, FP6, FP4, INT8 and INT4;
+supported modes, shapes, accumulation types and library paths still vary
+[R25].</p>
+<p>The key trade-off is <strong>throughput versus numerical
+precision</strong>. Lower-precision inputs can increase throughput and
+reduce memory traffic, but quantization changes the input values.
+Accumulating in FP32 often improves numerical behavior, but it does not
+restore information lost during input quantization. For learning,
+compare FP32 <code>cublasSgemm</code> with an appropriate
+<code>cublasGemmEx</code>/cuBLASLt path and measure both performance and
+numerical error before writing a custom Tensor Core kernel.</p>
+<h2 id="cuda-graphs">6.4 CUDA Graphs</h2>
+<p>A CUDA Graph is a directed acyclic graph of operations—kernel
+launches, copies, memsets, event dependencies and supported host
+nodes—plus dependency edges. Its lifecycle is <strong>define/capture →
+instantiate → launch</strong>. Instantiation performs setup once;
+repeated graph launches can reduce CPU work-submission overhead when the
+same sequence runs many times. Graphs do not automatically speed up the
+kernel instructions themselves [R26].</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="co">// API sequence (pseudocode-sized; NOT COMPILED here).</span></span>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="dt">cudaGraph_t</span> graph<span class="op">{};</span></span>
+<span id="cb17-3"><a aria-hidden="true" href="#cb17-3" tabindex="-1"></a><span class="dt">cudaGraphExec_t</span> graph_exec<span class="op">{};</span></span>
+<span id="cb17-4"><a aria-hidden="true" href="#cb17-4" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaStreamBeginCapture<span class="op">(</span>stream<span class="op">,</span> cudaStreamCaptureModeGlobal<span class="op">));</span></span>
+<span id="cb17-5"><a aria-hidden="true" href="#cb17-5" tabindex="-1"></a>first_kernel<span class="op">&lt;&lt;&lt;</span>grid<span class="op">,</span> block<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> stream<span class="op">&gt;&gt;&gt;(...);</span></span>
+<span id="cb17-6"><a aria-hidden="true" href="#cb17-6" tabindex="-1"></a>second_kernel<span class="op">&lt;&lt;&lt;</span>grid<span class="op">,</span> block<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> stream<span class="op">&gt;&gt;&gt;(...);</span></span>
+<span id="cb17-7"><a aria-hidden="true" href="#cb17-7" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaStreamEndCapture<span class="op">(</span>stream<span class="op">,</span> <span class="op">&amp;</span>graph<span class="op">));</span></span>
+<span id="cb17-8"><a aria-hidden="true" href="#cb17-8" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaGraphInstantiate<span class="op">(&amp;</span>graph_exec<span class="op">,</span> graph<span class="op">,</span> <span class="dv">0</span><span class="op">));</span></span>
+<span id="cb17-9"><a aria-hidden="true" href="#cb17-9" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaGraphLaunch<span class="op">(</span>graph_exec<span class="op">,</span> stream<span class="op">));</span></span>
+<span id="cb17-10"><a aria-hidden="true" href="#cb17-10" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaStreamSynchronize<span class="op">(</span>stream<span class="op">));</span></span>
+<span id="cb17-11"><a aria-hidden="true" href="#cb17-11" tabindex="-1"></a><span class="co">// Destroy graph_exec and graph after the final launch has completed.</span></span></code></pre></div>
+<p>A graph is useful when a profile shows repeated launch overhead in a
+stable operation DAG. If the computation is already one long kernel, a
+graph may provide little benefit.</p>
+<h2 id="asynchronous-copy-and-pipelines">6.5 Asynchronous copy and
+pipelines</h2>
+<p>On supported architectures, asynchronous global-to-shared copies and
+pipeline/barrier APIs let a block stage the next tile while computing on
+the current tile. The goal is to overlap data movement with arithmetic,
+not merely to replace one copy API with another. Correctness depends on
+buffer lifetime, barrier phases and which threads issue/consume data.
+Verify the exact feature against the target compute capability and CUDA
+13.5 documentation before implementing; do not copy
+architecture-specific examples onto unsupported hardware.</p>
+<h2 id="multi-gpu-basics">6.6 Multi-GPU basics</h2>
+<p>Each CUDA device has its own execution context and device-memory
+allocations. A host application selects devices, partitions work,
+allocates per-device buffers and coordinates result collection.
+Peer-to-peer access is topology-dependent: query
+<code>cudaDeviceCanAccessPeer()</code> before attempting
+<code>cudaDeviceEnablePeerAccess()</code>. PCIe layout, platform/IOMMU
+settings, driver support and GPU capability affect whether peer mappings
+are available [R27].</p>
+<p>For a single RTX 5050 laptop, treat multi-GPU as an architectural
+concept rather than a local lab target. A useful first design exercise
+is to divide a large array into two chunks, describe which GPU owns each
+chunk, identify transferred boundary/output data, and account for
+communication cost before claiming a speedup.</p>
+<p><strong>Mini-project:</strong> implement warp-level reduction or a
+repeated small-kernel pipeline using CUDA Graphs. Compare to a
+shared-memory or normal-launch baseline. Document the hardware/toolkit
+requirement.</p>
+<p><strong>Module 6 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Primary scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Warp shuffle</td>
+<td>Register exchange within a warp</td>
+</tr>
+<tr class="even">
+<td>Cooperative Groups</td>
+<td>Explicit group collectives/sync</td>
+</tr>
+<tr class="odd">
+<td>Tensor Cores</td>
+<td>Matrix multiply-accumulate</td>
+</tr>
+<tr class="even">
+<td>CUDA Graphs</td>
+<td>Replay repeated operation DAGs</td>
+</tr>
+<tr class="odd">
+<td>Multi-GPU</td>
+<td>Partition and communicate across devices</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What does a warp shuffle exchange?
+What does Cooperative Groups add? Why can Tensor Cores change numerical
+results? What overhead do CUDA Graphs target? Why is peer access
+topology-dependent?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 07  /  LIBRARIES / ECOSYSTEM</p><h1 id="module-7-cuda-libraries-and-ecosystem">Module 7 — CUDA libraries
+and ecosystem</h1><blockquote>
+<p><strong>Module outcome:</strong> Choose a proven CUDA library or
+compiler stack when it is a better baseline than a custom kernel.</p>
+</blockquote></section>
+
+<p>Prefer a library when it already implements the operation correctly
+and efficiently. A custom kernel should earn its complexity through a
+measured need, fusion opportunity or missing operator.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Library / tool</th>
+<th>Purpose</th>
+<th>When to explore</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thrust</td>
+<td>C++ algorithms and containers</td>
+<td><code>transform</code>, <code>reduce</code>, <code>scan</code>,
+sort</td>
+</tr>
+<tr class="even">
+<td>CUB</td>
+<td>Low-level device-wide/block/warp primitives</td>
+<td>Production reductions, scans, radix sort, histograms</td>
+</tr>
+<tr class="odd">
+<td>cuBLAS</td>
+<td>Dense linear algebra (GEMM, vector/matrix routines)</td>
+<td>Matrix multiplication baseline</td>
+</tr>
+<tr class="even">
+<td>cuDNN</td>
+<td>Deep-learning primitives</td>
+<td>Convolution, normalization and neural-network workloads</td>
+</tr>
+<tr class="odd">
+<td>Triton</td>
+<td>Python-based GPU kernel language/compiler</td>
+<td>Research/ML custom kernels with compiler-managed tiling</td>
+</tr>
+<tr class="even">
+<td>PyTorch custom operators</td>
+<td>Integrate C++/CUDA work into PyTorch</td>
+<td>Reuse a custom kernel from a model/training pipeline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Learning order:</strong> hand-write map/reduction → compare
+with Thrust/CUB → call cuBLAS for GEMM → study a small PyTorch custom
+operator → try Triton for one ML-style kernel. Check the Toolkit 13.5
+component/version table before mixing library versions [R1].</p>
+<p><strong>Mini-project:</strong> replace the manual scan/reduction
+output with CUB or Thrust; compare correctness and time. Acceptance:
+explain what the library abstracts and why the custom implementation is
+retained or removed.</p>
+<p><strong>Module 7 cheat table:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Library family</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thrust / CUB</td>
+<td>Parallel primitives: transform, reduce, scan, sort</td>
+</tr>
+<tr class="even">
+<td>cuBLAS / cuDNN</td>
+<td>Linear algebra and deep-learning primitives</td>
+</tr>
+<tr class="odd">
+<td>Triton / PyTorch extension</td>
+<td>Custom GPU kernels and model integration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What does CUB provide? Why
+benchmark against cuBLAS? What is the role of cuDNN? What is a custom
+PyTorch operator? What trade-off does Triton make?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 08  /  GRAPHICS INTEROPERABILITY</p><h1 id="module-8-graphics-bridge-opengl-vulkan-and-cuda">Module 8 —
+Graphics bridge: OpenGL, Vulkan and CUDA</h1><blockquote>
+<p><strong>Module outcome:</strong> Map CUDA execution concepts to
+OpenGL/Vulkan compute and manage CUDA–OpenGL resource ownership
+safely.</p>
+</blockquote></section>
+
+<p>CUDA and compute shaders both execute many work items over GPU data,
+but their APIs, execution models and resource/synchronization rules
+differ.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>CUDA</th>
+<th>OpenGL compute shader / Vulkan compute</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kernel launch <code>&lt;&lt;&lt;grid, block&gt;&gt;&gt;</code></td>
+<td><code>glDispatchCompute</code> / Vulkan dispatch</td>
+</tr>
+<tr class="even">
+<td>Thread indices <code>blockIdx</code>, <code>threadIdx</code></td>
+<td><code>gl_GlobalInvocationID</code> /
+<code>gl_LocalInvocationID</code></td>
+</tr>
+<tr class="odd">
+<td><code>__global__</code> kernel</td>
+<td>GLSL/SPIR-V compute entry point</td>
+</tr>
+<tr class="even">
+<td>Global/device memory pointers</td>
+<td>SSBOs, storage images, Vulkan buffers/images</td>
+</tr>
+<tr class="odd">
+<td><code>__shared__</code></td>
+<td><code>shared</code> workgroup memory / workgroup variables</td>
+</tr>
+<tr class="even">
+<td><code>__syncthreads()</code> (block scope)</td>
+<td><code>barrier()</code> / workgroup synchronization with API-specific
+memory barriers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-minimal-compute-shader-mental-model">A minimal compute-shader
+mental model</h3>
+<p>This GLSL fragment performs the same per-pixel inversion as Module 1.
+It is included to compare invocation indexing and resource access; the
+PDF build does not compile or execute GLSL.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode glsl"><code class="sourceCode glsl"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a><span class="co">// NOT EXECUTED: illustrative OpenGL GLSL 4.60 compute shader.</span></span>
+<span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span>local_size_x <span class="op">=</span> <span class="dv">16</span><span class="op">,</span> local_size_y <span class="op">=</span> <span class="dv">16</span><span class="op">)</span> <span class="dt">in</span><span class="op">;</span></span>
+<span id="cb18-3"><a aria-hidden="true" href="#cb18-3" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span>rgba8<span class="op">,</span> <span class="dt">binding</span> <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="dt">readonly</span> <span class="kw">uniform</span> <span class="dt">image2D</span> sourceImage<span class="op">;</span></span>
+<span id="cb18-4"><a aria-hidden="true" href="#cb18-4" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span>rgba8<span class="op">,</span> <span class="dt">binding</span> <span class="op">=</span> <span class="dv">1</span><span class="op">)</span> <span class="dt">writeonly</span> <span class="kw">uniform</span> <span class="dt">image2D</span> targetImage<span class="op">;</span></span>
+<span id="cb18-5"><a aria-hidden="true" href="#cb18-5" tabindex="-1"></a></span>
+<span id="cb18-6"><a aria-hidden="true" href="#cb18-6" tabindex="-1"></a><span class="dt">void</span> <span class="fu">main</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb18-7"><a aria-hidden="true" href="#cb18-7" tabindex="-1"></a>    <span class="dt">ivec2</span> p <span class="op">=</span> <span class="dt">ivec2</span><span class="op">(</span><span class="bu">gl_GlobalInvocationID</span><span class="op">.</span><span class="fu">xy</span><span class="op">);</span></span>
+<span id="cb18-8"><a aria-hidden="true" href="#cb18-8" tabindex="-1"></a>    <span class="dt">ivec2</span> size <span class="op">=</span> <span class="bu">imageSize</span><span class="op">(</span>sourceImage<span class="op">);</span></span>
+<span id="cb18-9"><a aria-hidden="true" href="#cb18-9" tabindex="-1"></a>    <span class="kw">if</span> <span class="op">(</span>p<span class="op">.</span><span class="fu">x</span> <span class="op">&gt;=</span> size<span class="op">.</span><span class="fu">x</span> <span class="op">||</span> p<span class="op">.</span><span class="fu">y</span> <span class="op">&gt;=</span> size<span class="op">.</span><span class="fu">y</span><span class="op">)</span> <span class="kw">return</span><span class="op">;</span></span>
+<span id="cb18-10"><a aria-hidden="true" href="#cb18-10" tabindex="-1"></a>    <span class="dt">vec4</span> src <span class="op">=</span> <span class="bu">imageLoad</span><span class="op">(</span>sourceImage<span class="op">,</span> p<span class="op">);</span></span>
+<span id="cb18-11"><a aria-hidden="true" href="#cb18-11" tabindex="-1"></a>    <span class="bu">imageStore</span><span class="op">(</span>targetImage<span class="op">,</span> p<span class="op">,</span> <span class="dt">vec4</span><span class="op">(</span><span class="dt">vec3</span><span class="op">(</span><span class="fl">1.0</span><span class="op">)</span> <span class="op">-</span> src<span class="op">.</span><span class="fu">rgb</span><span class="op">,</span> src<span class="op">.</span><span class="fu">a</span><span class="op">));</span></span>
+<span id="cb18-12"><a aria-hidden="true" href="#cb18-12" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The application dispatches
+<code>ceil(width/16) × ceil(height/16)</code> workgroups. Before another
+OpenGL command reads the written image, issue the appropriate
+<code>glMemoryBarrier</code> bit for the next consumer (for example,
+image access or texture fetch); a workgroup <code>barrier()</code> is
+not a global dispatch barrier [R20, R21]. Vulkan uses a similar
+workgroup/invocation model, but explicit command-buffer and pipeline
+memory dependencies are described by Vulkan’s synchronization model
+[R22].</p>
+<h3 id="cudaopengl-interoperability-flow">CUDA–OpenGL interoperability
+flow</h3>
+<ol type="1">
+<li>Create an OpenGL buffer/texture while the intended GL context is
+current.</li>
+<li>Register it once with <code>cudaGraphicsGLRegisterBuffer</code> or
+<code>cudaGraphicsGLRegisterImage</code>.</li>
+<li>Map the resource before CUDA access.</li>
+<li>Retrieve the mapped device pointer or CUDA array.</li>
+<li>Launch a CUDA kernel over it.</li>
+<li>Unmap before OpenGL uses it again.</li>
+<li>Unregister/delete when the resource lifetime ends.</li>
+</ol>
+<p>NVIDIA documents registration, mapping, kernel access and unmapping
+as the required lifecycle; accessing a resource from OpenGL while it is
+mapped to CUDA produces undefined results [R13].</p>
+<h3 id="portability-map-cuda-concepts-beyond-nvidia">Portability map:
+CUDA concepts beyond NVIDIA</h3>
+<p>The programming ideas transfer, but APIs and synchronization
+contracts are not drop-in compatible.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>CUDA / HIP</th>
+<th>OpenCL / SYCL / GLSL compute</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kernel entry</td>
+<td>CUDA <code>__global__</code>; HIP uses a closely related C++
+model</td>
+<td>OpenCL <code>__kernel</code>; SYCL <code>parallel_for</code> lambda;
+GLSL compute <code>main()</code> / SPIR-V entry</td>
+</tr>
+<tr class="even">
+<td>Execution group</td>
+<td>Grid → block → thread</td>
+<td>ND-range → work-group → work-item; GL dispatch → workgroup →
+invocation</td>
+</tr>
+<tr class="odd">
+<td>Thread coordinate</td>
+<td><code>threadIdx</code>, <code>blockIdx</code>,
+<code>blockDim</code></td>
+<td>OpenCL <code>get_global_id</code>; SYCL <code>nd_item</code>; GLSL
+<code>gl_GlobalInvocationID</code></td>
+</tr>
+<tr class="even">
+<td>Local scratch</td>
+<td><code>__shared__</code> memory</td>
+<td>OpenCL <code>__local</code>; SYCL <code>local_accessor</code>; GLSL
+<code>shared</code> storage</td>
+</tr>
+<tr class="odd">
+<td>Group barrier</td>
+<td><code>__syncthreads()</code></td>
+<td>OpenCL <code>barrier</code>; SYCL <code>group_barrier</code>; GLSL
+<code>barrier()</code> plus required API memory barriers</td>
+</tr>
+<tr class="even">
+<td>Device memory</td>
+<td><code>cudaMalloc</code> / <code>hipMalloc</code></td>
+<td>OpenCL <code>cl_mem</code>; SYCL USM or buffers/accessors; graphics
+API buffer/image resources</td>
+</tr>
+<tr class="odd">
+<td>Profiling</td>
+<td>Nsight Systems / Nsight Compute</td>
+<td>ROCm tools or backend/vendor-specific profilers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Transferable mental model:</strong> work decomposition,
+coalesced access, local data reuse, reduction trees and resource limits
+remain useful. <strong>Non-transferable details:</strong>
+warp/wavefront/sub-group width, memory hierarchy capacities, subgroup
+operations, compiler flags, synchronization scopes and supported matrix
+hardware must be re-checked for each target. HIP is intentionally
+CUDA-like; OpenCL exposes work-items/work-groups and address spaces;
+SYCL expresses portable C++ parallelism with an ND-range and backend
+abstraction; OpenGL/Vulkan use graphics API resource and synchronization
+models [R17, R20–R22, R24, R25].</p>
+<p><strong>Mini-project:</strong> update a particle/VBO buffer using
+CUDA, unmap it, then render with OpenGL. Keep GL and CUDA access phases
+explicitly ordered. This connects directly to a raylib/OpenGL graphics
+workflow.</p>
+<p><strong>Module 8 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Interop call / action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Register</td>
+<td><code>cudaGraphicsGLRegisterBuffer</code></td>
+</tr>
+<tr class="even">
+<td>Map</td>
+<td><code>cudaGraphicsMapResources</code></td>
+</tr>
+<tr class="odd">
+<td>Get pointer</td>
+<td><code>cudaGraphicsResourceGetMappedPointer</code></td>
+</tr>
+<tr class="even">
+<td>Compute</td>
+<td>Launch CUDA kernel</td>
+</tr>
+<tr class="odd">
+<td>Release to GL</td>
+<td><code>cudaGraphicsUnmapResources</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What is a workgroup? What is the
+CUDA equivalent of an invocation ID? Why must an interop buffer be
+mapped? Why unmap before rendering? What synchronization
+responsibilities remain with the application?</p>
+
+<section class="module-opener"><p class="chapter-kicker">CUDA FIELD GUIDE  /  MODULE 09  /  CAPSTONE / PORTFOLIO</p><h1 id="module-9-capstone-and-portfolio-delivery">Module 9 — Capstone
+and portfolio delivery</h1><blockquote>
+<p><strong>Module outcome:</strong> Deliver a reproducible GPU project
+with correctness evidence, profiler-backed results, and a clear
+technical README.</p>
+</blockquote></section>
+
+<p>Choose one capstone. Start with the smallest version that produces a
+correct, measurable result.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>First milestone</th>
+<th>Advanced milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CUDA image-processing engine</td>
+<td>RGB invert + grayscale + Sobel</td>
+<td>Tiled blur, histogram, streams, OpenGL viewer</td>
+</tr>
+<tr class="even">
+<td>N-body simulation</td>
+<td>Naive all-pairs force kernel</td>
+<td>Tiling, force accumulation, CPU/GPU comparison, visualization</td>
+</tr>
+<tr class="odd">
+<td>CUDA ray-tracing component</td>
+<td>Ray–sphere intersection kernel</td>
+<td>BVH traversal, material shading, graphics interop</td>
+</tr>
+<tr class="even">
+<td>Game of Life</td>
+<td>One-cell-per-thread update</td>
+<td>Shared-memory tile with halo, render via OpenGL</td>
+</tr>
+<tr class="odd">
+<td>Tiny NN inference</td>
+<td>Dense layer / activation</td>
+<td>Fused layers, reduction, cuBLAS comparison</td>
+</tr>
+<tr class="even">
+<td>Mandelbrot</td>
+<td>One pixel per thread</td>
+<td>Divergence-aware mapping and image output</td>
+</tr>
+</tbody>
+</table>
+<h3 id="required-repository-structure">Required repository
+structure</h3>
+<pre class="text"><code>cuda-capstone/
+├── CMakeLists.txt
+├── README.md
+├── src/
+│   ├── cpu_reference.cpp
+│   ├── kernels.cu
+│   └── main.cpp
+├── include/
+├── tests/
+├── benchmarks/
+│   ├── results.csv
+│   └── plots/
+└── docs/
+    ├── design.md
+    └── profiling.md</code></pre>
+<h3 id="acceptance-criteria">Acceptance criteria</h3>
+<ul>
+<li>Correct CPU reference and GPU result comparison, with a documented
+numerical tolerance.</li>
+<li>Bounds-safe kernels and explicit synchronization where
+required.</li>
+<li>Error checks on CUDA Runtime API calls and kernel launches.</li>
+<li><code>compute-sanitizer</code> run with appropriate tools; no
+unexplained memory/synchronization hazards.</li>
+<li>CPU compute-only, GPU kernel-only and GPU end-to-end timings
+separated.</li>
+<li>Multiple problem sizes and repeated measurements; report median and
+environment metadata.</li>
+<li>A profiler-backed optimization narrative: bottleneck → change → new
+measurement → decision.</li>
+<li>README includes architecture, build/run steps, correctness tests,
+benchmark table, limitations and diagrams.</li>
+</ul>
+<p><strong>Mini-project:</strong> select the CUDA image-processing
+engine as the default path if you want to connect GPU programming to
+your graphics work. Acceptance starts with a working Sobel filter and
+CPU comparison; advanced features are optional milestones, not
+prerequisites.</p>
+<p><strong>Module 9 cheat table:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Evidence</th>
+<th>Required record</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctness</td>
+<td>CPU reference + tolerance</td>
+</tr>
+<tr class="even">
+<td>Performance</td>
+<td>Median timings + workload size</td>
+</tr>
+<tr class="odd">
+<td>Diagnosis</td>
+<td>Profiler capture + bottleneck</td>
+</tr>
+<tr class="even">
+<td>Reproducibility</td>
+<td>GPU, driver, toolkit, flags</td>
+</tr>
+<tr class="odd">
+<td>Portfolio</td>
+<td>README, code, plots, limitations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview checks:</strong> What makes a benchmark
+reproducible? Why compare to a CPU reference? Why record both kernel and
+end-to-end time? What should a profiler-backed claim include? What makes
+a useful CUDA portfolio README?</p>
+<hr/>
+<h1 id="debugging-errors-and-api-reference">Debugging, errors and API
+reference</h1>
+<h2 id="cuda-error-checking-pattern">CUDA error-checking pattern</h2>
+<p>A kernel launch is asynchronous. Check the launch immediately, then
+synchronize at a meaningful boundary to report execution errors:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb20-1"><a aria-hidden="true" href="#cb20-1" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaMalloc<span class="op">(&amp;</span>d_data<span class="op">,</span> bytes<span class="op">));</span></span>
+<span id="cb20-2"><a aria-hidden="true" href="#cb20-2" tabindex="-1"></a>kernel<span class="op">&lt;&lt;&lt;</span>grid<span class="op">,</span> block<span class="op">&gt;&gt;&gt;(</span>d_data<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb20-3"><a aria-hidden="true" href="#cb20-3" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaGetLastError<span class="op">());</span>       <span class="co">// launch/configuration error</span></span>
+<span id="cb20-4"><a aria-hidden="true" href="#cb20-4" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaDeviceSynchronize<span class="op">());</span>  <span class="co">// asynchronous execution error</span></span>
+<span id="cb20-5"><a aria-hidden="true" href="#cb20-5" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaMemcpy<span class="op">(</span>h_data<span class="op">,</span> d_data<span class="op">,</span> bytes<span class="op">,</span> cudaMemcpyDeviceToHost<span class="op">));</span></span>
+<span id="cb20-6"><a aria-hidden="true" href="#cb20-6" tabindex="-1"></a>CUDA_CHECK<span class="op">(</span>cudaFree<span class="op">(</span>d_data<span class="op">));</span></span></code></pre></div>
+<p>The project examples define <code>CUDA_CHECK</code> in
+<code>examples/cuda_check.cuh</code>; it prints the file/line and
+<code>cudaGetErrorString</code> before exiting. Check every Runtime API
+return code. A launch can be accepted by the host and fail later during
+device execution.</p>
+<h2 id="debugging-and-correctness-tools">Debugging and correctness
+tools</h2>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a aria-hidden="true" href="#cb21-1" tabindex="-1"></a><span class="co"># Precise out-of-bounds/misaligned memory checks and device leak checks</span></span>
+<span id="cb21-2"><a aria-hidden="true" href="#cb21-2" tabindex="-1"></a><span class="ex">compute-sanitizer</span> <span class="at">--tool</span> memcheck <span class="at">--leak-check</span> full ./matmul_tiled</span>
+<span id="cb21-3"><a aria-hidden="true" href="#cb21-3" tabindex="-1"></a></span>
+<span id="cb21-4"><a aria-hidden="true" href="#cb21-4" tabindex="-1"></a><span class="co"># Shared-memory access hazards</span></span>
+<span id="cb21-5"><a aria-hidden="true" href="#cb21-5" tabindex="-1"></a><span class="ex">compute-sanitizer</span> <span class="at">--tool</span> racecheck ./transpose</span>
+<span id="cb21-6"><a aria-hidden="true" href="#cb21-6" tabindex="-1"></a></span>
+<span id="cb21-7"><a aria-hidden="true" href="#cb21-7" tabindex="-1"></a><span class="co"># Invalid synchronization usage</span></span>
+<span id="cb21-8"><a aria-hidden="true" href="#cb21-8" tabindex="-1"></a><span class="ex">compute-sanitizer</span> <span class="at">--tool</span> synccheck ./matmul_tiled</span>
+<span id="cb21-9"><a aria-hidden="true" href="#cb21-9" tabindex="-1"></a></span>
+<span id="cb21-10"><a aria-hidden="true" href="#cb21-10" tabindex="-1"></a><span class="co"># Interactive device debugging</span></span>
+<span id="cb21-11"><a aria-hidden="true" href="#cb21-11" tabindex="-1"></a><span class="ex">cuda-gdb</span> ./matmul_tiled</span></code></pre></div>
+<p>Compute Sanitizer includes <strong>memcheck</strong>,
+<strong>racecheck</strong>, <strong>initcheck</strong> and
+<strong>synccheck</strong>. Memcheck checks memory access errors;
+racecheck focuses on shared-memory access hazards; initcheck reports
+uninitialized global-memory accesses; synccheck checks synchronization
+misuse [R14]. Use memcheck first, then racecheck/synccheck for
+shared-memory kernels.</p>
+<h2 id="memoryresource-hygiene">Memory/resource hygiene</h2>
+<ul>
+<li>Pair every <code>cudaMalloc</code> with <code>cudaFree</code> on
+every normal path.</li>
+<li>Pair <code>cudaHostAlloc</code> with <code>cudaFreeHost</code>.</li>
+<li>Destroy events and streams after their work completes.</li>
+<li>Do not free/reuse a buffer while a queued asynchronous operation
+still uses it.</li>
+<li>Check sizes before multiplying dimensions; use <code>size_t</code>
+for byte counts.</li>
+<li>Validate dimensions and pointer arguments before launch.</li>
+<li>Keep host reference implementations for correctness.</li>
+<li>Use RAII wrappers in larger C++ projects so resources are released
+during exceptions/early returns.</li>
+</ul>
+<h2 id="cuda-api-syntax-cheat-sheet">CUDA API / syntax cheat sheet</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>API / syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>__global__</code></td>
+<td>Define a kernel entry point</td>
+</tr>
+<tr class="even">
+<td><code>__device__</code></td>
+<td>Define a device-callable function/variable</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;&lt;&lt;grid, block&gt;&gt;&gt;</code></td>
+<td>Launch a kernel</td>
+</tr>
+<tr class="even">
+<td><code>threadIdx</code>, <code>blockIdx</code></td>
+<td>Identify the current thread and block</td>
+</tr>
+<tr class="odd">
+<td><code>blockDim</code>, <code>gridDim</code></td>
+<td>Get launch dimensions</td>
+</tr>
+<tr class="even">
+<td><code>cudaMalloc</code> / <code>cudaFree</code></td>
+<td>Allocate/free device memory</td>
+</tr>
+<tr class="odd">
+<td><code>cudaMemcpy</code></td>
+<td>Synchronous copy with a direction flag</td>
+</tr>
+<tr class="even">
+<td><code>cudaMemcpyAsync</code></td>
+<td>Stream-ordered asynchronous copy; pinned host memory for actual
+overlap</td>
+</tr>
+<tr class="odd">
+<td><code>__shared__</code></td>
+<td>Declare block-shared memory</td>
+</tr>
+<tr class="even">
+<td><code>__syncthreads()</code></td>
+<td>Synchronize threads within one block</td>
+</tr>
+<tr class="odd">
+<td><code>atomicAdd</code></td>
+<td>Atomic addition to one memory location</td>
+</tr>
+<tr class="even">
+<td><code>cudaGetLastError</code></td>
+<td>Read/clear the last launch error state</td>
+</tr>
+<tr class="odd">
+<td><code>cudaDeviceSynchronize</code></td>
+<td>Wait for preceding work on the device</td>
+</tr>
+<tr class="even">
+<td><code>cudaEventRecord</code></td>
+<td>Insert a timing/dependency event in a stream</td>
+</tr>
+<tr class="odd">
+<td><code>cudaEventElapsedTime</code></td>
+<td>Measure time between recorded events</td>
+</tr>
+<tr class="even">
+<td><code>cudaStreamCreate</code></td>
+<td>Create a stream</td>
+</tr>
+<tr class="odd">
+<td><code>cudaMallocManaged</code></td>
+<td>Allocate managed/unified memory</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mistake</th>
+<th>Why it fails</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No bounds check</td>
+<td>Tail block accesses beyond N</td>
+<td>Guard all indexed loads/stores</td>
+</tr>
+<tr class="even">
+<td><code>cudaDeviceSynchronize</code> omitted in validation</td>
+<td>Host reads result before kernel finishes</td>
+<td>Synchronize or wait for a relevant event before host use</td>
+</tr>
+<tr class="odd">
+<td>Assumes blocks run in order</td>
+<td>Block scheduling order is unspecified</td>
+<td>Use separate kernel launches or supported cooperation for global
+dependencies</td>
+</tr>
+<tr class="even">
+<td>Barrier inside divergent branch</td>
+<td>Some threads may never reach the barrier</td>
+<td>Structure control flow so all block threads reach required
+barriers</td>
+</tr>
+<tr class="odd">
+<td>Shared memory read before write</td>
+<td>Uninitialized/racing tile values</td>
+<td>Initialize, synchronize, then consume</td>
+</tr>
+<tr class="even">
+<td>Strided warp loads</td>
+<td>Inefficient memory transactions</td>
+<td>Map adjacent lanes to adjacent elements where possible</td>
+</tr>
+<tr class="odd">
+<td>Atomic hot spot</td>
+<td>Serialization under contention</td>
+<td>Privatize or aggregate updates, then merge</td>
+</tr>
+<tr class="even">
+<td>Measures host launch only</td>
+<td>CUDA work is asynchronous</td>
+<td>Use events and synchronization</td>
+</tr>
+<tr class="odd">
+<td>Optimizes occupancy blindly</td>
+<td>More active warps do not guarantee more useful work</td>
+<td>Measure the limiting resource and kernel duration</td>
+</tr>
+<tr class="even">
+<td>Assumes local memory is fast</td>
+<td>It is a thread-private address space, often backed by device
+memory</td>
+<td>Inspect spills/register use and redesign if needed</td>
+</tr>
+<tr class="odd">
+<td>Claims speedup from one run</td>
+<td>Clock, cache, launch and transfer noise</td>
+<td>Warm up, repeat, report median and workload details</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solved-so-far-next-up">Solved so far / next up</h2>
+<p><strong>Starting point recorded:</strong> vector addition has already
+been completed before this guide. The guide provides the refresher,
+correctness and benchmarking standard, then moves into image indexing,
+memory, reduction, scan and GEMM. No new CUDA module is marked completed
+by this PDF; run the examples and update your own progress log as you
+verify them.</p>
+<p><strong>Suggested next practical sequence:</strong>
+<code>00_device_info</code> → <code>00_hello_kernel</code> →
+<code>01_vector_add</code> → <code>02_image_invert</code> →
+<code>03_transpose_tiled</code> → <code>04_reduce_sum</code> →
+<code>05_block_scan</code> → <code>06_histogram</code> → naive/tiled
+GEMM → streams and profiling.</p>
+<hr/>
+<h2 id="changelog">Changelog</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0 · 20 Dec 2026</td>
+<td>Initial CUDA pilot based on the uploaded GPU Programming prompt; ten
+modules, twelve CUDA examples, CMake project, CPU reference checks and
+official references.</td>
+</tr>
+<tr class="even">
+<td>1.1 · 21 Dec 2026</td>
+<td>Added launch/occupancy teaching, register blocking, GLSL
+compute-shader comparison and Arch package guidance.</td>
+</tr>
+<tr class="odd">
+<td>1.2 · 21 Dec 2026</td>
+<td>Applied the <code>create_pdf.zip</code> educational-PDF workflow:
+item-level coverage, warm editorial layout, page archetypes, six
+diagram/caption audit, guided reading map, cross-API portability table,
+expanded module outcomes and page-by-page QA.</td>
+</tr>
+<tr class="even">
+<td>1.3 · 21 Dec 2026</td>
+<td>Added explicit 3D indexing, extended portability mapping to OpenCL
+and SYCL, clarified softmax reduction scope and GEMM speedup
+expectations, and expanded CPU checks to match full deterministic
+example workloads.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification-status-and-limitations">Verification status and
+limitations</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CPU reference calculations</td>
+<td>Executed with Python 3.13.5; all assertions passed, including full
+deterministic workload dimensions, transpose bijection, reduction (-2),
+scan (766), 256-bin histogram (4096/bin), stencil (sum 1,799,985), both
+GEMM reference shapes, stream scaling and 3D flattening.</td>
+</tr>
+<tr class="even">
+<td>CUDA <code>.cu</code> files</td>
+<td><strong>NOT COMPILED / NOT EXECUTED</strong> here:
+<code>nvcc</code>, NVIDIA driver utilities and a visible GPU are absent
+from the PDF build environment.</td>
+</tr>
+<tr class="odd">
+<td>GPU timings / speedups</td>
+<td>No measurements claimed. Capture them on the RTX 5050 host.</td>
+</tr>
+<tr class="even">
+<td>Target compatibility</td>
+<td><code>sm_120</code> follows NVIDIA’s current compute-capability
+table for GeForce RTX 5050 [R2]; re-check with installed
+<code>nvcc --list-gpu-code</code>.</td>
+</tr>
+<tr class="odd">
+<td>Toolkit baseline</td>
+<td>CUDA Toolkit 13.5, aligned with the last reported
+<code>nvcc 13.5.79</code>; verify exact local patch level before
+compiling [R1].</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-to-read-next-guided-resource-map">What to read next (guided
+resource map)</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Read for</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NVIDIA CUDA C++ Programming Guide 13.5 [R3]</td>
+<td>Execution model, memory model, synchronization, runtime
+semantics</td>
+<td>Treat it as the normative reference when a CUDA behavior or API
+detail is uncertain.</td>
+</tr>
+<tr class="even">
+<td>NVIDIA’s introductory CUDA technical training courses [R29]</td>
+<td>Guided lectures and exercises, especially the CUDA programming
+model, API and memory model</td>
+<td>Use after Modules 0–2; attempt the exercise before reading the
+solution.</td>
+</tr>
+<tr class="odd">
+<td>NVIDIA CUDA C++ Best Practices Guide [R5]</td>
+<td>Coalescing, occupancy, memory reuse, measurement discipline</td>
+<td>Read after Modules 2, 4 and 5; compare every optimization suggestion
+against profiler evidence.</td>
+</tr>
+<tr class="even">
+<td>Kirk and Hwu, <em>Programming Massively Parallel
+Processors</em></td>
+<td>Parallel decomposition, SIMT reasoning, reductions, scans, memory
+optimizations</td>
+<td>Use it to strengthen the algorithmic and architectural model; work
+through the examples, not only the summaries.</td>
+</tr>
+<tr class="odd">
+<td>Nsight Systems and Nsight Compute documentation [R9, R10, R12]</td>
+<td>Timeline diagnosis and kernel-level metrics</td>
+<td>Start with Systems for the application timeline, then use Compute on
+the kernel that dominates.</td>
+</tr>
+<tr class="even">
+<td>Simon Boehm, CUDA matrix-multiplication optimization [recommended
+resource below]</td>
+<td>Tiled GEMM, register blocking, profiling-driven iteration</td>
+<td>Read alongside Module 4; reproduce the baseline before attempting
+the advanced kernel.</td>
+</tr>
+<tr class="odd">
+<td>GPU MODE [recommended resource below]</td>
+<td>Kernel challenges and performance comparisons</td>
+<td>Use as optional practice after your correctness-first implementation
+works.</td>
+</tr>
+<tr class="even">
+<td>ROCm/HIP documentation [recommended resource below]</td>
+<td>Porting CUDA-like concepts to AMD GPUs</td>
+<td>Compare concepts and APIs; do not assume equal performance or
+identical hardware limits.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<p><strong>Primary NVIDIA documentation</strong></p>
+<ul>
+<li>[R1] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-toolkit-release-notes/index.html">CUDA
+Toolkit 13.5 Release Notes</a>.</li>
+<li>[R2] NVIDIA Developer, <a href="https://developer.nvidia.com/cuda/gpus">CUDA GPU Compute
+Capability</a> — lists GeForce RTX 5050 as compute capability 12.0.</li>
+<li>[R3] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/index.html">CUDA
+C++ Programming Guide 13.5</a> — introduction, CUDA C++ and NVCC.</li>
+<li>[R4] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/01-introduction/programming-model.html">CUDA
+C++ Programming Guide 13.5 — Programming Model</a> and <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/02-basics/writing-cuda-kernels.html">Writing
+SIMT Kernels</a>.</li>
+<li>[R5] NVIDIA, <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA
+C++ Best Practices Guide 13.5</a> — memory spaces and performance.</li>
+<li>[R6] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/02-basics/asynchronous-execution.html">CUDA
+C++ Programming Guide 13.5 — Asynchronous Execution</a>.</li>
+<li>[R7] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/02-basics/unified-and-system-memory.html">CUDA
+C++ Programming Guide 13.5 — Unified and System Memory</a>.</li>
+<li>[R8] NVIDIA, <a href="https://docs.nvidia.com/cuda/cub/index.html">CUB documentation</a>
+and <a href="https://nvidia.github.io/cccl/thrust/">Thrust
+documentation</a>.</li>
+<li>[R9] NVIDIA Nsight Compute, <a href="https://docs.nvidia.com/nsight-compute/ComputeTriage/">Compute
+Triage Guide</a>.</li>
+<li>[R10] NVIDIA Nsight Compute, <a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html">Profiling
+Guide — Roofline Charts</a>.</li>
+<li>[R11] NVIDIA, <a href="https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EVENT.html">CUDA
+Runtime API — Event Management</a>.</li>
+<li>[R12] NVIDIA, <a href="https://docs.nvidia.com/nsight-systems/UserGuide/">Nsight Systems
+User Guide — CUDA Trace</a>.</li>
+<li>[R13] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/04-special-topics/graphics-interop.html">CUDA
+C++ Programming Guide 13.5 — Graphics Interoperability</a>.</li>
+<li>[R14] NVIDIA, <a href="https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/">Compute
+Sanitizer User Guide</a>.</li>
+<li>[R15] NVIDIA, <a href="https://developer.nvidia.com/cuda-toolkit-archive">CUDA 13.5
+Toolkit Archive</a>.</li>
+<li>[R16] Arch Linux Package Database, <a href="https://archlinux.org/packages/extra/x86_64/cuda/">cuda
+(Extra)</a> — package version and installation metadata checked 21
+December 2026.</li>
+<li>[R17] ArchWiki, <a href="https://wiki.archlinux.org/title/CUDA">CUDA</a> — toolkit path,
+driver/runtime components and development setup.</li>
+<li>[R18] Arch Linux Package Database, <a href="https://archlinux.org/packages/extra/x86_64/nsight-compute/">nsight-compute
+(Extra)</a>.</li>
+<li>[R19] Arch Linux Package Database, <a href="https://archlinux.org/packages/extra/x86_64/nsight-systems/">nsight-systems
+(Extra)</a>.</li>
+<li>[R20] Khronos Group, <a href="https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf">OpenGL
+4.6 Core Specification — Compute Shaders</a> — workgroups, invocations
+and dispatch semantics.</li>
+<li>[R21] Khronos Group, <a href="https://registry.khronos.org/OpenGL/specs/GLSLangSpec.4.60.pdf">OpenGL
+Shading Language 4.60 Specification</a> — compute-shader built-in
+variables and invocation IDs.</li>
+<li>[R22] Khronos Group, <a href="https://docs.vulkan.org/guide/latest/compute_shaders.html">Vulkan
+Documentation — Compute Shaders</a> — dispatch, workgroups and
+invocation terminology.</li>
+<li>[R23] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/05-appendices/device-callable-apis.html">CUDA
+C++ Programming Guide 13.5 — Warp Shuffle Functions</a> — shuffle
+intrinsics and participating-lane semantics.</li>
+<li>[R24] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/04-special-topics/cooperative-groups.html">CUDA
+C++ Programming Guide 13.5 — Cooperative Groups</a> — group
+construction, synchronization and collectives.</li>
+<li>[R25] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/05-appendices/compute-capabilities.html">CUDA
+C++ Programming Guide 13.5 — Compute Capabilities</a> — Tensor Core
+input formats by compute capability.</li>
+<li>[R26] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/04-special-topics/cuda-graphs.html">CUDA
+C++ Programming Guide 13.5 — CUDA Graphs</a> — graph definition,
+instantiation, replay and stream capture.</li>
+<li>[R27] NVIDIA, <a href="https://docs.nvidia.com/cuda/archive/13.5.0/cuda-programming-guide/03-advanced/multi-gpu-systems.html">CUDA
+C++ Programming Guide 13.5 — Multi-GPU Systems</a> — device contexts and
+peer-to-peer access.</li>
+<li>[R28] AMD, <a href="https://rocm.docs.amd.com/projects/HIP/en/latest/understand/programming_model.html">HIP
+Programming Model</a> — HIP execution hierarchy and
+architecture-dependent warp/wavefront width.</li>
+<li>[R29] NVIDIA Developer, <a href="https://developer.nvidia.com/educators/existing-courses">Introductory
+CUDA Technical Training Courses</a> — course videos/materials and
+university course resources.</li>
+</ul>
+<p><strong>Recommended learning resources from the supplied
+prompt</strong></p>
+<ul>
+<li>David B. Kirk and Wen-mei W. Hwu, <em>Programming Massively Parallel
+Processors: A Hands-on Approach</em> (textbook).</li>
+<li>Simon Boehm, <a href="https://siboehm.com/articles/22/CUDA-MMM">How
+to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance</a>.</li>
+<li><a href="https://github.com/gpu-mode">GPU MODE</a> — lectures,
+reference kernels and community.</li>
+<li><a href="https://github.com/NVIDIA/cuda-samples">NVIDIA CUDA
+Samples</a>.</li>
+<li><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/">AMD ROCm
+/ HIP documentation</a> for conceptual comparison.</li>
+</ul>
+<hr/>
+<p><strong>End of CUDA pilot guide.</strong> CUDA results should be
+marked complete only after compiling/running on the local RTX 5050 and
+saving output plus profiler evidence.</p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="#fffdf8",pad="0.28",nodesep="0.34",ranksep="0.42",fontname="DejaVu Sans",label="HETEROGENEOUS CPU + GPU SYSTEM",labelloc=t,fontsize=18,fontcolor="#202522"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=14,color="#66833c",penwidth=1.4,fillcolor="#e7eddf",fontcolor="#202522",margin="0.18,0.12"];
+ edge [color="#5b665a",penwidth=1.4,arrowsize=0.75,fontname="DejaVu Sans",fontsize=12,fontcolor="#404842"];
+ host [label="HOST / CPU\nControl flow\nSerial + task-parallel work\nSystem RAM",fillcolor="#edf0e8",color="#5d7454"];
+ link [label="PCIe / interconnect\nTransfers + command submission",fillcolor="#f3ead8",color="#b88436"];
+ device [label="CUDA DEVICE / GPU\nMany SMs + global memory (VRAM)",fillcolor="#e7eddf"];
+ host -> link [dir=both,label="cudaMemcpy / API"];
+ link -> device [dir=both];
+ subgraph cluster_sm {
+   label="ONE SM (CONCEPTUAL)";
+   color="#66833c"; style="rounded,dashed"; fontname="DejaVu Sans"; fontsize=12;
+   regs [label="Registers\nper thread"];
+   sh [label="Shared memory / L1\nSM-local"];
+   units [label="Warp schedulers\n+ execution units"];
+   {rank=same; regs; sh; units;}
+   regs -> units [style=dashed,arrowhead=none];
+   sh -> units [style=dashed,arrowhead=none];
+ }
+ device -> units [style=dashed,label="one of many SMs"];
+}

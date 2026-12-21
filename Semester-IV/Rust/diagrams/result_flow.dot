@@ -1,0 +1,12 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans", label="RESULT: EXPLICIT SUCCESS OR FAILURE", labelloc=t, fontsize=17, fontcolor="#242925"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4E6DF", color="#B9533F", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#242925", margin="0.14,0.10"];
+  edge [color="#7A756D", penwidth=1.4, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9];
+  start [label="Operation\nResult<T, E>"];
+  ok [label="Ok(value)\ncontinue with T", fillcolor="#E6ECE5", color="#526F57"];
+  err [label="Err(error)\nhandle or propagate E", fillcolor="#F3E1DD", color="#9C4938"];
+  start -> ok [label="success"];
+  start -> err [label="failure"];
+  prop [label="? operator\nreturn early with compatible error", fillcolor="#EAE9E1", color="#5E6C61"];
+  err -> prop;
+}

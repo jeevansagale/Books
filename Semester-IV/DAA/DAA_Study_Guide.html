@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="OpenAI educational reference guide" name="author"/>
+<title>Design &amp; Analysis of Algorithms — BCE24PC07 | Version 2.0</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<link href="theme.css" rel="stylesheet"/>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Design and Analysis of Algorithms — BCE24PC07</h1>
+<p class="author">OpenAI educational reference guide</p>
+</header>
+<section class="cover" id="design-analysis-of-algorithms">
+<h1>Design &amp; Analysis of Algorithms</h1>
+<h2 id="exam-ready-study-and-practical-reference-guide">Exam-ready study
+and practical reference guide</h2>
+<p><strong>Course:</strong> BCE24PC07<br/>
+<strong>Programme:</strong> S.Y. B.Tech Computer Engineering<br/>
+<strong>Institution context:</strong> PCCOE · Regulation 2023 · Semester
+IV<br/>
+<strong>Syllabus basis:</strong> Supplied Semester IV syllabus summary +
+<code>1_DAA_prompt.md</code> (source transcription; original university
+PDF not supplied)<br/>
+<strong>Guide version:</strong> 2.0 · <strong>Date:</strong> 21 December
+2026<br/>
+<strong>Code standard:</strong> C++17 · <strong>Compiler
+tested:</strong> g++ 14.2.0<br/>
+<strong>Build tested:</strong> Pandoc 3.1.11.1 · WeasyPrint 68.0 ·
+PyMuPDF 1.26.7</p>
+<p><strong>Focus:</strong> mathematical analysis, algorithm design,
+correctness reasoning, practical implementation and written-exam
+preparation.</p>
+</section>
+<h1 id="how-to-use-this-guide">How to use this guide</h1>
+<p>This is a reference guide, not a replacement for practice. Read the
+idea and invariant first, trace the worked example, then run the
+matching source file. For a written answer, use the model-answer
+structure near the end: definition → method/diagram → worked example →
+complexity → conclusion.</p>
+<p>The running examples use arrays, jobs, weighted graphs, a knapsack
+and small constraint graphs. Full executable examples are in
+<code>examples/</code>; the guide contains the core logic and selected
+code fragments.</p>
+<div class="callout warning">
+<p><strong>Source limitation.</strong> The original PCCOE syllabus PDF
+was not uploaded. Coverage is mapped against the supplied transcription
+in <code>Context_1.md</code> and the full course prompt in
+<code>1_DAA_prompt.md</code>. Verify the transcription against the
+official syllabus before treating this as a formal university-issued
+document.</p>
+</div>
+<h2 id="course-and-assessment-snapshot">Course and assessment
+snapshot</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Supplied course information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Course</td>
+<td>Design &amp; Analysis of Algorithms (DAA)</td>
+</tr>
+<tr class="even">
+<td>Course code</td>
+<td>BCE24PC07</td>
+</tr>
+<tr class="odd">
+<td>Semester</td>
+<td>IV</td>
+</tr>
+<tr class="even">
+<td>Credits</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Teaching hours</td>
+<td>30 lecture hours; L=3, P=2</td>
+</tr>
+<tr class="even">
+<td>Assessment</td>
+<td>FA1 10 + FA2 10 + SA 30 + TW 50 = 100</td>
+</tr>
+<tr class="odd">
+<td>Course outcomes</td>
+<td>Analyze algorithm efficiency; apply Divide &amp; Conquer and Greedy;
+apply DP and Branch &amp; Bound; apply Backtracking</td>
+</tr>
+<tr class="even">
+<td>Prerequisites</td>
+<td>Arrays, linked lists, stacks, queues, trees, graphs and heaps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="syllabus-coverage-map">Syllabus coverage map</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 30%"/>
+<col style="width: 23%"/>
+<col style="width: 23%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unit / requirement</th>
+<th style="text-align: right;">Hours</th>
+<th>Guide section(s)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I: asymptotic notation; upper/lower bounds; best/worst/average case;
+growth classes</td>
+<td style="text-align: right;">8</td>
+<td>1–2</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>I: recurrence formulation and Master Theorem</td>
+<td style="text-align: right;">8</td>
+<td>3</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>I: P, NP, NP-Hard, NP-Complete</td>
+<td style="text-align: right;">8</td>
+<td>4</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>I self-study: substitution method</td>
+<td style="text-align: right;">—</td>
+<td>3.4</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>II: Divide &amp; Conquer principle, control abstraction and time
+analysis</td>
+<td style="text-align: right;">7</td>
+<td>5</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>II: binary search, quicksort, integer multiplication</td>
+<td style="text-align: right;">7</td>
+<td>6–8</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>II: Greedy knapsack, job sequencing, Dijkstra</td>
+<td style="text-align: right;">7</td>
+<td>9–11</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>II self-study: merge sort and MST</td>
+<td style="text-align: right;">—</td>
+<td>8, 12</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>III: DP, Bellman-Ford, Floyd-Warshall, binomial coefficients, 0/1
+knapsack</td>
+<td style="text-align: right;">8</td>
+<td>13–17</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>III: Branch &amp; Bound; FIFO, LIFO, LC; 0/1 knapsack and TSP</td>
+<td style="text-align: right;">8</td>
+<td>18–20</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>III self-study: OBST and sum of subsets using B&amp;B</td>
+<td style="text-align: right;">—</td>
+<td>17, 20</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>IV: Backtracking principle, control abstraction and time
+analysis</td>
+<td style="text-align: right;">7</td>
+<td>21</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>IV: N-Queen, graph coloring, knapsack, Hamiltonian cycle, sum of
+subsets</td>
+<td style="text-align: right;">7</td>
+<td>22–26</td>
+<td>Covered</td>
+</tr>
+<tr class="even">
+<td>IV self-study: Knight’s Tour</td>
+<td style="text-align: right;">—</td>
+<td>27</td>
+<td>Covered</td>
+</tr>
+<tr class="odd">
+<td>Lab 1: multiply two 15+ digit numbers</td>
+<td style="text-align: right;">—</td>
+<td>Lab 1</td>
+<td>Covered + executed</td>
+</tr>
+<tr class="even">
+<td>Lab 2: job sequencing with deadlines</td>
+<td style="text-align: right;">—</td>
+<td>Lab 2</td>
+<td>Covered + executed</td>
+</tr>
+<tr class="odd">
+<td>Lab 3: Dijkstra on a 15+ room dungeon; unreachable = -1</td>
+<td style="text-align: right;">—</td>
+<td>Lab 3</td>
+<td>Covered + executed</td>
+</tr>
+<tr class="even">
+<td>Lab 4: Floyd-Warshall phone-line / all-pairs problem</td>
+<td style="text-align: right;">—</td>
+<td>Lab 4</td>
+<td>Covered + executed</td>
+</tr>
+<tr class="odd">
+<td>Lab 5: Branch &amp; Bound 0/1 knapsack; compare any two
+strategies</td>
+<td style="text-align: right;">—</td>
+<td>Lab 5</td>
+<td>Covered + executed (all three)</td>
+</tr>
+<tr class="even">
+<td>Lab 6: Knight’s Tour</td>
+<td style="text-align: right;">—</td>
+<td>Lab 6</td>
+<td>Covered + executed (5×5 test)</td>
+</tr>
+<tr class="odd">
+<td>Lab 7: Hamiltonian path and cycle</td>
+<td style="text-align: right;">—</td>
+<td>Lab 7</td>
+<td>Covered + executed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contents">Contents</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Jump to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit I — Algorithm analysis</td>
+<td><a href="#unit-i">Open Unit I</a></td>
+</tr>
+<tr class="even">
+<td>Unit II — Divide &amp; Conquer and Greedy</td>
+<td><a href="#unit-ii">Open Unit II</a></td>
+</tr>
+<tr class="odd">
+<td>Unit III — Dynamic Programming and Branch &amp; Bound</td>
+<td><a href="#unit-iii">Open Unit III</a></td>
+</tr>
+<tr class="even">
+<td>Unit IV — Backtracking</td>
+<td><a href="#unit-iv">Open Unit IV</a></td>
+</tr>
+<tr class="odd">
+<td>Seven practical labs</td>
+<td><a href="#practical-workbook">Open practical workbook</a></td>
+</tr>
+<tr class="even">
+<td>Model answers and revision</td>
+<td><a href="#exam-preparation">Open exam preparation</a></td>
+</tr>
+<tr class="odd">
+<td>Verification and references</td>
+<td><a href="#verification">Open verification</a></td>
+</tr>
+</tbody>
+</table>
+<h1 id="unit-i">UNIT I — Algorithm analysis and computational
+complexity</h1>
+<h2 id="what-algorithm-analysis-measures">1. What algorithm analysis
+measures</h2>
+<p>An <strong>algorithm</strong> is a finite, unambiguous sequence of
+steps that transforms valid input into the required output. An algorithm
+analysis estimates the resources used as input size grows. The two most
+common resources are:</p>
+<ul>
+<li><strong>Time:</strong> number of primitive operations or a
+comparable machine-independent count.</li>
+<li><strong>Space:</strong> memory used, separating input storage from
+auxiliary storage when that distinction matters.</li>
+</ul>
+<p>The analysis describes a function of input size <code>n</code>; it is
+not a stopwatch measurement. Actual execution time also depends on
+hardware, compiler, implementation, memory hierarchy and input
+distribution.</p>
+<h3 id="input-size-and-cases">1.1 Input size and cases</h3>
+<p>The input-size parameter must represent the actual amount of data.
+For a graph, use <code>V</code> vertices and <code>E</code> edges; for a
+matrix, use row and column counts; for an integer, use its bit length
+rather than its numeric value when measuring bit complexity.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Best case</td>
+<td>Least work among inputs of size <code>n</code></td>
+<td>Linear search finds the key at index 0</td>
+</tr>
+<tr class="even">
+<td>Worst case</td>
+<td>Greatest work among inputs of size <code>n</code></td>
+<td>Linear search finds the key last or not at all</td>
+</tr>
+<tr class="odd">
+<td>Average case</td>
+<td>Expected work under a stated input probability model</td>
+<td>Expected comparisons for a uniformly positioned key</td>
+</tr>
+<tr class="even">
+<td>Amortized</td>
+<td>Average cost per operation over a sequence, without requiring random
+inputs</td>
+<td>Dynamic-array append over many operations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not confuse average-case and amortized analysis.</strong>
+Average-case analysis needs a distribution over inputs. Amortized
+analysis bounds a sequence of operations, even if an adversary chooses
+the sequence.</p>
+<h2 id="asymptotic-notation-bounds-and-growth">2. Asymptotic notation,
+bounds and growth</h2>
+<p>Asymptotic notation describes growth while ignoring constant factors
+and lower-order terms.</p>
+<h3 id="formal-definitions">2.1 Formal definitions</h3>
+<p>Let <code>f(n)</code> and <code>g(n)</code> be eventually
+non-negative functions.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Formal meaning</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>f(n) = O(g(n))</code></td>
+<td>There exist <code>c &gt; 0</code>, <code>n0</code> such that
+<code>0 ≤ f(n) ≤ c g(n)</code> for all <code>n ≥ n0</code></td>
+<td>Asymptotic upper bound</td>
+</tr>
+<tr class="even">
+<td><code>f(n) = Ω(g(n))</code></td>
+<td>There exist <code>c &gt; 0</code>, <code>n0</code> such that
+<code>0 ≤ c g(n) ≤ f(n)</code> for all <code>n ≥ n0</code></td>
+<td>Asymptotic lower bound</td>
+</tr>
+<tr class="odd">
+<td><code>f(n) = Θ(g(n))</code></td>
+<td>Both <code>O(g(n))</code> and <code>Ω(g(n))</code> hold</td>
+<td>Tight asymptotic bound</td>
+</tr>
+<tr class="even">
+<td><code>f(n) = o(g(n))</code></td>
+<td>For every <code>c &gt; 0</code>, eventually
+<code>f(n) &lt; c g(n)</code></td>
+<td>Strictly smaller growth</td>
+</tr>
+<tr class="odd">
+<td><code>f(n) = ω(g(n))</code></td>
+<td>For every <code>c &gt; 0</code>, eventually
+<code>f(n) &gt; c g(n)</code></td>
+<td>Strictly larger growth</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>7n² + 4n + 20 = Θ(n²)</code>. The <code>n²</code> term
+dominates as <code>n</code> grows; the constants do not change the
+growth class.</p>
+<h3 id="upper-bound-lower-bound-and-tight-bound">2.2 Upper bound, lower
+bound and tight bound</h3>
+<p>A lower bound is a statement about the minimum work any valid
+algorithm must perform under a specified computational model and problem
+formulation. An upper bound is a guarantee for one algorithm. A tight
+bound matches both asymptotically. For example, comparison sorting has a
+worst-case lower bound of <code>Ω(n log n)</code> comparisons: a
+comparison decision tree needs at least <code>n!</code> leaves for the
+<code>n!</code> possible input orders, and a binary tree of height
+<code>h</code> has at most <code>2^h</code> leaves. Thus
+<code>h ≥ log₂(n!) = Ω(n log n)</code>. Mergesort provides an
+<code>O(n log n)</code> comparison upper bound, giving a tight
+<code>Θ(n log n)</code> bound for comparison sorting in the worst
+case.</p>
+<div class="callout exam">
+<p><strong>Exam wording:</strong> <code>O(n log n)</code> is an upper
+bound; it is not automatically a tight bound. Write
+<code>Θ(n log n)</code> only when both upper and lower bounds have been
+established.</p>
+</div>
+<h3 id="common-growth-classes">2.3 Common growth classes</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Typical name</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Θ(1)</code></td>
+<td>Constant</td>
+<td>Array index access</td>
+</tr>
+<tr class="even">
+<td><code>Θ(log n)</code></td>
+<td>Logarithmic</td>
+<td>Binary search</td>
+</tr>
+<tr class="odd">
+<td><code>Θ(n)</code></td>
+<td>Linear</td>
+<td>Single array scan</td>
+</tr>
+<tr class="even">
+<td><code>Θ(n log n)</code></td>
+<td>Linearithmic</td>
+<td>Mergesort; expected quicksort</td>
+</tr>
+<tr class="odd">
+<td><code>Θ(n²)</code></td>
+<td>Quadratic</td>
+<td>Two nested full loops; worst-case simple quicksort</td>
+</tr>
+<tr class="even">
+<td><code>Θ(n³)</code></td>
+<td>Cubic</td>
+<td>Floyd-Warshall</td>
+</tr>
+<tr class="odd">
+<td><code>Θ(2ⁿ)</code></td>
+<td>Exponential</td>
+<td>Enumerating all subsets</td>
+</tr>
+<tr class="even">
+<td><code>Θ(n!)</code></td>
+<td>Factorial</td>
+<td>Enumerating all permutations</td>
+</tr>
+</tbody>
+</table>
+<p>For sufficiently large <code>n</code>, the growth order is:</p>
+<p><code>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</code>.</p>
+<h3 id="loop-analysis-patterns">2.4 Loop-analysis patterns</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code shape</th>
+<th>Count / summation</th>
+<th>Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One loop <code>i = 0..n-1</code></td>
+<td><code>n</code> iterations</td>
+<td><code>Θ(n)</code></td>
+</tr>
+<tr class="even">
+<td>Two full nested loops</td>
+<td><code>n × n</code> iterations</td>
+<td><code>Θ(n²)</code></td>
+</tr>
+<tr class="odd">
+<td>Inner loop doubles <code>j</code></td>
+<td><code>1 + 2 + 4 + ...</code> or logarithmic steps</td>
+<td><code>Θ(log n)</code> for one doubling loop</td>
+</tr>
+<tr class="even">
+<td>Outer <code>n</code> loop, inner doubling loop</td>
+<td><code>n × log n</code></td>
+<td><code>Θ(n log n)</code></td>
+</tr>
+<tr class="odd">
+<td>Triangular nested loop <code>j &lt; i</code></td>
+<td><code>Σ(i=1..n) i = n(n+1)/2</code></td>
+<td><code>Θ(n²)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;=</span> i<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a>        work<span class="op">();</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The operation count is <code>1 + 2 + ... + n = n(n+1)/2</code>, so
+the time complexity is <code>Θ(n²)</code>, not <code>Θ(n)</code>.</p>
+<h3 id="complexity-of-recursive-and-iterative-algorithms">2.5 Complexity
+of recursive and iterative algorithms</h3>
+<p>When an algorithm makes recursive calls, express the total work as a
+recurrence. When loops are nested, count the number of executions of the
+innermost operation. Do not multiply loop limits blindly if one loop
+depends on another.</p>
+<div class="callout mistake">
+<p><strong>Common mistake:</strong> Counting recursive calls but
+ignoring the non-recursive work in each call. In
+<code>T(n) = 2T(n/2) + n</code>, the <code>+n</code> work contributes at
+every recursion level.</p>
+</div>
+<h2 id="recurrences-and-the-master-theorem">3. Recurrences and the
+Master Theorem</h2>
+<p>A <strong>recurrence relation</strong> defines the running time of a
+recursive algorithm using smaller input sizes. A common
+divide-and-conquer form is:</p>
+<p><code>T(n) = a T(n/b) + f(n)</code></p>
+<p>where:</p>
+<ul>
+<li><code>a</code> = number of recursive subproblems;</li>
+<li><code>n/b</code> = size of each subproblem;</li>
+<li><code>f(n)</code> = work outside the recursive calls;</li>
+<li>base case = cost when the input becomes small enough.</li>
+</ul>
+<h3 id="recursion-tree-interpretation">3.1 Recursion-tree
+interpretation</h3>
+<p>For <code>T(n) = 2T(n/2) + n</code>, every level has total
+non-recursive work <code>n</code>. The tree has <code>log₂ n</code>
+levels before reaching size 1, followed by <code>n</code> leaves with
+constant work. The total is <code>Θ(n log n)</code>.</p>
+<figure>
+<img alt="Recursion tree for T of n equals two T of n over two plus n; each level sums to n." src="diagrams/recursion_tree.svg"/>
+<figcaption>
+Figure 1. Recursion-tree view of mergesort-style work.
+</figcaption>
+</figure>
+<h3 id="master-theorem-standard-three-case-form">3.2 Master Theorem
+(standard three-case form)</h3>
+<p>For <code>T(n) = aT(n/b) + f(n)</code>, let <code>d = log_b(a)</code>
+and compare <code>f(n)</code> with <code>n^d</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Condition</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>f(n) = O(n^(d-ε))</code> for some <code>ε &gt; 0</code></td>
+<td><code>T(n) = Θ(n^d)</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>f(n) = Θ(n^d log^k n)</code> for <code>k ≥ 0</code></td>
+<td><code>T(n) = Θ(n^d log^(k+1) n)</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>f(n) = Ω(n^(d+ε))</code> for some <code>ε &gt; 0</code>, plus
+regularity <code>a f(n/b) ≤ c f(n)</code> for a constant
+<code>c &lt; 1</code></td>
+<td><code>T(n) = Θ(f(n))</code></td>
+</tr>
+</tbody>
+</table>
+<p>The regularity condition in Case 3 matters. A larger
+<code>f(n)</code> alone is not sufficient for this theorem’s standard
+Case 3.</p>
+<h3 id="solved-master-theorem-examples">3.3 Solved Master-Theorem
+examples</h3>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recurrence</th>
+<th><code>a</code>, <code>b</code>, <code>d=log_b(a)</code></th>
+<th>Comparison</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>T(n)=2T(n/2)+1</code></td>
+<td><code>2, 2, 1</code></td>
+<td><code>1 = O(n^(1-ε))</code></td>
+<td><code>Θ(n)</code></td>
+</tr>
+<tr class="even">
+<td><code>T(n)=2T(n/2)+n</code></td>
+<td><code>2, 2, 1</code></td>
+<td><code>f(n)=Θ(n)</code></td>
+<td><code>Θ(n log n)</code></td>
+</tr>
+<tr class="odd">
+<td><code>T(n)=2T(n/2)+n²</code></td>
+<td><code>2, 2, 1</code></td>
+<td><code>n²</code> is polynomially larger; regularity holds</td>
+<td><code>Θ(n²)</code></td>
+</tr>
+<tr class="even">
+<td><code>T(n)=4T(n/2)+n</code></td>
+<td><code>4, 2, 2</code></td>
+<td><code>n</code> is polynomially smaller</td>
+<td><code>Θ(n²)</code></td>
+</tr>
+<tr class="odd">
+<td><code>T(n)=3T(n/2)+n</code></td>
+<td><code>3, 2, log₂3 ≈ 1.585</code></td>
+<td><code>n</code> is polynomially smaller</td>
+<td><code>Θ(n^1.585)</code></td>
+</tr>
+<tr class="even">
+<td><code>T(n)=T(n/2)+1</code></td>
+<td><code>1, 2, 0</code></td>
+<td><code>f(n)=Θ(1)</code></td>
+<td><code>Θ(log n)</code></td>
+</tr>
+<tr class="odd">
+<td><code>T(n)=4T(n/2)+n²</code></td>
+<td><code>4, 2, 2</code></td>
+<td><code>f(n)=Θ(n²)</code></td>
+<td><code>Θ(n² log n)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Computed recurrence checks:</strong> With
+<code>T(1)=1</code>, <code>T(n)=2T(n/2)+n</code> gives
+<code>T(16)=80</code>; <code>T(n)=T(n/2)+1</code> gives
+<code>T(16)=5</code>; <code>T(n)=3T(n/2)+n</code> gives
+<code>T(16)=211</code>. The exact values are produced by
+<code>examples/verify_reference.py</code>.</p>
+<h3 id="substitution-method-self-study">3.4 Substitution method
+(self-study)</h3>
+<p>The substitution method proves a guessed asymptotic bound, usually by
+induction.</p>
+<p><strong>Example:</strong> <code>T(n)=T(n-1)+n</code>, with
+<code>T(1)=1</code>.</p>
+<p>Expansion gives:</p>
+<p><code>T(n) = T(n-2) + (n-1) + n</code></p>
+<p><code>= T(1) + 2 + 3 + ... + n</code></p>
+<p><code>= 1 + 2 + ... + n = n(n+1)/2 = Θ(n²)</code>.</p>
+<p><strong>Induction proof of the upper bound:</strong> Assume
+<code>T(k) ≤ c k²</code> for smaller <code>k</code>. Then
+<code>T(n) ≤ c(n-1)² + n</code>. For a sufficiently large constant
+<code>c</code>, this is at most <code>c n²</code>. A corresponding
+lower-bound proof establishes <code>Ω(n²)</code>, so the result is
+<code>Θ(n²)</code>.</p>
+<p>The substitution method is more general than the Master Theorem. Use
+it when subproblem sizes are unequal, the recurrence does not fit the
+theorem, or a proof of a guessed bound is required.</p>
+<h3 id="when-the-master-theorem-does-not-apply">3.5 When the Master
+Theorem does not apply</h3>
+<p>It does not directly solve every recurrence. Examples include:</p>
+<ul>
+<li><code>T(n)=T(n-1)+n</code> (subproblem size decreases by one);</li>
+<li><code>T(n)=T(n/3)+T(2n/3)+n</code> (unequal recursive sizes);</li>
+<li>recurrences with irregular terms or non-polynomial structure outside
+the chosen theorem’s conditions.</li>
+</ul>
+<p>Use expansion, recursion trees, substitution/induction, or an
+appropriate generalized theorem. State the theorem variant and
+assumptions.</p>
+<h2 id="p-np-np-hard-and-np-complete">4. P, NP, NP-Hard and
+NP-Complete</h2>
+<p>Complexity classes in this unit are defined for <strong>decision
+problems</strong> (yes/no questions), unless explicitly stated
+otherwise.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class / term</th>
+<th>Meaning</th>
+<th>Important implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P</td>
+<td>Decision problems solvable by a deterministic algorithm in
+polynomial time</td>
+<td>Efficiently solvable in the standard theoretical model</td>
+</tr>
+<tr class="even">
+<td>NP</td>
+<td>Decision problems whose yes-instances have certificates verifiable
+in polynomial time</td>
+<td><code>P ⊆ NP</code></td>
+</tr>
+<tr class="odd">
+<td>NP-Hard</td>
+<td>Every problem in NP can be reduced to the problem in polynomial time
+(under the stated reduction)</td>
+<td>It need not itself be in NP or even be a decision problem</td>
+</tr>
+<tr class="even">
+<td>NP-Complete</td>
+<td>A problem that is both in NP and NP-Hard</td>
+<td>It is among the hardest problems in NP under polynomial-time
+reductions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="certificate-example-hamiltonian-cycle">4.1 Certificate example:
+Hamiltonian cycle</h3>
+<p><strong>Decision question:</strong> Does graph <code>G</code> contain
+a cycle that visits every vertex exactly once and returns to the
+start?</p>
+<p>A certificate is an ordered list of vertices. A verifier checks in
+polynomial time that:</p>
+<ol type="1">
+<li>every vertex appears exactly once (except the repeated start at the
+end);</li>
+<li>each consecutive pair is connected by an edge;</li>
+<li>the last vertex connects back to the first.</li>
+</ol>
+<p>This explains why Hamiltonian Cycle is in NP: a proposed cycle can be
+checked efficiently. It does not provide a polynomial-time method to
+find one.</p>
+<h3 id="polynomial-time-reductions">4.2 Polynomial-time reductions</h3>
+<p>A polynomial-time many-one reduction from <code>A</code> to
+<code>B</code>, written <code>A ≤p B</code>, transforms each instance
+<code>x</code> of <code>A</code> into an instance <code>f(x)</code> of
+<code>B</code> in polynomial time, preserving yes/no answers.</p>
+<p>To prove a new problem <code>B</code> is NP-Complete:</p>
+<ol type="1">
+<li>Show <code>B ∈ NP</code> by giving a polynomial-time verifier.</li>
+<li>Select a problem <code>A</code> already known to be
+NP-Complete.</li>
+<li>Construct a polynomial-time reduction <code>A ≤p B</code>.</li>
+<li>Prove the reduction preserves yes/no answers.</li>
+</ol>
+<p><strong>Direction matters:</strong> reduce a known hard problem
+<em>to</em> the new problem. A reduction in the opposite direction does
+not establish that the new problem is NP-Hard.</p>
+<h3 id="decision-and-optimization-versions">4.3 Decision and
+optimization versions</h3>
+<p>For TSP, the decision version asks whether a tour of total cost at
+most <code>K</code> exists. The optimization version asks for the
+minimum-cost tour. NP-Completeness statements normally apply to the
+decision version; the optimization version is described as NP-Hard.</p>
+<h3 id="p-versus-np-status">4.4 P versus NP status</h3>
+<p>The Clay Mathematics Institute lists P versus NP as
+<strong>unsolved</strong>. No proof that <code>P = NP</code> or
+<code>P ≠ NP</code> is known as of this guide’s date (20 December 2026).
+Do not write that NP means “not polynomial”; the letters stand for
+nondeterministic polynomial time, with an equivalent verifier-based
+definition.</p>
+<div class="callout exam">
+<p><strong>7–8 mark answer structure:</strong> Define P and NP → explain
+polynomial verification with a certificate → define NP-Hard and
+NP-Complete → show <code>P ⊆ NP</code> → explain reduction direction →
+give Hamiltonian Cycle or TSP as an example → state that P versus NP is
+open.</p>
+</div>
+<hr/>
+<h1 id="unit-ii">UNIT II — Divide &amp; Conquer and Greedy methods</h1>
+<h2 id="divide-conquer-paradigm">5. Divide &amp; Conquer paradigm</h2>
+<p>Divide &amp; Conquer solves a problem by splitting it into smaller
+subproblems of the same type, solving those subproblems recursively, and
+combining their results.</p>
+<h3 id="three-phases">5.1 Three phases</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Action</th>
+<th>Question to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Divide</td>
+<td>Split the input</td>
+<td>Are the parts smaller and well-defined?</td>
+</tr>
+<tr class="even">
+<td>Conquer</td>
+<td>Solve each part recursively</td>
+<td>Are the subproblems independent or reusable?</td>
+</tr>
+<tr class="odd">
+<td>Combine</td>
+<td>Merge sub-results</td>
+<td>How much work does combining require?</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>control abstraction</strong> is a generic outline:</p>
+<pre class="text"><code>D_AND_C(P):
+    if P is small:
+        return solve_directly(P)
+    split P into P1, P2, ..., Pa
+    solve each Pi recursively
+    return combine(the sub-solutions)</code></pre>
+<p>The time analysis is usually expressed as
+<code>T(n)=Σ T(ni)+g(n)</code>, where <code>g(n)</code> is
+divide/combine work. For equal subproblem sizes this often reduces to
+the Master-Theorem form.</p>
+<figure>
+<img alt="Comparison of Divide and Conquer, Greedy, Dynamic Programming, Branch and Bound, and Backtracking." src="diagrams/paradigms.svg"/>
+<figcaption>
+Figure 2. The five design paradigms in this syllabus.
+</figcaption>
+</figure>
+<h2 id="binary-search">6. Binary Search</h2>
+<p><strong>Idea:</strong> On a sorted array, compare the key with the
+middle element and discard the half that cannot contain the key. It is
+like narrowing a dictionary search by opening the middle page.</p>
+<p><strong>Why Divide &amp; Conquer fits:</strong> Each comparison
+reduces the remaining search interval to at most half its previous size.
+The problem is reduced to one smaller subproblem.</p>
+<p><strong>Precondition:</strong> The array must be sorted according to
+the same ordering used by the comparison.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="dt">int</span> binarySearch<span class="op">(</span><span class="at">const</span> vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;&amp;</span> a<span class="op">,</span> <span class="dt">int</span> key<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>    <span class="dt">int</span> low <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> high <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;(</span>a<span class="op">.</span>size<span class="op">())</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>low <span class="op">&lt;=</span> high<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>        <span class="dt">int</span> mid <span class="op">=</span> low <span class="op">+</span> <span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>mid<span class="op">]</span> <span class="op">==</span> key<span class="op">)</span> <span class="cf">return</span> mid<span class="op">;</span></span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>mid<span class="op">]</span> <span class="op">&lt;</span> key<span class="op">)</span> low <span class="op">=</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a>        <span class="cf">else</span> high <span class="op">=</span> mid <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-10"><a aria-hidden="true" href="#cb3-10" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="dry-run">Dry run</h3>
+<p>Array: <code>[2, 5, 8, 12, 16, 23, 38]</code>, key = <code>23</code>
+(0-based indices).</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Step</th>
+<th style="text-align: right;">low</th>
+<th style="text-align: right;">high</th>
+<th style="text-align: right;">mid</th>
+<th style="text-align: right;">A[mid]</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td>12 &lt; 23, set low = 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">23</td>
+<td>Found at index 5</td>
+</tr>
+</tbody>
+</table>
+<p>Recurrence: <code>T(n)=T(n/2)+Θ(1)</code>, so
+<code>T(n)=Θ(log n)</code>. Iterative auxiliary space is
+<code>Θ(1)</code>; recursive binary search uses <code>Θ(log n)</code>
+call-stack space.</p>
+<p><strong>Correctness invariant:</strong> If the key exists, it remains
+inside the inclusive interval <code>[low, high]</code>. Each iteration
+removes only values proven unable to contain the key. The loop ends with
+a valid index or an empty interval.</p>
+<div class="callout mistake">
+<p><strong>Common mistakes:</strong> Applying binary search to an
+unsorted array; using <code>mid=(low+high)/2</code> where integer
+overflow is possible; mixing inclusive and exclusive high bounds;
+forgetting the not-found return value.</p>
+</div>
+<h2 id="quick-sort">7. Quick Sort</h2>
+<p><strong>Idea:</strong> Select a pivot, partition elements into those
+not greater than the pivot and those greater than the pivot, then sort
+the two sides recursively.</p>
+<p><strong>Paradigm:</strong> Divide &amp; Conquer. The partition step
+places the pivot in its final sorted position; the two subarrays can
+then be solved independently.</p>
+<h3 id="lomuto-partition-pivot-last-element">7.1 Lomuto partition (pivot
+= last element)</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="dt">int</span> partition<span class="op">(</span>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;&amp;</span> a<span class="op">,</span> <span class="dt">int</span> low<span class="op">,</span> <span class="dt">int</span> high<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a>    <span class="dt">int</span> pivot <span class="op">=</span> a<span class="op">[</span>high<span class="op">];</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>    <span class="dt">int</span> i <span class="op">=</span> low<span class="op">;</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> low<span class="op">;</span> j <span class="op">&lt;</span> high<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>j<span class="op">]</span> <span class="op">&lt;=</span> pivot<span class="op">)</span> swap<span class="op">(</span>a<span class="op">[</span>i<span class="op">++],</span> a<span class="op">[</span>j<span class="op">]);</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a>    swap<span class="op">(</span>a<span class="op">[</span>i<span class="op">],</span> a<span class="op">[</span>high<span class="op">]);</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>    <span class="cf">return</span> i<span class="op">;</span></span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>After partitioning, every element left of the pivot is
+<code>≤ pivot</code>, and every element right of it is
+<code>&gt; pivot</code>.</p>
+<h3 id="first-partition-trace">7.2 First partition trace</h3>
+<p>Input: <code>[9, 3, 7, 1, 0, 12, 4]</code>. Pivot =
+<code>4</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Scan value</th>
+<th>Action</th>
+<th>Array after action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Keep on right side</td>
+<td><code>[9, 3, 7, 1, 0, 12, 4]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>Swap into left region</td>
+<td><code>[3, 9, 7, 1, 0, 12, 4]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Keep on right side</td>
+<td><code>[3, 9, 7, 1, 0, 12, 4]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>Swap into left region</td>
+<td><code>[3, 1, 7, 9, 0, 12, 4]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>Swap into left region</td>
+<td><code>[3, 1, 0, 9, 7, 12, 4]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Keep on right side</td>
+<td><code>[3, 1, 0, 9, 7, 12, 4]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Final</td>
+<td>Place pivot</td>
+<td><code>[3, 1, 0, 4, 7, 12, 9]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="complexity-and-correctness">7.3 Complexity and correctness</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Partition balance</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Best</td>
+<td>Two roughly equal subarrays</td>
+<td><code>Θ(n log n)</code></td>
+</tr>
+<tr class="even">
+<td>Average (under random permutation / randomized pivot model)</td>
+<td>Expected balanced splits</td>
+<td><code>Θ(n log n)</code></td>
+</tr>
+<tr class="odd">
+<td>Worst</td>
+<td>One side has <code>n-1</code> elements repeatedly</td>
+<td><code>Θ(n²)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The partition step is <code>Θ(n)</code>. The balanced recurrence is
+<code>T(n)=2T(n/2)+Θ(n)</code>. The worst recurrence is
+<code>T(n)=T(n-1)+Θ(n)</code>. Auxiliary stack space is
+<code>Θ(log n)</code> when balanced and <code>Θ(n)</code> in the worst
+recursion shape; this implementation is in-place apart from recursion
+stack.</p>
+<p><strong>Correctness argument:</strong> Partition establishes the
+pivot’s final position and the order relation across it. By induction,
+recursively sorting the two subarrays sorts each region; concatenating
+left, pivot, right gives the sorted array.</p>
+<p><strong>Exam tip:</strong> State the pivot rule used. Quicksort’s
+complexity depends on partition balance; “quicksort is always
+<code>O(n log n)</code>” is incorrect.</p>
+<h2 id="integer-multiplication-and-merge-sort">8. Integer multiplication
+and Merge Sort</h2>
+<h3 id="grade-school-multiplication">8.1 Grade-school
+multiplication</h3>
+<p>Splitting <code>x</code> and <code>y</code> into high and low halves
+gives:</p>
+<p><code>x = aB + b</code>, <code>y = cB + d</code>, where
+<code>B = 10^m</code> for decimal digits (or <code>2^m</code> for
+bits).</p>
+<p>Direct expansion computes four half-size products:</p>
+<p><code>xy = ac B² + (ad + bc)B + bd</code>.</p>
+<p>The recurrence is <code>T(n)=4T(n/2)+Θ(n)=Θ(n²)</code>.</p>
+<h3 id="karatsuba-multiplication">8.2 Karatsuba multiplication</h3>
+<p>Karatsuba reduces the four recursive products to three:</p>
+<ul>
+<li><code>z2 = ac</code></li>
+<li><code>z0 = bd</code></li>
+<li><code>z1 = (a+b)(c+d) - z2 - z0 = ad + bc</code></li>
+</ul>
+<p>Then:</p>
+<p><code>xy = z2 B² + z1 B + z0</code>.</p>
+<p>The recurrence is <code>T(n)=3T(n/2)+Θ(n)</code>. By Master Theorem,
+<code>T(n)=Θ(n^(log₂3))</code>, approximately <code>Θ(n^1.585)</code>,
+which improves on quadratic multiplication asymptotically.</p>
+<p><strong>Computed 15-digit example:</strong></p>
+<p><code>123456789012345 × 987654321098765</code></p>
+<p><code>= 121932631137021071359549253925</code>.</p>
+<p>The result is checked with C++ Boost <code>cpp_int</code> and
+independently with Python arbitrary-precision integers. The executable
+Karatsuba implementation is in
+<code>examples/01_divide_conquer.cpp</code>.</p>
+<div class="callout tip">
+<p>The recursion splits by digit count. In real implementations,
+padding, signs, unbalanced lengths and the base-case threshold must be
+handled. The teaching implementation accepts non-negative values and
+uses a one-digit base case.</p>
+</div>
+<h3 id="merge-sort-self-study">8.3 Merge Sort (self-study)</h3>
+<p>Split the array into halves, recursively sort both halves, and merge
+them into order. The recurrence is
+<code>T(n)=2T(n/2)+Θ(n)=Θ(n log n)</code> for all input arrangements.
+Standard array-based merging uses <code>Θ(n)</code> auxiliary memory.
+Merge sort is stable when equal keys are taken from the left half
+first.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quick Sort</th>
+<th>Merge Sort</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Partition around pivot</td>
+<td>Merge two sorted halves</td>
+</tr>
+<tr class="even">
+<td>Average <code>Θ(n log n)</code>, worst <code>Θ(n²)</code></td>
+<td><code>Θ(n log n)</code> worst and average</td>
+</tr>
+<tr class="odd">
+<td>Typically in-place except stack</td>
+<td>Requires <code>Θ(n)</code> auxiliary array space for arrays</td>
+</tr>
+<tr class="even">
+<td>Often fast in practice due to locality and small constants</td>
+<td>Stable by default in the usual merge implementation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="greedy-method-and-the-knapsack-problem">9. Greedy method and the
+Knapsack problem</h2>
+<p>A greedy algorithm repeatedly makes a locally best feasible choice.
+It is correct only when the problem has a <strong>greedy-choice
+property</strong> and the remaining subproblem preserves optimality. A
+locally attractive choice is not a proof.</p>
+<h3 id="fractional-knapsack">9.1 Fractional Knapsack</h3>
+<p>In fractional knapsack, an item may be divided. Sort by profit
+density <code>pᵢ/wᵢ</code> in descending order and take as much as
+possible from each item.</p>
+<p>Example: capacity = 50; items <code>(weight, profit)</code> are
+<code>(10,60)</code>, <code>(20,100)</code>, <code>(30,120)</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th style="text-align: right;">Profit / weight</th>
+<th style="text-align: right;">Amount taken</th>
+<th style="text-align: right;">Profit contributed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10 / 10</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20 / 20</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20 / 30</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>50 weight</strong></td>
+<td style="text-align: right;"><strong>240</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exchange argument:</strong> If a solution takes a
+lower-density amount while leaving a higher-density amount available,
+exchange equal weight from the lower-density item to the higher-density
+item. The total profit does not decrease. Repeating this exchange gives
+the density-descending greedy solution.</p>
+<p>Time: <code>Θ(n log n)</code> for sorting; scan: <code>Θ(n)</code>;
+auxiliary storage depends on sorting implementation.</p>
+<h3 id="why-greedy-does-not-solve-01-knapsack">9.2 Why greedy does not
+solve 0/1 knapsack</h3>
+<p>In 0/1 knapsack, each item is either taken whole or not taken. A
+local density choice can block a better combination. Example: capacity
+50; items <code>(10,60)</code>, <code>(20,100)</code>,
+<code>(30,120)</code>. Greedy density chooses items 1 and 2 for profit
+160, while the optimal 0/1 choice is items 2 and 3? Their total weight
+is 50 and profit 220. Thus the fractional strategy is not valid for 0/1
+knapsack. Use DP or Branch &amp; Bound for the exact 0/1 problem.</p>
+<h3 id="job-sequencing-with-deadlines">9.3 Job sequencing with
+deadlines</h3>
+<p>Assumptions for the standard greedy formulation: each job takes one
+time slot, each job has a deadline and profit, only one job runs per
+slot, and profit is earned only when the job finishes by its
+deadline.</p>
+<p>Strategy: sort jobs by decreasing profit. For each job, reserve the
+latest free slot not later than its deadline. Placing a selected job as
+late as possible preserves earlier slots for jobs with tighter
+deadlines.</p>
+<p><strong>Dry run:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Job</th>
+<th style="text-align: right;">Deadline</th>
+<th style="text-align: right;">Profit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td>J2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td>J3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td>J4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td>J5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table>
+<p>Sorted order: J1, J3, J4, J2, J5. The feasible schedule is slot 1 =
+J3, slot 2 = J1, slot 3 = J5. Total profit =
+<code>27 + 100 + 15 = 142</code>.</p>
+<p>With a simple slot scan, time is <code>O(n log n + nD)</code> where
+<code>D</code> is the maximum deadline. The provided implementation uses
+a disjoint-set successor structure to find the latest free slot
+efficiently after sorting; it runs in approximately
+<code>O(n log n + n α(D))</code>.</p>
+<h3 id="dijkstras-single-source-shortest-path">9.4 Dijkstra’s
+single-source shortest path</h3>
+<p>Dijkstra repeatedly finalizes the unprocessed vertex with the
+smallest tentative distance, then relaxes its outgoing edges.</p>
+<p><strong>Critical precondition:</strong> Edge weights must be
+non-negative. Negative edges invalidate the “smallest tentative distance
+is final” argument. Use Bellman-Ford when negative edges may exist.</p>
+<p>With an adjacency list and binary min-heap, a typical implementation
+takes <code>O((V+E) log V)</code> time and <code>O(V+E)</code> storage.
+With a simple matrix/array implementation, time is
+<code>O(V²)</code>.</p>
+<figure>
+<img alt="Weighted graph A through E and isolated vertex U; edge weights shown." src="diagrams/dijkstra_graph.svg"/>
+<figcaption>
+Figure 3. Small weighted graph for shortest-path reasoning; an isolated
+vertex represents an unreachable room.
+</figcaption>
+</figure>
+<p><strong>Relaxation rule:</strong> If
+<code>dist[u] + w(u,v) &lt; dist[v]</code>, update <code>dist[v]</code>
+and record <code>u</code> as its predecessor. A vertex not reachable
+from the source retains infinity; the lab output converts it to
+<code>-1</code>.</p>
+<h3 id="room-dungeon-example-lab-3">9.5 15-room dungeon example (Lab
+3)</h3>
+<p>Rooms are numbered 0 through 14. The undirected weighted corridors
+connect rooms 0–13; room 14 has no corridor. Source = room 0.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Room</th>
+<th style="text-align: right;">Shortest distance</th>
+<th style="text-align: right;">Room</th>
+<th style="text-align: right;">Shortest distance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">-1 (unreachable)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>The full adjacency-list program and tests are in
+<code>examples/02_greedy.cpp</code>.</p>
+<h2 id="minimum-spanning-tree-self-study">10. Minimum Spanning Tree
+(self-study)</h2>
+<p>A <strong>spanning tree</strong> of a connected, undirected graph
+includes every vertex, is connected, has no cycle, and contains exactly
+<code>V-1</code> edges. A <strong>minimum spanning tree (MST)</strong>
+minimizes the sum of selected edge weights. It is not a shortest-path
+tree: an MST minimizes total tree weight, while a shortest-path tree
+preserves shortest distances from one source.</p>
+<h3 id="kruskals-algorithm">10.1 Kruskal’s algorithm</h3>
+<ol type="1">
+<li>Sort edges by non-decreasing weight.</li>
+<li>Start with each vertex in its own disjoint set.</li>
+<li>Consider edges in sorted order; add an edge only when its endpoints
+belong to different components.</li>
+<li>Stop after selecting <code>V-1</code> edges.</li>
+</ol>
+<p>With a disjoint-set union structure, time is <code>O(E log E)</code>
+(sorting dominates; DSU operations are almost constant amortized).</p>
+<h3 id="prims-algorithm">10.2 Prim’s algorithm</h3>
+<p>Start from any vertex. Repeatedly add the minimum-weight edge
+connecting the current tree to a vertex outside it. A min-heap with
+adjacency lists gives <code>O(E log V)</code> for a connected sparse
+graph; an adjacency matrix implementation is <code>O(V²)</code>.</p>
+<p><strong>Cut property:</strong> A lightest edge crossing a cut that
+respects the edges already selected is safe to add to some MST. This
+property supports both Kruskal and Prim.</p>
+<hr/>
+<h1 id="unit-iii">UNIT III — Dynamic Programming and Branch &amp;
+Bound</h1>
+<h2 id="dynamic-programming-core-idea">11. Dynamic Programming: core
+idea</h2>
+<p>Dynamic Programming (DP) solves a problem by defining smaller states,
+writing a recurrence, and storing solved states so that overlapping
+subproblems are not recomputed.</p>
+<p>Two common approaches:</p>
+<ul>
+<li><strong>Memoization:</strong> top-down recursion plus a cache.</li>
+<li><strong>Tabulation:</strong> bottom-up table filling in dependency
+order.</li>
+</ul>
+<p>DP is suitable when the problem has:</p>
+<ol type="1">
+<li><strong>Optimal substructure:</strong> an optimal solution can be
+built from optimal solutions to smaller subproblems.</li>
+<li><strong>Overlapping subproblems:</strong> the same smaller states
+occur repeatedly.</li>
+</ol>
+<h3 id="dp-design-checklist">DP design checklist</h3>
+<ol type="1">
+<li>Define the state precisely (what does <code>DP[...]</code>
+mean?).</li>
+<li>Write the recurrence from the final decision.</li>
+<li>Specify base cases.</li>
+<li>Choose an order that computes dependencies before dependents.</li>
+<li>State the answer cell and reconstruct choices if required.</li>
+<li>Analyze the number of states and work per state.</li>
+</ol>
+<h2 id="bellman-ford-algorithm">12. Bellman-Ford algorithm</h2>
+<p>Bellman-Ford computes single-source shortest paths and supports
+negative edge weights. It detects a negative-weight cycle reachable from
+the source.</p>
+<p><strong>Key fact:</strong> If no reachable negative-weight cycle
+exists, a shortest path can be chosen to be simple and therefore uses at
+most <code>V-1</code> edges.</p>
+<p>Algorithm:</p>
+<ol type="1">
+<li>Initialize source distance to 0 and all other distances to
+infinity.</li>
+<li>Repeat <code>V-1</code> times: relax every edge
+<code>(u,v,w)</code>.</li>
+<li>Scan all edges once more. If an edge can still be relaxed from a
+source-reachable vertex, a reachable negative cycle exists.</li>
+</ol>
+<pre class="text"><code>BELLMAN_FORD(G, source):
+    dist[source] = 0; all other dist = infinity
+    repeat V-1 times:
+        changed = false
+        for each edge (u, v, w):
+            if dist[u] is finite and dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+                changed = true
+        if not changed: break
+    for each edge (u, v, w):
+        if dist[u] is finite and dist[u] + w &lt; dist[v]:
+            report reachable negative cycle</code></pre>
+<p>Time: <code>O(VE)</code>; distance storage: <code>O(V)</code>. An
+early-stop flag improves practical behavior but does not change the
+worst-case bound.</p>
+<p><strong>Example output</strong> (source 0, five vertices):
+<code>0, 2, 7, 4, -2</code>; no reachable negative cycle. The graph
+contains negative edges, so Dijkstra is not appropriate.</p>
+<h2 id="floyd-warshall-all-pairs-shortest-paths">13. Floyd-Warshall
+all-pairs shortest paths</h2>
+<p>Floyd-Warshall computes shortest-path distances between every ordered
+pair of vertices. It uses dynamic programming over the set of allowed
+intermediate vertices.</p>
+<p>Let <code>Dᵏ[i][j]</code> be the shortest distance from
+<code>i</code> to <code>j</code> when only vertices <code>1..k</code>
+may be internal vertices. Then:</p>
+<p><code>Dᵏ[i][j] = min(Dᵏ⁻¹[i][j], Dᵏ⁻¹[i][k] + Dᵏ⁻¹[k][j])</code>.</p>
+<p>Initialize <code>D[i][j]</code> with direct edge weights,
+<code>D[i][i]=0</code>, and infinity where no direct edge exists. For
+each intermediate vertex <code>k</code>, try every pair
+<code>(i,j)</code> and improve the path through <code>k</code>.</p>
+<p>Time <code>O(V³)</code>; space <code>O(V²)</code>. Negative edges are
+allowed, but a negative cycle makes finite shortest-path distances
+undefined for affected pairs. After the algorithm, a negative diagonal
+value <code>D[i][i] &lt; 0</code> indicates a negative cycle.</p>
+<h3 id="worked-phone-line-example">Worked phone-line example</h3>
+<p>Suppose four exchanges have direct link costs:</p>
+<table>
+<thead>
+<tr class="header">
+<th>From / To</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">∞</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The best route A→D is A→B→C→D, cost <code>3 + 2 + 1 = 6</code>.
+Floyd-Warshall computes the best cost for every pair, not just one
+source.</p>
+<div class="callout mistake">
+<p><strong>Common mistake:</strong> Updating <code>k</code> in the
+innermost loop. The intermediate-vertex loop must be outermost for the
+standard in-place recurrence.</p>
+</div>
+<h2 id="binomial-coefficients">14. Binomial coefficients</h2>
+<p>The binomial coefficient <code>C(n,r)</code> counts ways to choose
+<code>r</code> objects from <code>n</code> distinct objects. Pascal’s
+identity is:</p>
+<p><code>C(n,r) = C(n-1,r-1) + C(n-1,r)</code></p>
+<p>with boundary conditions <code>C(n,0)=C(n,n)=1</code> and
+<code>C(n,r)=0</code> when <code>r&lt;0</code> or
+<code>r&gt;n</code>.</p>
+<p>The DP table follows Pascal’s triangle. A one-dimensional
+implementation updates <code>r</code> from right to left so values from
+the previous row are not overwritten before they are used.</p>
+<p>For <code>n=5</code>, <code>r=2</code>, <code>C(5,2)=10</code>. Time
+is <code>O(nr)</code> and auxiliary space can be <code>O(r)</code>.</p>
+<h2 id="knapsack-using-dp">15. 0/1 Knapsack using DP</h2>
+<p>Given <code>n</code> items with weight <code>wᵢ</code>, profit
+<code>pᵢ</code> and capacity <code>W</code>, choose each item at most
+once to maximize total profit without exceeding capacity.</p>
+<p>Define <code>DP[i][c]</code> as maximum profit using the first
+<code>i</code> items with capacity <code>c</code>.</p>
+<p>Base cases: <code>DP[0][c]=0</code>, <code>DP[i][0]=0</code>.</p>
+<p>Recurrence:</p>
+<ul>
+<li>If <code>wᵢ &gt; c</code>: <code>DP[i][c] = DP[i-1][c]</code>.</li>
+<li>Otherwise:
+<code>DP[i][c] = max(DP[i-1][c], pᵢ + DP[i-1][c-wᵢ])</code>.</li>
+</ul>
+<figure>
+<img alt="The two predecessor choices for a 0/1 knapsack dynamic programming state." src="diagrams/dp_knapsack.svg"/>
+<figcaption>
+Figure 4. A 0/1 knapsack state compares excluding and including the
+current item.
+</figcaption>
+</figure>
+<h3 id="computed-table">Computed table</h3>
+<p>Weights = <code>[2,3,4,5]</code>, profits = <code>[3,4,5,6]</code>,
+capacity = <code>5</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Items considered</th>
+<th style="text-align: right;">c=0</th>
+<th style="text-align: right;">c=1</th>
+<th style="text-align: right;">c=2</th>
+<th style="text-align: right;">c=3</th>
+<th style="text-align: right;">c=4</th>
+<th style="text-align: right;">c=5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>none</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>item 1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>items 1–2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td>items 1–3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td>items 1–4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p>The optimum is 7, taking item 1 and item 2 (total weight 5). Time is
+<code>O(nW)</code> and table space is <code>O(nW)</code>. A rolling
+one-dimensional DP can reduce space to <code>O(W)</code> by iterating
+capacity downward. The algorithm is <strong>pseudo-polynomial</strong>:
+the running time depends on the numeric value <code>W</code>, not just
+the bit-length of <code>W</code>.</p>
+<h2 id="optimal-binary-search-tree-obst-self-study">16. Optimal Binary
+Search Tree (OBST) — self-study</h2>
+<p>An OBST arranges ordered keys so that the expected search cost is
+minimized for known access probabilities. It includes successful-search
+probabilities <code>p₁..pₙ</code> for keys and unsuccessful-search
+probabilities <code>q₀..qₙ</code> for gaps between keys.</p>
+<p>Let <code>e[i,j]</code> be the minimum expected cost for keys
+<code>i..j</code>. Let <code>w[i,j]</code> be the total probability mass
+in that interval, including unsuccessful-search gaps. Base case:
+<code>e[i,i-1]=q[i-1]</code>, <code>w[i,i-1]=q[i-1]</code>.</p>
+<p>For every possible root <code>r</code> in <code>i..j</code>:</p>
+<p><code>e[i,j] = min_r (e[i,r-1] + e[r+1,j] + w[i,j])</code>.</p>
+<p>The standard bottom-up algorithm takes <code>O(n³)</code> time and
+<code>O(n²)</code> storage. The executable example includes both the
+standard successful-and-unsuccessful probability form and a simplified
+successful-frequency-only form; do not confuse the two models.</p>
+<p>For the classic five-key probability example, the standard expected
+cost is <code>2.75</code> comparisons under the convention that root
+depth is 1. The implementation asserts this value.</p>
+<h2 id="branch-bound">17. Branch &amp; Bound</h2>
+<p>Branch &amp; Bound is an exact optimization technique. It constructs
+a state-space tree of partial decisions and uses a valid bound to prune
+a node that cannot beat the best complete solution already found.</p>
+<ul>
+<li><strong>Branch:</strong> create child states by making the next
+decision (for knapsack: take or skip the next item).</li>
+<li><strong>Bound:</strong> estimate the best possible objective
+reachable below the state.</li>
+<li><strong>Incumbent:</strong> best feasible complete solution found so
+far.</li>
+<li><strong>Prune:</strong> if the node cannot improve the incumbent,
+stop expanding that node.</li>
+</ul>
+<figure>
+<img alt="Branch and bound state-space tree showing two children and a pruned node." src="diagrams/bnb_tree.svg"/>
+<figcaption>
+Figure 5. A valid bound can eliminate a subtree without enumerating its
+leaves.
+</figcaption>
+</figure>
+<h3 id="fifo-lifo-and-least-cost-lc-node-selection">17.1 FIFO, LIFO and
+Least-Cost (LC) node selection</h3>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>Live-node structure</th>
+<th>Search order</th>
+<th>Typical property</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FIFO</td>
+<td>Queue</td>
+<td>Breadth-first / level order</td>
+<td>Can retain many nodes at shallow levels</td>
+</tr>
+<tr class="even">
+<td>LIFO</td>
+<td>Stack</td>
+<td>Depth-first</td>
+<td>Often reaches a complete solution early; memory follows depth plus
+siblings</td>
+</tr>
+<tr class="odd">
+<td>LC (least-cost / best-first)</td>
+<td>Priority queue</td>
+<td>Expand most promising bound first</td>
+<td>Often prioritizes strong bounds; priority-queue operations add
+logarithmic overhead</td>
+</tr>
+</tbody>
+</table>
+<p>For a <strong>maximization</strong> problem such as profit, “most
+promising” means the largest upper bound. Some textbooks describe the
+corresponding minimization form as least-cost. The data structure and
+node-selection rule must be stated clearly.</p>
+<p>All three strategies can return the same optimum when they use a
+correct bound and explore all non-pruned nodes. They may expand
+different numbers of states and use different memory.</p>
+<h3 id="knapsack-bb-upper-bound">17.2 0/1 Knapsack B&amp;B upper
+bound</h3>
+<p>Sort items by decreasing profit/weight ratio. For a partial node,
+fill the remaining capacity with whole remaining items, then allow a
+fraction of the next item. The fractional value is an <strong>upper
+bound</strong> because the relaxed fractional problem cannot be worse
+than the original 0/1 restriction.</p>
+<p>For a maximization problem, prune when
+<code>bound ≤ current_best_profit</code>. The bound is valid for
+positive item weights and the usual non-negative profit model. State
+assumptions before applying this rule.</p>
+<p><strong>Executed comparison:</strong> Four items, capacity 7. FIFO,
+LIFO and LC each returned profit 115. On this input the observed
+expanded-node counts were FIFO 8, LIFO 11 and LC 8. These counts are
+properties of this implementation and input, not a universal
+ranking.</p>
+<h3 id="travelling-salesperson-problem-tsp">17.3 Travelling Salesperson
+Problem (TSP)</h3>
+<p>TSP asks for a minimum-cost Hamiltonian cycle in a weighted graph. A
+branch-and-bound node stores the current partial tour, visited set,
+current endpoint and cost so far. The lower bound must never exceed the
+true minimum completion cost; otherwise pruning could discard the
+optimal tour.</p>
+<p>The included C++ example solves a small complete symmetric instance
+using a lower bound formed from:</p>
+<p><code>cost so far + MST(unvisited) + minimum current-to-unvisited edge + minimum unvisited-to-start edge</code>.</p>
+<p>This is an under-estimate for that stated complete, symmetric
+setting. The sample’s optimal tour cost is 80. The general TSP search
+remains exponential/factorial in the worst case; a good bound improves
+pruning but does not create a polynomial worst-case guarantee.</p>
+<h3 class="pagebreak" id="sum-of-subsets-using-bb-self-study">17.4 Sum
+of subsets using B&amp;B — self-study</h3>
+<p>For positive integers and target <code>M</code>, branch on
+include/exclude for the next number. Maintain the current sum and the
+sum of values not yet considered. Prune when:</p>
+<ul>
+<li>current sum exceeds <code>M</code>; no later positive value can
+bring it down; or</li>
+<li>current sum plus all remaining values is still less than
+<code>M</code>; even taking every remaining value cannot reach the
+target.</li>
+</ul>
+<p><strong>Trace for target 30 and values
+<code>[5,10,12,13,15,18]</code>:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Decision prefix</th>
+<th style="text-align: right;">Current sum</th>
+<th>Bound check</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>{}</code></td>
+<td style="text-align: right;">0</td>
+<td><code>0 + 73 ≥ 30</code></td>
+<td>Continue</td>
+</tr>
+<tr class="even">
+<td><code>{5}</code></td>
+<td style="text-align: right;">5</td>
+<td><code>5 + 68 ≥ 30</code></td>
+<td>Continue</td>
+</tr>
+<tr class="odd">
+<td><code>{5,10}</code></td>
+<td style="text-align: right;">15</td>
+<td><code>15 + 58 ≥ 30</code></td>
+<td>Continue</td>
+</tr>
+<tr class="even">
+<td><code>{5,10,15}</code></td>
+<td style="text-align: right;">30</td>
+<td>Exact target reached</td>
+<td>Report solution</td>
+</tr>
+<tr class="odd">
+<td><code>{5,10,18}</code></td>
+<td style="text-align: right;">33</td>
+<td><code>33 &gt; 30</code></td>
+<td>Prune</td>
+</tr>
+</tbody>
+</table>
+<p>The executable example finds <code>[5,10,15]</code>. These are
+<strong>feasibility bounds</strong>, not objective-value bounds like the
+fractional upper bound used for knapsack maximization. Worst-case search
+remains <code>O(2ⁿ)</code> because every include/exclude combination may
+need to be considered.</p>
+<hr/>
+<h1 id="unit-iv">UNIT IV — Backtracking</h1>
+<h2 id="backtracking-principle-and-control-abstraction">18.
+Backtracking: principle and control abstraction</h2>
+<p>Backtracking incrementally constructs a candidate solution. If a
+partial candidate violates a constraint or cannot be extended to a
+solution, the algorithm undoes the last decision and tries another
+choice.</p>
+<p>A partial state is <strong>promising</strong> if it may still lead to
+a complete valid solution. A state is <strong>non-promising</strong> if
+a constraint is already violated or no valid completion is possible.</p>
+<pre class="text"><code>BACKTRACK(state):
+    if state is a complete solution:
+        report solution
+        return
+    for each legal next choice:
+        apply choice
+        if partial state is promising:
+            BACKTRACK(updated state)
+        undo choice</code></pre>
+<figure>
+<img alt="Backtracking state-space tree: one branch reaches a dead end and is undone; another continues." src="diagrams/backtracking_tree.svg"/>
+<figcaption>
+Figure 6. Backtracking abandons a non-promising partial assignment and
+restores the prior state.
+</figcaption>
+</figure>
+<p>Backtracking is often exponential in the worst case because it may
+explore many combinations. Its practical value comes from early
+constraint checks and pruning. Time analysis should specify the
+branching factor and depth, not claim that pruning always makes it
+polynomial.</p>
+<h2 id="n-queen-problem">19. N-Queen problem</h2>
+<p>Place <code>N</code> queens on an <code>N×N</code> board so that no
+two queens share a row, column or diagonal. Place one queen per row. For
+each row, try each column and check whether it conflicts with an earlier
+queen.</p>
+<p>With one queen per row, the state can store <code>col[row]</code>. A
+candidate at <code>(r,c)</code> conflicts with previous
+<code>(i,col[i])</code> if:</p>
+<ul>
+<li><code>col[i] == c</code> (same column); or</li>
+<li><code>abs(col[i] - c) == abs(i-r)</code> (same diagonal).</li>
+</ul>
+<p>For <code>N=4</code>, one solution (0-based columns by row) is
+<code>[1,3,0,2]</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;">Column</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>First legal choice in this solution</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td>Not same column or diagonal as row 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>Not attacked by earlier queens</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>Not attacked by earlier queens</td>
+</tr>
+</tbody>
+</table>
+<p>A straightforward upper bound is <code>O(N!)</code> placements when
+one column is chosen per row with columns not reused; diagonal pruning
+reduces explored branches. The code finds one solution, not all
+solutions.</p>
+<h2 id="graph-coloring">20. Graph Coloring</h2>
+<p>Given a graph and <code>m</code> colors, assign one color to every
+vertex so adjacent vertices receive different colors. Backtracking
+processes vertices, tries colors, and rejects a color if any
+already-colored neighbour uses it.</p>
+<p>The naive search has at most <code>m^V</code> assignments. Constraint
+checks and vertex-ordering heuristics can reduce the practical search.
+The problem is decision-oriented: the question is whether a valid
+coloring exists using at most <code>m</code> colors.</p>
+<p><strong>Correctness:</strong> Every complete assignment returned
+assigns one color to every vertex and passes every edge constraint.
+Completeness follows because the search tries every allowed color for
+each vertex unless a partial assignment is already invalid.</p>
+<h2 id="knapsack-using-backtracking">21. 0/1 Knapsack using
+Backtracking</h2>
+<p>For each item, branch into include and exclude. Reject a branch if
+its weight exceeds capacity. An optimistic profit bound (for example,
+the sum of all remaining positive profits) can prune branches that
+cannot beat the current best.</p>
+<p>This is different from DP: DP merges repeated
+<code>(item index, remaining capacity)</code> states; backtracking
+explores a search tree and prunes infeasible or unpromising prefixes.
+Branch &amp; Bound strengthens optimization pruning with a numeric upper
+bound.</p>
+<p>Worst-case time is <code>O(2ⁿ)</code>. The included implementation
+assumes positive item weights and non-negative profits for its simple
+remaining-profit upper bound.</p>
+<h2 id="hamiltonian-path-and-hamiltonian-cycle">22. Hamiltonian Path and
+Hamiltonian Cycle</h2>
+<p>A Hamiltonian path visits every vertex exactly once. A Hamiltonian
+cycle does the same and returns to its starting vertex. They are not
+Eulerian: Hamiltonian concerns vertices; Eulerian concerns edges.</p>
+<p>Backtracking maintains the current path and a visited array. At each
+step, append an unused vertex adjacent to the current endpoint. For a
+cycle, when all vertices are included, check the closing edge to the
+start.</p>
+<p>The implementation tries all possible starting vertices for a
+Hamiltonian path. For a cycle, fixing vertex 0 as the start is
+sufficient because a cycle can be rotated to start at any of its
+vertices. A simple worst-case bound is <code>O(V!)</code> candidate
+vertex orders.</p>
+<div class="callout mistake">
+<p><strong>Common mistake:</strong> Reporting a Hamiltonian path when
+the final edge back to the start is missing. That is a path, not a
+cycle. Also do not confuse “visit each vertex once” with “use each edge
+once.”</p>
+</div>
+<h2 id="sum-of-subsets-using-backtracking">23. Sum of Subsets using
+Backtracking</h2>
+<p>Given positive integers and a target <code>M</code>, find a subset
+whose sum equals <code>M</code>. At each item, branch into
+include/exclude. Stop when the sum is exactly <code>M</code>; prune when
+the sum exceeds <code>M</code> (for positive values) or no items
+remain.</p>
+<p>Example: values <code>[3,34,4,12,5,2]</code>, target 9. One found
+subset is <code>{3,4,2}</code>. Worst-case time is
+<code>O(2ⁿ)</code>.</p>
+<p>The positive-input assumption matters: if negative numbers are
+allowed, the “current sum exceeds target” pruning is no longer generally
+safe.</p>
+<h2 id="knights-tour-self-study">24. Knight’s Tour — self-study</h2>
+<p>A knight’s tour is a sequence of knight moves that visits every
+square of a chessboard exactly once. It is a Hamiltonian path problem on
+a graph whose vertices are board squares and edges are legal knight
+moves. A closed tour additionally returns to the starting square.</p>
+<p>Backtracking marks the current square, explores each unvisited legal
+move, and undoes the move if it leads to a dead end. Warnsdorff’s rule
+orders candidate moves by the number of onward moves (fewest first); it
+is a heuristic ordering rule, not a proof that backtracking can never
+fail.</p>
+<p><strong>Executed sample:</strong> a 5×5 open tour was found and
+verified to contain each of 25 move numbers exactly once. The complete
+numbered board is printed by
+<code>examples/05_backtracking.cpp</code>.</p>
+<hr/>
+<h1 id="practical-workbook">Practical workbook — all seven labs</h1>
+<p>Run the complete C++ set from <code>examples/</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="bu">cd</span> examples</span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="ex">./run_tests.sh</span></span></code></pre></div>
+<p>The examples require a C++17 compiler. The large-integer
+multiplication example also requires the Boost Multiprecision header
+(<code>boost/multiprecision/cpp_int.hpp</code>).</p>
+<p><strong>Executable source map.</strong> The code is grouped by
+algorithm family to avoid duplicating implementations. Each file
+contains a <code>main()</code> test driver and assertions;
+<code>examples/run_tests.sh</code> compiles and runs the complete suite
+with C++17.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Laboratory</th>
+<th>Source file</th>
+<th>Main implementation / verification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lab 1 — large-integer multiplication</td>
+<td><code>examples/01_divide_conquer.cpp</code></td>
+<td>Grade-school and Karatsuba multiplication; 30-digit product
+assertion</td>
+</tr>
+<tr class="even">
+<td>Lab 2 — job sequencing</td>
+<td><code>examples/02_greedy.cpp</code></td>
+<td>Deadline scheduling and total-profit assertion</td>
+</tr>
+<tr class="odd">
+<td>Lab 3 — 15+ room dungeon</td>
+<td><code>examples/02_greedy.cpp</code></td>
+<td>Dijkstra, unreachable-room handling and negative-edge guard</td>
+</tr>
+<tr class="even">
+<td>Lab 4 — Floyd–Warshall</td>
+<td><code>examples/03_dynamic_programming.cpp</code></td>
+<td>All-pairs matrix, infinity handling and path assertion</td>
+</tr>
+<tr class="odd">
+<td>Lab 5 — B&amp;B knapsack</td>
+<td><code>examples/04_branch_bound.cpp</code></td>
+<td>FIFO, LIFO and LC strategies compared with exhaustive reference
+cases</td>
+</tr>
+<tr class="even">
+<td>Lab 6 — Knight’s Tour</td>
+<td><code>examples/05_backtracking.cpp</code></td>
+<td>5×5 tour checks every square exactly once</td>
+</tr>
+<tr class="odd">
+<td>Lab 7 — Hamiltonian path/cycle</td>
+<td><code>examples/05_backtracking.cpp</code></td>
+<td>Feasible path and cycle examples</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Clean run:</strong> from the pack root execute
+<code>bash examples/run_tests.sh</code>. Expected outputs and
+independent Python reference assertions are reproduced in the
+verification appendix. Compilation proves the test programs run on the
+listed compiler; it is not a complexity benchmark.</p>
+<h2 id="lab-1-multiply-two-15-digit-numbers">Lab 1 — Multiply two 15+
+digit numbers</h2>
+<p><strong>Objective:</strong> Implement large-integer multiplication
+using Karatsuba-style divide and conquer.</p>
+<p><strong>Input:</strong> two non-negative decimal integers with at
+least 15 digits.<br/>
+<strong>Method:</strong> split each input into high/low halves; compute
+three recursive products; combine with powers of base 10.<br/>
+<strong>Expected test:</strong></p>
+<pre class="text"><code>x = 123456789012345
+y = 987654321098765
+product = 121932631137021071359549253925</code></pre>
+<p><strong>Complexity:</strong> <code>Θ(n^(log₂3))</code> arithmetic
+operations in the digit model, plus the cost of the chosen big-integer
+representation. The practical implementation uses Boost
+<code>cpp_int</code>; built-in fixed-width integer multiplication would
+overflow for the example.</p>
+<p><strong>Viva:</strong> Why are three products enough? What is the
+recurrence? Why is the product cross-term
+<code>(a+b)(c+d)-ac-bd</code>?</p>
+<h2 id="lab-2-job-sequencing-with-deadlines">Lab 2 — Job sequencing with
+deadlines</h2>
+<p><strong>Objective:</strong> Maximize total profit for unit-time jobs
+with deadlines.</p>
+<p><strong>Expected output for the supplied five-job test:</strong>
+profit <code>142</code>, schedule <code>J3 J1 J5</code> in slots 1, 2,
+3.<br/>
+<strong>Checks:</strong> no slot contains two jobs; each selected job
+finishes by its deadline; the schedule contains no duplicate job; total
+profit equals the sum of scheduled profits.</p>
+<p><strong>Viva:</strong> Why schedule a chosen job in the latest free
+slot? What changes if job durations differ? Does the method remain valid
+if jobs have arbitrary processing times? (No; that is a different
+scheduling model.)</p>
+<h2 id="lab-3-dijkstra-on-a-15-room-dungeon">Lab 3 — Dijkstra on a 15+
+room dungeon</h2>
+<p><strong>Objective:</strong> Find shortest distances from an entrance
+room in a weighted dungeon graph.</p>
+<p><strong>Test setup:</strong> 15 rooms, labels 0–14, non-negative
+corridor weights, room 14 unreachable from source 0.<br/>
+<strong>Expected distances:</strong>
+<code>0 4 3 5 9 8 14 16 20 22 25 26 31 33 -1</code>.</p>
+<p><strong>Checks:</strong> source distance is 0; every finite result
+can be supported by a path; unreachable rooms print <code>-1</code>;
+reject negative edge weights.</p>
+<p><strong>Viva:</strong> Why does Dijkstra require non-negative
+weights? What does relaxation do? What is the difference between
+adjacency-list and matrix complexity?</p>
+<h2 id="lab-4-floyd-warshall-phone-line-problem">Lab 4 — Floyd-Warshall
+phone-line problem</h2>
+<p><strong>Objective:</strong> Find shortest paths between every pair of
+exchanges.</p>
+<p><strong>Input model:</strong> an adjacency matrix where
+<code>0</code> is the diagonal, a finite value is a direct call-link
+cost, and infinity means no direct link.<br/>
+<strong>Expected check:</strong> in the four-exchange example, A→D
+improves from direct infinity to cost 6 through A→B→C→D.</p>
+<p><strong>Checks:</strong> run all <code>k</code> intermediate stages;
+prevent infinity arithmetic overflow; detect negative cycles via a
+negative diagonal after completion if negative edges are allowed.</p>
+<p><strong>Viva:</strong> Why does the algorithm have three nested
+loops? What does the intermediate-vertex index mean? How does it differ
+from Bellman-Ford?</p>
+<h2 id="lab-5-branch-bound-01-knapsack">Lab 5 — Branch &amp; Bound 0/1
+knapsack</h2>
+<p><strong>Objective:</strong> Compare FIFO, LIFO and LC node selection
+with one valid upper bound.</p>
+<p><strong>Executed sample:</strong> capacity 7; profits returned by all
+three strategies are 115. Best item IDs are 2 and 3. Expanded nodes for
+this exact code/input: FIFO 8, LIFO 11, LC 8.</p>
+<p><strong>Checks:</strong> selected weight never exceeds capacity;
+fractional relaxation is an upper bound; prune only when the bound
+cannot improve the incumbent; compare optimum values, not only node
+counts.</p>
+<p><strong>Viva:</strong> What is a live node? What is an incumbent? Why
+is a fractional fill an upper bound for 0/1 knapsack?</p>
+<h2 id="lab-6-knights-tour">Lab 6 — Knight’s Tour</h2>
+<p><strong>Objective:</strong> Visit each square exactly once using
+legal knight moves.</p>
+<p><strong>Executed sample:</strong> 5×5 open tour from the top-left
+square. The code applies Warnsdorff ordering, backtracks if a candidate
+fails, and verifies the board contains each step <code>0..24</code>
+exactly once.</p>
+<p><strong>Checks:</strong> every move changes coordinates by
+<code>(±2,±1)</code> or <code>(±1,±2)</code>; no square repeats; all
+<code>N²</code> squares are visited. A closed tour needs an additional
+final-to-start move check.</p>
+<p><strong>Viva:</strong> Why is a knight’s move represented as a graph
+edge? Is Warnsdorff’s rule itself a correctness proof? What does the
+algorithm undo when it backtracks?</p>
+<h2 id="lab-7-hamiltonian-path-and-cycle">Lab 7 — Hamiltonian path and
+cycle</h2>
+<p><strong>Objective:</strong> Detect a path visiting every vertex once
+and separately detect a cycle visiting every vertex once and returning
+to its start.</p>
+<p><strong>Checks:</strong> try all starts for path detection; fix one
+start for cycle detection; verify every consecutive pair has an edge;
+require the closing edge only for a cycle.</p>
+<p><strong>Viva:</strong> Hamiltonian versus Eulerian; why can a cycle
+search fix vertex 0 as its start? What is the worst-case search
+order?</p>
+<hr/>
+<h1 id="exam-preparation">Exam preparation</h1>
+<h2 id="model-long-answers-78-marks">25. Model long answers (7–8
+marks)</h2>
+<p>Each answer below is written as an exam response, not merely a
+checklist. In an examination, reproduce the labelled table or
+state-space sketch neatly and show at least one intermediate
+calculation.</p>
+<h3 id="q1.-explain-asymptotic-notations-with-examples.">Q1. Explain
+asymptotic notations with examples.</h3>
+<p><strong>Definition.</strong> Asymptotic analysis describes how an
+algorithm’s resource use grows as the input size becomes large. It
+suppresses machine-dependent constants and lower-order terms so that
+algorithms can be compared by their growth rates.</p>
+<p>For eventually non-negative functions <code>f(n)</code> and
+<code>g(n)</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Formal condition</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>O(g(n))</code></td>
+<td><code>∃ c&gt;0,n₀: 0≤f(n)≤c·g(n)</code> for all
+<code>n≥n₀</code></td>
+<td>Upper bound</td>
+</tr>
+<tr class="even">
+<td><code>Ω(g(n))</code></td>
+<td><code>∃ c&gt;0,n₀: 0≤c·g(n)≤f(n)</code> for all
+<code>n≥n₀</code></td>
+<td>Lower bound</td>
+</tr>
+<tr class="odd">
+<td><code>Θ(g(n))</code></td>
+<td>Both <code>O(g(n))</code> and <code>Ω(g(n))</code></td>
+<td>Tight bound</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> Let <code>f(n)=7n²+4n+20</code>. For
+<code>n≥1</code>, <code>4n≤4n²</code> and <code>20≤20n²</code>, so
+<code>f(n)≤31n²</code>; hence <code>f(n)=O(n²)</code>. Also
+<code>f(n)≥7n²</code>; hence <code>f(n)=Ω(n²)</code>. Therefore
+<code>f(n)=Θ(n²)</code>.</p>
+<p><strong>Growth order:</strong>
+<code>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</code>
+for sufficiently large <code>n</code> (with a fixed logarithm base
+greater than 1). A tight bound is stronger than simply writing an upper
+bound: <code>O(n²)</code> does not prove that the algorithm needs
+quadratic time.</p>
+<p><strong>Conclusion.</strong> Use <code>O</code> for an established
+upper bound, <code>Ω</code> for a lower bound and <code>Θ</code> when
+both match. Always state the input-size parameter and the case being
+analysed.</p>
+<h3 id="q2.-explain-the-master-theorem-and-solve-a-recurrence.">Q2.
+Explain the Master Theorem and solve a recurrence.</h3>
+<p><strong>Purpose.</strong> The Master Theorem estimates
+divide-and-conquer recurrences of the form</p>
+<p>[T(n)=aT(n/b)+f(n),a, b&gt;1.]</p>
+<p>Here <code>a</code> is the number of recursive subproblems,
+<code>n/b</code> is the size of each subproblem, and <code>f(n)</code>
+is the non-recursive work performed at the current level. Compare
+<code>f(n)</code> with <code>n^{log_b a}</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Condition (regularity assumptions apply to Case 3)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>f(n)=O(n^{log_b a−ε})</code> for some <code>ε&gt;0</code></td>
+<td><code>Θ(n^{log_b a})</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>f(n)=Θ(n^{log_b a} log^k n)</code>, <code>k≥0</code></td>
+<td><code>Θ(n^{log_b a} log^{k+1} n)</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>f(n)=Ω(n^{log_b a+ε})</code> and regularity
+<code>a f(n/b)≤c f(n)</code> for some <code>c&lt;1</code></td>
+<td><code>Θ(f(n))</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> Solve <code>T(n)=2T(n/2)+n</code>,
+with <code>T(1)=Θ(1)</code>. We have <code>a=2</code>, <code>b=2</code>,
+so <code>n^{log₂2}=n</code>. The non-recursive work is
+<code>f(n)=n</code>, which matches Case 2 with <code>k=0</code>.
+Thus</p>
+<p>[T(n)=(nn).]</p>
+<p>A recursion tree explains the result: each level performs total work
+<code>n</code>, the subproblem size halves, and there are
+<code>log₂n</code> levels before the leaves. Therefore total internal
+work is <code>n log₂n</code>; leaf work is <code>Θ(n)</code>.</p>
+<p><strong>Limitations.</strong> The standard theorem does not directly
+apply to unequal subproblem sizes, recurrences with irregular terms, or
+many forms such as <code>T(n)=T(n−1)+n</code>. Use a recursion tree,
+substitution/induction or another theorem in those cases.</p>
+<p><strong>Conclusion.</strong> Identify <code>a</code>, <code>b</code>
+and <code>f(n)</code> first; compute <code>log_b a</code>; then verify
+the exact case and its assumptions before giving the bound.</p>
+<h3 id="q3.-explain-p-np-np-hard-and-np-complete.">Q3. Explain P, NP,
+NP-Hard and NP-Complete.</h3>
+<p>These classes are defined for <strong>decision problems</strong>
+(problems whose answer is YES or NO).</p>
+<ul>
+<li><strong>P:</strong> decision problems solvable by a deterministic
+algorithm in polynomial time.</li>
+<li><strong>NP:</strong> decision problems for which every YES instance
+has a certificate verifiable in polynomial time. Equivalently, solvable
+by a nondeterministic polynomial-time machine.</li>
+<li><strong>NP-Hard:</strong> a problem to which every problem in NP can
+be reduced in polynomial time. It need not itself be in NP or even be a
+decision problem.</li>
+<li><strong>NP-Complete:</strong> a problem that is both in NP and
+NP-Hard.</li>
+</ul>
+<p>The known inclusion is <code>P ⊆ NP</code>; whether
+<code>P = NP</code> remains an open problem. A polynomial-time reduction
+<code>A ≤p B</code> means a fast transformation that preserves YES/NO
+answers. If an NP-complete problem has a polynomial-time algorithm,
+every NP problem does too, so <code>P=NP</code>.</p>
+<p><strong>Certificate example — Hamiltonian Cycle.</strong> A
+certificate is an ordering of all vertices. A verifier checks that every
+vertex appears exactly once and each consecutive pair, including the
+final-to-first pair, is connected by an edge. These checks take
+polynomial time. This establishes membership in NP; NP-completeness
+additionally requires a hardness proof by reduction.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Must be in NP?</th>
+<th>Polynomial algorithm known?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P</td>
+<td>Yes</td>
+<td>Yes, by definition</td>
+</tr>
+<tr class="even">
+<td>NP</td>
+<td>Yes</td>
+<td>Not necessarily known</td>
+</tr>
+<tr class="odd">
+<td>NP-Hard</td>
+<td>No</td>
+<td>Not necessarily</td>
+</tr>
+<tr class="even">
+<td>NP-Complete</td>
+<td>Yes</td>
+<td>No polynomial algorithm known unless <code>P=NP</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion.</strong> Do not say “NP means non-polynomial”. NP
+means polynomial-time verifiability of YES certificates. NP-hardness is
+about reductions; NP-completeness adds membership in NP.</p>
+<h3 id="q4.-explain-quick-sort-with-algorithm-and-complexity.">Q4.
+Explain Quick Sort with algorithm and complexity.</h3>
+<p><strong>Idea.</strong> Quick Sort chooses a pivot and partitions the
+array so that elements on its left are no greater than the pivot and
+elements on its right are greater (for the Lomuto partition convention
+below). The pivot is then in its final sorted position; the algorithm
+recursively sorts the two sides.</p>
+<p><strong>Lomuto partition (pivot = last element):</strong></p>
+<ol type="1">
+<li>Set <code>pivot=A[high]</code> and <code>i=low−1</code>.</li>
+<li>Scan <code>j=low…high−1</code>.</li>
+<li>If <code>A[j]≤pivot</code>, increment <code>i</code> and swap
+<code>A[i]</code> with <code>A[j]</code>.</li>
+<li>Swap <code>A[i+1]</code> with the pivot and return
+<code>i+1</code>.</li>
+</ol>
+<p><strong>Dry run.</strong> For <code>[4,2,7,1,3]</code>, pivot
+<code>3</code>: the scan moves <code>2</code> and <code>1</code> to the
+left region. The final pivot swap gives <code>[2,1,3,4,7]</code>; pivot
+index is 2. Recursive calls then sort <code>[2,1]</code> and
+<code>[4,7]</code>.</p>
+<p><strong>Correctness.</strong> The partition loop maintains the
+invariant that <code>A[low…i]≤pivot</code> and
+<code>A[i+1…j−1]&gt;pivot</code>. At termination, swapping the pivot
+into <code>i+1</code> places it between the two regions. The recursive
+calls correctly sort strictly smaller subarrays. By induction on
+subarray length, the full array is sorted.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Partition balance</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Best</td>
+<td>Nearly equal halves</td>
+<td><code>Θ(n log n)</code></td>
+</tr>
+<tr class="even">
+<td>Average (under suitable pivot/input assumptions)</td>
+<td>Expected balanced progress</td>
+<td><code>Θ(n log n)</code></td>
+</tr>
+<tr class="odd">
+<td>Worst</td>
+<td>One side has <code>n−1</code> elements repeatedly</td>
+<td><code>Θ(n²)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The recursion stack is <code>Θ(log n)</code> on balanced partitions
+and <code>Θ(n)</code> in the worst case for this simple recursive
+implementation. Randomized or median-based pivot strategies reduce the
+chance of pathological partitions but do not change the worst-case bound
+of ordinary Quick Sort.</p>
+<p><strong>Conclusion.</strong> Quick Sort is in-place apart from
+recursion-stack use and is often efficient in practice, but its pivot
+strategy determines whether the recursion stays balanced.</p>
+<h3 id="q5.-explain-dijkstras-single-source-shortest-path-algorithm.">Q5.
+Explain Dijkstra’s single-source shortest-path algorithm.</h3>
+<p><strong>Problem.</strong> Given a weighted directed or undirected
+graph with <strong>non-negative edge weights</strong>, find the minimum
+distance from one source vertex to every reachable vertex.</p>
+<p><strong>Method.</strong> Initialize <code>dist[source]=0</code> and
+all other distances to infinity. Insert the source into a min-priority
+queue. Repeatedly extract the vertex with the smallest tentative
+distance; for each outgoing edge <code>(u,v,w)</code>, test whether
+<code>dist[u]+w&lt;dist[v]</code>. If so, update <code>dist[v]</code>
+and its queue entry. This operation is called
+<strong>relaxation</strong>.</p>
+<p><strong>Why the greedy choice is safe.</strong> When the smallest
+tentative vertex <code>u</code> is extracted, all remaining unsettled
+vertices have tentative distance at least <code>dist[u]</code>. Since
+every remaining edge weight is non-negative, a path reaching
+<code>u</code> through an unsettled vertex cannot improve
+<code>dist[u]</code>. Thus the distance of <code>u</code> is final. This
+argument fails with negative edges.</p>
+<p><strong>Complexity.</strong> With adjacency lists and a binary heap,
+the usual bound is <code>O((V+E)log V)</code>; with an adjacency matrix
+and linear minimum selection it is <code>O(V²)</code>. Unreachable
+vertices retain infinity; the dungeon lab prints <code>-1</code> for
+them.</p>
+<p><strong>Comparison.</strong> Dijkstra is generally faster when all
+edge weights are non-negative. Bellman–Ford allows negative edges and
+detects reachable negative cycles, but takes <code>O(VE)</code>
+time.</p>
+<p><strong>Conclusion.</strong> State the non-negative-weight
+precondition explicitly. A correct implementation must also ignore stale
+priority-queue entries or otherwise prevent them from causing redundant
+work.</p>
+<h3 id="q6.-explain-bellmanford-and-compare-it-with-dijkstra.">Q6.
+Explain Bellman–Ford and compare it with Dijkstra.</h3>
+<p><strong>Purpose.</strong> Bellman–Ford computes single-source
+shortest paths even when some edges have negative weights. It can also
+detect a negative-weight cycle reachable from the source.</p>
+<p><strong>Algorithm.</strong> Initialize the source distance to zero
+and every other distance to infinity. Repeat <code>V−1</code> times:
+scan every edge <code>(u,v,w)</code> and, if <code>dist[u]</code> is
+finite and <code>dist[u]+w&lt;dist[v]</code>, update
+<code>dist[v]</code>. Stop early if a full pass makes no change. Then
+scan all edges once more. If any edge can still be relaxed, a reachable
+negative cycle exists.</p>
+<p><strong>Why <code>V−1</code> passes?</strong> If there is no
+reachable negative cycle, a shortest path can be chosen simple: it does
+not repeat a vertex. A simple path has at most <code>V−1</code> edges.
+Each full pass propagates shortest-path information by at least one more
+edge, so after <code>V−1</code> passes all shortest distances are
+established.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Dijkstra</th>
+<th>Bellman–Ford</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Negative edges</td>
+<td>Not supported</td>
+<td>Supported</td>
+</tr>
+<tr class="even">
+<td>Reachable negative-cycle detection</td>
+<td>No</td>
+<td>Yes, extra pass</td>
+</tr>
+<tr class="odd">
+<td>Typical adjacency-list time</td>
+<td><code>O((V+E)log V)</code> with heap</td>
+<td><code>O(VE)</code></td>
+</tr>
+<tr class="even">
+<td>Main strategy</td>
+<td>Greedy minimum tentative distance</td>
+<td>Repeated edge relaxation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion.</strong> Choose Dijkstra for non-negative weights
+when performance matters; choose Bellman–Ford when negative edges may
+occur or negative-cycle detection is required. Neither returns finite
+shortest distances for vertices affected by a reachable negative
+cycle.</p>
+<h3 id="q7.-explain-01-knapsack-using-dynamic-programming.">Q7. Explain
+0/1 Knapsack using Dynamic Programming.</h3>
+<p><strong>Problem.</strong> There are <code>n</code> items, each with
+weight <code>wᵢ</code> and value <code>vᵢ</code>. Choose each item
+either zero or one time so that total weight does not exceed capacity
+<code>W</code>, maximizing total value.</p>
+<p>Define <code>DP[i][c]</code> as the maximum value obtainable using
+the first <code>i</code> items and capacity <code>c</code>.</p>
+<p><strong>Base cases:</strong> <code>DP[0][c]=0</code> for every
+<code>c</code>, and <code>DP[i][0]=0</code> for every
+<code>i</code>.</p>
+<p><strong>Recurrence:</strong></p>
+[ DP[i][c]=
+<p>]</p>
+<p>The first choice excludes item <code>i</code>; the second includes it
+once and uses only the previous row for the remaining capacity. Using
+the previous row is what enforces the 0/1 constraint.</p>
+<p><strong>Worked example.</strong> Items
+<code>(weight,value)=(2,3),(3,4),(4,5)</code>, capacity
+<code>W=5</code>. Feasible best choices are items 1+2 (weight 5, value
+7), item 3 alone (value 5), item 2 alone (4), or item 1 alone (3).
+Optimum is 7.</p>
+<p><strong>Complexity.</strong> The table has <code>(n+1)(W+1)</code>
+states, each filled in constant time: <code>O(nW)</code> time and
+<code>O(nW)</code> space; a one-dimensional descending-capacity update
+reduces space to <code>O(W)</code>. The time is pseudo-polynomial
+because it depends on the numeric capacity <code>W</code>, not merely
+the number of bits needed to encode <code>W</code>.</p>
+<p><strong>Conclusion.</strong> Dynamic programming is correct because
+the optimal solution either includes the current item or excludes it,
+and each case reduces to an optimal smaller subproblem. Do not confuse
+this with fractional knapsack, which permits splitting items and has a
+greedy solution.</p>
+<h3 id="q8.-explain-fifo-lifo-and-least-cost-branch-bound.">Q8. Explain
+FIFO, LIFO and Least-Cost Branch &amp; Bound.</h3>
+<p><strong>Definition.</strong> Branch &amp; Bound solves an
+optimization problem by exploring a state-space tree. A <strong>live
+node</strong> is generated but not yet expanded. An
+<strong>incumbent</strong> is the best feasible solution found so far. A
+<strong>bound</strong> estimates the best objective value that any
+completion of a node could achieve.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>Live-node container</th>
+<th>Exploration order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FIFO</td>
+<td>Queue</td>
+<td>First generated, first expanded (breadth-first)</td>
+</tr>
+<tr class="even">
+<td>LIFO</td>
+<td>Stack</td>
+<td>Last generated, first expanded (depth-first)</td>
+</tr>
+<tr class="odd">
+<td>Least-Cost (LC)</td>
+<td>Priority queue</td>
+<td>Best bound / least estimated cost first</td>
+</tr>
+</tbody>
+</table>
+<p>For maximization, let <code>UB(node)</code> be a valid <strong>upper
+bound</strong>. If <code>UB(node)≤incumbent</code>, no descendant can
+improve the current solution, so the node can be pruned. For 0/1
+knapsack, a common upper bound fills the remaining capacity fractionally
+after taking the node’s fixed decisions, producing an optimistic
+value.</p>
+<p><strong>Worked interpretation.</strong> If the best feasible value
+currently is 90 and a node’s valid upper bound is 84, every completion
+of that node is worth at most 84. Expanding it cannot improve 90; prune
+it. If the bound were 94, the node must remain live.</p>
+<p><strong>Correctness and complexity.</strong> An optimal solution is
+not lost when bounds are valid and only nodes unable to beat the
+incumbent are pruned. Worst-case node count remains exponential. FIFO,
+LIFO and LC change exploration order, memory behaviour and the number of
+nodes explored, not the problem’s worst-case complexity class.</p>
+<p><strong>Conclusion.</strong> Clearly distinguish a feasible value
+(lower bound for maximization) from an optimistic upper bound. An
+invalid or overly optimistic bound can make pruning unsound.</p>
+<h3 id="q9.-explain-backtracking-using-the-n-queen-problem.">Q9. Explain
+Backtracking using the N-Queen problem.</h3>
+<p><strong>Problem.</strong> Place <code>N</code> queens on an
+<code>N×N</code> chessboard so that no two queens attack one another. No
+two may share a row, column or diagonal.</p>
+<p><strong>State representation.</strong> Place exactly one queen per
+row. Let <code>x[r]</code> be the selected column in row <code>r</code>.
+A new choice <code>c</code> is safe if, for every earlier row
+<code>i</code>, <code>x[i]≠c</code> (different column) and
+<code>|x[i]−c|≠|i−r|</code> (different diagonal).</p>
+<p><strong>Backtracking method.</strong> Start at row zero. Try each
+column that passes the safety test. If a safe column is found, record it
+and recurse to the next row. If no column works, return to the previous
+row, undo its choice and try another column. A complete assignment of
+<code>N</code> rows is a solution.</p>
+<p><strong>Example.</strong> One valid four-queen arrangement, using
+zero-based columns, is <code>[1,3,0,2]</code>. The row placements are
+<code>(0,1),(1,3),(2,0),(3,2)</code>. Their columns are distinct and no
+pair has equal row and column distance, so no diagonal conflict
+exists.</p>
+<p><strong>Correctness.</strong> Every candidate placement is considered
+unless it already violates a constraint; an invalid prefix cannot be
+extended to a valid solution. The algorithm therefore explores all
+feasible completions and reports a solution whenever one exists. It can
+stop after the first solution or continue to enumerate all
+solutions.</p>
+<p><strong>Complexity.</strong> A simple row-by-row implementation has a
+factorial upper bound because each row tries unused columns, with
+pruning reducing practical work. Space is <code>O(N)</code> for the
+recursion and placement arrays, excluding output storage.</p>
+<p><strong>Conclusion.</strong> Backtracking is suitable for
+constraint-satisfaction problems: build a partial candidate, test
+whether it remains promising, recurse, and undo when it cannot lead to a
+solution.</p>
+<h3 id="q10.-differentiate-greedy-dynamic-programming-branch-bound-and-backtracking.">Q10.
+Differentiate Greedy, Dynamic Programming, Branch &amp; Bound and
+Backtracking.</h3>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Greedy</th>
+<th>Dynamic Programming</th>
+<th>Branch &amp; Bound</th>
+<th>Backtracking</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Core action</td>
+<td>Commit to a locally safe choice</td>
+<td>Solve and reuse subproblems</td>
+<td>Explore optimisation states, prune by objective bound</td>
+<td>Explore feasible assignments, undo invalid choices</td>
+</tr>
+<tr class="even">
+<td>State memory</td>
+<td>Usually little</td>
+<td>Table/cache of subproblems</td>
+<td>Live-node queue/stack/priority queue and incumbent</td>
+<td>Current partial assignment / recursion path</td>
+</tr>
+<tr class="odd">
+<td>Proof obligation</td>
+<td>Greedy-choice property, often by exchange argument</td>
+<td>Optimal substructure and correct recurrence</td>
+<td>Bound must be valid; all non-pruned regions explored</td>
+<td>Pruning must reject only prefixes with no valid completion</td>
+</tr>
+<tr class="even">
+<td>Objective</td>
+<td>Often optimization</td>
+<td>Optimization / counting / decision</td>
+<td>Optimization</td>
+<td>Usually feasibility or enumeration; can optimize with added
+bound</td>
+</tr>
+<tr class="odd">
+<td>Syllabus examples</td>
+<td>Fractional knapsack, job sequencing, Dijkstra</td>
+<td>Bellman–Ford, Floyd–Warshall, 0/1 knapsack</td>
+<td>0/1 knapsack, TSP</td>
+<td>N-Queen, graph coloring, Hamiltonian cycle</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example distinction — knapsack.</strong> Fractional knapsack
+sorts by value/weight and takes a fraction of the last item (greedy).
+0/1 knapsack cannot split items, so dynamic programming explores
+capacity/item states. Branch &amp; Bound uses an upper bound to discard
+state-space subtrees that cannot beat the incumbent. Backtracking
+explores include/exclude choices and prunes infeasible or non-promising
+partial choices.</p>
+<p><strong>Conclusion.</strong> The names are not interchangeable.
+Choose a paradigm from the problem’s structure and state the condition
+that makes its pruning or choice rule correct.</p>
+<h2 id="common-mistakes-and-troubleshooting">26. Common mistakes and
+troubleshooting</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mistake / symptom</th>
+<th>Why it fails</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calling O a tight bound</td>
+<td>O only gives an upper bound</td>
+<td>Use Θ when matching upper and lower bounds are proved</td>
+</tr>
+<tr class="even">
+<td>Applying Master Theorem to <code>T(n-1)</code></td>
+<td>Its subproblem-size pattern does not fit</td>
+<td>Use expansion or substitution</td>
+</tr>
+<tr class="odd">
+<td>Saying NP means “not polynomial”</td>
+<td>Incorrect interpretation</td>
+<td>Explain certificates verifiable in polynomial time</td>
+</tr>
+<tr class="even">
+<td>Reducing new problem to known NP-Complete problem</td>
+<td>Wrong direction for proving NP-Hardness</td>
+<td>Reduce known NP-Complete problem to new problem</td>
+</tr>
+<tr class="odd">
+<td>Binary search on unsorted data</td>
+<td>Half-discard property is invalid</td>
+<td>Sort first or use a suitable search method</td>
+</tr>
+<tr class="even">
+<td>Assuming quicksort always has <code>n log n</code></td>
+<td>Poor pivots can yield <code>n²</code></td>
+<td>State best/average/worst case and pivot model</td>
+</tr>
+<tr class="odd">
+<td>Using greedy density for 0/1 knapsack</td>
+<td>Fractional exchange argument does not apply</td>
+<td>Use DP or Branch &amp; Bound</td>
+</tr>
+<tr class="even">
+<td>Running Dijkstra with negative edges</td>
+<td>Finalization proof fails</td>
+<td>Use Bellman-Ford or another suitable method</td>
+</tr>
+<tr class="odd">
+<td>Omitting the extra Bellman-Ford pass</td>
+<td>Misses negative-cycle detection</td>
+<td>Relax once more after <code>V-1</code> passes</td>
+</tr>
+<tr class="even">
+<td>Putting Floyd-Warshall <code>k</code> innermost</td>
+<td>Breaks the intermediate-vertex DP invariant</td>
+<td>Put <code>k</code> outermost</td>
+</tr>
+<tr class="odd">
+<td>Updating 0/1 knapsack 1D capacity upward</td>
+<td>Same item can be reused</td>
+<td>Iterate capacity downward</td>
+</tr>
+<tr class="even">
+<td>Pruning B&amp;B with a non-conservative bound</td>
+<td>Can prune the optimal branch</td>
+<td>Prove the bound is optimistic for maximization / pessimistic for
+minimization</td>
+</tr>
+<tr class="odd">
+<td>Confusing Hamiltonian and Eulerian</td>
+<td>One concerns vertices, one edges</td>
+<td>State the visited object explicitly</td>
+</tr>
+<tr class="even">
+<td>Subset-sum prune with negative values</td>
+<td>Current sum can later decrease</td>
+<td>Use non-negative-input assumption or a different bound</td>
+</tr>
+<tr class="odd">
+<td>Treating Knight’s Tour heuristic as proof</td>
+<td>A heuristic only orders choices</td>
+<td>Keep backtracking and validate all squares/moves</td>
+</tr>
+</tbody>
+</table>
+<h2 id="revision-tables">27. Revision tables</h2>
+<h3 id="algorithm-complexity-summary">Algorithm complexity summary</h3>
+<table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 23%"/>
+<col style="width: 30%"/>
+<col style="width: 23%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Paradigm</th>
+<th style="text-align: right;">Time</th>
+<th>Auxiliary space / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary search</td>
+<td>Divide &amp; Conquer</td>
+<td style="text-align: right;"><code>Θ(log n)</code></td>
+<td><code>Θ(1)</code> iterative; <code>Θ(log n)</code> recursive</td>
+</tr>
+<tr class="even">
+<td>Quick Sort</td>
+<td>Divide &amp; Conquer</td>
+<td style="text-align: right;">Average <code>Θ(n log n)</code>; worst
+<code>Θ(n²)</code></td>
+<td>Stack <code>Θ(log n)</code> average; <code>Θ(n)</code> worst</td>
+</tr>
+<tr class="odd">
+<td>Merge Sort</td>
+<td>Divide &amp; Conquer</td>
+<td style="text-align: right;"><code>Θ(n log n)</code></td>
+<td><code>Θ(n)</code> array auxiliary</td>
+</tr>
+<tr class="even">
+<td>Karatsuba</td>
+<td>Divide &amp; Conquer</td>
+<td style="text-align: right;"><code>Θ(n^1.585)</code> digit
+operations</td>
+<td>Recursion / big-integer storage</td>
+</tr>
+<tr class="odd">
+<td>Fractional knapsack</td>
+<td>Greedy</td>
+<td style="text-align: right;"><code>Θ(n log n)</code></td>
+<td>Sorting storage depends on implementation</td>
+</tr>
+<tr class="even">
+<td>Job sequencing</td>
+<td>Greedy</td>
+<td style="text-align: right;"><code>O(n log n + n α(D))</code> with
+DSU</td>
+<td><code>O(D)</code> slots/DSU</td>
+</tr>
+<tr class="odd">
+<td>Dijkstra</td>
+<td>Greedy</td>
+<td style="text-align: right;"><code>O((V+E) log V)</code> with binary
+heap</td>
+<td><code>O(V+E)</code> graph + distance data</td>
+</tr>
+<tr class="even">
+<td>Kruskal MST</td>
+<td>Greedy</td>
+<td style="text-align: right;"><code>O(E log E)</code></td>
+<td>DSU <code>O(V)</code></td>
+</tr>
+<tr class="odd">
+<td>Bellman-Ford</td>
+<td>DP-style relaxation</td>
+<td style="text-align: right;"><code>O(VE)</code></td>
+<td><code>O(V)</code> distance array</td>
+</tr>
+<tr class="even">
+<td>Floyd-Warshall</td>
+<td>DP</td>
+<td style="text-align: right;"><code>O(V³)</code></td>
+<td><code>O(V²)</code></td>
+</tr>
+<tr class="odd">
+<td>Binomial coefficients</td>
+<td>DP</td>
+<td style="text-align: right;"><code>O(nr)</code></td>
+<td><code>O(r)</code> with rolling row</td>
+</tr>
+<tr class="even">
+<td>0/1 knapsack</td>
+<td>DP</td>
+<td style="text-align: right;"><code>O(nW)</code></td>
+<td><code>O(nW)</code> or <code>O(W)</code></td>
+</tr>
+<tr class="odd">
+<td>OBST</td>
+<td>DP</td>
+<td style="text-align: right;"><code>O(n³)</code> standard form</td>
+<td><code>O(n²)</code></td>
+</tr>
+<tr class="even">
+<td>0/1 knapsack B&amp;B</td>
+<td>Branch &amp; Bound</td>
+<td style="text-align: right;">Worst-case <code>O(2ⁿ)</code></td>
+<td>Depends on live-node strategy</td>
+</tr>
+<tr class="odd">
+<td>TSP B&amp;B</td>
+<td>Branch &amp; Bound</td>
+<td style="text-align: right;">Exponential / factorial worst case</td>
+<td>Priority queue / partial tours</td>
+</tr>
+<tr class="even">
+<td>N-Queen</td>
+<td>Backtracking</td>
+<td style="text-align: right;">Exponential; <code>O(N!)</code> simple
+upper bound</td>
+<td><code>O(N)</code> placement state</td>
+</tr>
+<tr class="odd">
+<td>Graph coloring</td>
+<td>Backtracking</td>
+<td style="text-align: right;"><code>O(m^V)</code> naive upper
+bound</td>
+<td><code>O(V)</code> assignments + graph</td>
+</tr>
+<tr class="even">
+<td>Hamiltonian path/cycle</td>
+<td>Backtracking</td>
+<td style="text-align: right;"><code>O(V!)</code> simple upper
+bound</td>
+<td><code>O(V)</code> path/visited state</td>
+</tr>
+<tr class="odd">
+<td>Sum of subsets</td>
+<td>Backtracking</td>
+<td style="text-align: right;"><code>O(2ⁿ)</code></td>
+<td><code>O(n)</code> recursion/path</td>
+</tr>
+<tr class="even">
+<td>Knight’s Tour</td>
+<td>Backtracking</td>
+<td style="text-align: right;">Exponential worst case</td>
+<td><code>O(N²)</code> board + recursion</td>
+</tr>
+</tbody>
+</table>
+<h3 id="paradigm-selection-guide">Paradigm selection guide</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>If the problem…</th>
+<th>Consider</th>
+<th>Check before choosing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Splits into independent smaller copies</td>
+<td>Divide &amp; Conquer</td>
+<td>Is combining efficient?</td>
+</tr>
+<tr class="even">
+<td>Has a provably safe local decision</td>
+<td>Greedy</td>
+<td>Can you prove exchange/cut property?</td>
+</tr>
+<tr class="odd">
+<td>Repeats the same subproblems</td>
+<td>Dynamic Programming</td>
+<td>Can you define a finite state and recurrence?</td>
+</tr>
+<tr class="even">
+<td>Seeks an optimum over many combinations</td>
+<td>Branch &amp; Bound</td>
+<td>Can you compute a valid objective bound?</td>
+</tr>
+<tr class="odd">
+<td>Builds a constrained assignment</td>
+<td>Backtracking</td>
+<td>Can invalid prefixes be rejected early?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proof-techniques-to-remember">Proof techniques to remember</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Technique</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loop invariant</td>
+<td>Binary search, partition correctness</td>
+</tr>
+<tr class="even">
+<td>Induction</td>
+<td>Recursive algorithm correctness, DP recurrence</td>
+</tr>
+<tr class="odd">
+<td>Exchange argument</td>
+<td>Fractional knapsack, scheduling proofs</td>
+</tr>
+<tr class="even">
+<td>Cut property</td>
+<td>Minimum spanning tree algorithms</td>
+</tr>
+<tr class="odd">
+<td>Path-length induction</td>
+<td>Bellman-Ford / shortest paths</td>
+</tr>
+<tr class="even">
+<td>Intermediate-set induction</td>
+<td>Floyd-Warshall</td>
+</tr>
+<tr class="odd">
+<td>Bound validity</td>
+<td>Branch &amp; Bound pruning correctness</td>
+</tr>
+<tr class="even">
+<td>Soundness + completeness</td>
+<td>Backtracking enumeration</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 id="verification">Verification, changelog and references</h1>
+<h2 id="verification-results">Verification results</h2>
+<p><strong>Compiler:</strong> g++ 14.2.0 ·
+<code>-std=c++17 -O2 -Wall -Wextra -pedantic</code><br/>
+<strong>Python:</strong> 3.13.5 · standard library only for reference
+verification.<br/>
+<strong>Boost:</strong> Boost Multiprecision header available for
+arbitrary-precision Karatsuba example.</p>
+<h3 id="executed-c-test-outputs">Executed C++ test outputs</h3>
+<p>The test runner compiled five independent C++17 programs and executed
+their assertions. It also performed 100 deterministic random sorting
+comparisons, 80 independent small-knapsack checks and 25 cross-strategy
+Branch &amp; Bound checks.</p>
+<pre class="text"><code>=== 01_divide_conquer ===
+binary_search(16) index = 4; missing key = -1
+quick_sort = -3 0 1 4 7 9 12 
+merge_sort matches quick_sort = true (100 deterministic random cases)
+Karatsuba product = 121932631137021071359549253925
+All divide-and-conquer assertions passed.
+=== 02_greedy ===
+Fractional knapsack maximum value = 240
+Job sequencing profit = 142; slots = 3 1 5 
+Dijkstra from room 0: 0 4 3 5 9 8 14 16 20 22 25 26 31 33 -1 (unreachable = -1)
+Kruskal MST weight = 7
+Negative-edge Dijkstra guard = passed
+All greedy assertions passed.
+=== 03_dynamic_programming ===
+Bellman-Ford distances from 0 = 0 2 7 4 -2 
+Bellman-Ford reachable negative cycle = false; detection test = passed
+Floyd-Warshall distance 0 -&gt; 3 = 6
+C(5,2) = 10
+0/1 knapsack optimum = 7 (items indexed from 0: 0 1 )
+OBST successful-frequency cost = 142
+OBST standard expected cost (p and q) = 2.75
+80 randomized 0/1-knapsack cross-checks = passed
+All dynamic-programming assertions passed.
+=== 04_branch_bound ===
+0/1 knapsack B&amp;B profits: FIFO=115, LIFO=115, LC=115
+Best selected item IDs = 2 3 
+Expanded nodes: FIFO=8, LIFO=11, LC=8
+25 deterministic knapsack cases cross-checked across FIFO/LIFO/LC = passed
+B&amp;B subset sum target 30 found = 5 10 15 
+TSP least-cost B&amp;B optimal tour cost = 80
+All branch-and-bound assertions passed.
+=== 05_backtracking ===
+4-Queens first solution columns (row 0..3) = 1 3 0 2 
+Graph coloring with 3 colors = 1 2 3 2 
+Subset sum target 9 found using = 2 4 3 
+Backtracking 0/1 knapsack maximum profit = 7
+Hamiltonian path exists = true; Hamiltonian cycle exists = true
+5x5 Knight's Tour covers all 25 squares = true
+0   19  8   13  2   
+9   14  1   18  23  
+20  7   22  3   12  
+15  10  5   24  17  
+6   21  16  11  4   
+All backtracking assertions passed.
+Independent Python verification: PASS
+T(n)=2T(n/2)+n, T(1)=1, n=16 -&gt; 80
+T(n)=T(n/2)+1, T(1)=1, n=16 -&gt; 5
+T(n)=T(n-1)+n, T(1)=1, n=10 -&gt; 55
+T(n)=3T(n/2)+n, T(1)=1, n=16 -&gt; 211
+C(5,2) -&gt; 10
+0/1 knapsack example -&gt; 7
+Fractional knapsack example -&gt; 240
+Floyd-Warshall distance 0-&gt;3 -&gt; 6
+Dijkstra 15-room distances -&gt; [0, 4, 3, 5, 9, 8, 14, 16, 20, 22, 25, 26, 31, 33, inf]
+0/1 knapsack DP rows -&gt; [[0, 0, 0, 0, 0, 0], [0, 0, 3, 3, 3, 3], [0, 0, 3, 4, 4, 7], [0, 0, 3, 4, 5, 7], [0, 0, 3, 4, 5, 7]]
+Quicksort first partition -&gt; [3, 1, 0, 4, 7, 12, 9]; pivot index = 3
+Branch-and-bound knapsack exhaustive optimum -&gt; 115
+TSP exhaustive optimum -&gt; 80
+All independent assertions passed.</code></pre>
+<h3 id="independent-python-checks">Independent Python checks</h3>
+<p><code>examples/verify_reference.py</code> independently computes
+recurrence values, 0/1 and fractional knapsack examples, Floyd-Warshall,
+Dijkstra’s 15-room distance vector, brute-force knapsack optimum, TSP
+optimum and the quicksort first-partition trace. All assertions
+passed.</p>
+<h2 id="changelog">Changelog</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.0 · 21 Dec 2026</td>
+<td>Rebuilt using the educational-PDF skill; replaced answer outlines
+with 10 complete model answers, mapped all lab code files, expanded
+practical workbook navigation, included machine-generated coverage
+evidence, and performed full-page rendering and inspection.</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>Initial DAA guide; all units, six self-study topics and seven labs
+mapped; C++17 examples written and executed; independent Python checks
+added; diagrams rendered to static SVG; PDF bookmarks and metadata
+added.</td>
+</tr>
+<tr class="odd">
+<td>1.0 QA corrections</td>
+<td>Corrected the Dijkstra lab’s expected final reachable distance to
+33; corrected the B&amp;B knapsack optimum to 115 after execution; fixed
+an infeasible-state update in the backtracking knapsack code; updated
+Hamiltonian-path search to try every possible start; added standard OBST
+<code>p</code> and <code>q</code> model; added B&amp;B subset-sum
+implementation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations-and-assumptions-register">Limitations and
+assumptions register</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original PCCOE syllabus PDF</td>
+<td>Not supplied; coverage uses the supplied transcription and course
+prompt</td>
+</tr>
+<tr class="even">
+<td>Language/tool choice</td>
+<td>C++17 selected for examples because the prompt permits C++; tested
+with g++ 14.2.0</td>
+</tr>
+<tr class="odd">
+<td>Large integers</td>
+<td>Boost Multiprecision header required by the Karatsuba sample</td>
+</tr>
+<tr class="even">
+<td>Greedy knapsack</td>
+<td>Interpreted as fractional knapsack; 0/1 knapsack is explicitly
+treated under DP and B&amp;B</td>
+</tr>
+<tr class="odd">
+<td>Job sequencing</td>
+<td>Assumes unit-time jobs and profit earned only by finishing by
+deadline</td>
+</tr>
+<tr class="even">
+<td>Dijkstra</td>
+<td>Requires non-negative edge weights</td>
+</tr>
+<tr class="odd">
+<td>B&amp;B TSP code</td>
+<td>Demonstration for a complete, symmetric cost matrix; lower bound and
+assumptions are stated in the code</td>
+</tr>
+<tr class="even">
+<td>Knight’s Tour</td>
+<td>Executed 5×5 open tour with Warnsdorff move ordering; not a
+closed-tour guarantee</td>
+</tr>
+<tr class="odd">
+<td>Historical NPTEL code <code>noc19_cs47</code></td>
+<td>Listed in the supplied course prompt; exact archived page was not
+independently located during this build</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references-sources-used">References — sources used</h2>
+<ol type="1">
+<li>MIT OpenCourseWare, <strong>6.006 Introduction to
+Algorithms</strong>, Spring 2020, lecture notes (sorting, graph
+algorithms, Bellman-Ford, Dijkstra, dynamic programming, complexity). <a class="uri" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/">https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/</a></li>
+<li>MIT OpenCourseWare, <strong>6.046J Introduction to
+Algorithms</strong>, Fall 2005, reading schedule (asymptotic notation,
+recurrences, substitution, Master Method, divide and conquer,
+quicksort). <a class="uri" href="https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/readings/">https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/pages/readings/</a></li>
+<li>NPTEL, <strong>Design and Analysis of Algorithms</strong>, Chennai
+Mathematical Institute course, course outline and lessons (asymptotic
+analysis, sorting, dynamic programming, Bellman-Ford, Floyd-Warshall,
+intractability). <a class="uri" href="https://nptel.ac.in/courses/106106131">https://nptel.ac.in/courses/106106131</a></li>
+<li>Cornell University, <strong>Using the Substitution and Master
+Methods</strong>, CS 3110 recitation notes. <a class="uri" href="https://www.cs.cornell.edu/courses/cs3110/2011sp/Recitations/rec19.htm">https://www.cs.cornell.edu/courses/cs3110/2011sp/Recitations/rec19.htm</a></li>
+<li>Clay Mathematics Institute, <strong>P vs NP</strong>, official
+Millennium Problem description and status. <a class="uri" href="https://www.claymath.org/millennium/p-vs-np/">https://www.claymath.org/millennium/p-vs-np/</a></li>
+<li>University of Illinois Urbana-Champaign, <strong>P, NP, and
+NP-Hardness</strong>, CS/ECE 374 lecture notes (definitions and
+reductions). <a class="uri" href="https://courses.grainger.illinois.edu/cs374al1/fa2026/lectures/NP-hardness.html">https://courses.grainger.illinois.edu/cs374al1/fa2026/lectures/NP-hardness.html</a></li>
+<li>Stephen A. Cook, <strong>The Complexity of Theorem-Proving
+Procedures</strong>, Proceedings of STOC 1971, pp. 151–158. <a class="uri" href="https://apice.unibo.it/bin/view/Publication/TheoremprovingStoc1971">https://apice.unibo.it/bin/view/Publication/TheoremprovingStoc1971</a></li>
+<li>E. W. Dijkstra, <strong>A Note on Two Problems in Connexion with
+Graphs</strong>, <em>Numerische Mathematik</em>, 1, 269–271 (1959). <a class="uri" href="https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF">https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF</a></li>
+<li>A. A. Karatsuba and Yu. Ofman, <strong>Multiplication of Multidigit
+Numbers on Automata</strong>, <em>Soviet Physics Doklady</em>, 7(7),
+1963 (paper presented in 1962). <a class="uri" href="https://www.researchgate.net/profile/Anatolii_Karatsuba/publication/234346907_Multiplication_of_Multidigit_Numbers_on_Automata/links/00b495357e64391356000000.pdf">https://www.researchgate.net/profile/Anatolii_Karatsuba/publication/234346907_Multiplication_of_Multidigit_Numbers_on_Automata/links/00b495357e64391356000000.pdf</a></li>
+<li>P. K. Pandya, IIT Bombay, <strong>Karatsuba Algorithm</strong>, DAA
+lecture notes. <a class="uri" href="https://www.cse.iitb.ac.in/~pandya58/cs218m/Lect7ann.pdf">https://www.cse.iitb.ac.in/~pandya58/cs218m/Lect7ann.pdf</a></li>
+<li>Sercan Kulcu, <strong>Advanced Algorithms: Branch and
+Bound</strong>, lecture notes (FIFO, LIFO and best-first node-selection
+discussion). <a class="uri" href="https://sercankulcu.github.io/files/advanced_algorithms/notes/Chapter_05_Branch_and_Bound_Lecture_Notes.html">https://sercankulcu.github.io/files/advanced_algorithms/notes/Chapter_05_Branch_and_Bound_Lecture_Notes.html</a></li>
+<li>George Washington University, <strong>Algorithms Module 9</strong>,
+Floyd-Warshall dynamic-programming recurrence notes. <a class="uri" href="https://www2.seas.gwu.edu/~simhaweb/alg/modules/module9/module9.html">https://www2.seas.gwu.edu/~simhaweb/alg/modules/module9/module9.html</a></li>
+<li>University of California, Davis, <strong>NP-Completeness and
+Reductions</strong>, Theory of Computation notes (certificate
+verification and Hamiltonian-path example). <a class="uri" href="https://web.cs.ucdavis.edu/~doty/ecs120slides/08b_NP-Completeness-deck.html">https://web.cs.ucdavis.edu/~doty/ecs120slides/08b_NP-Completeness-deck.html</a></li>
+<li>University of Stony Brook, <strong>Dynamic Programming</strong>,
+knapsack recurrence and DP-state notes. <a class="uri" href="https://www3.cs.stonybrook.edu/~pramod.ganapathi/doc/algorithms/dynamicprogramming.html">https://www3.cs.stonybrook.edu/~pramod.ganapathi/doc/algorithms/dynamicprogramming.html</a></li>
+</ol>
+<h3 id="course-recommended-textbooks-from-the-supplied-prompt">Course-recommended
+textbooks from the supplied prompt</h3>
+<ul>
+<li>Ellis Horowitz and Sartaj Sahni, <em>Fundamentals of Computer
+Algorithms</em>.</li>
+<li>Gilles Brassard and Paul Bratley, <em>Fundamentals of
+Algorithmics</em>.</li>
+<li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and
+Clifford Stein, <em>Introduction to Algorithms</em>, 4th edition.</li>
+<li>Michael T. Goodrich and Roberto Tamassia, <em>Algorithm Design and
+Applications</em> / relevant algorithm-design text.</li>
+<li>Parag Dave, <em>Design and Analysis of Algorithms</em>.</li>
+</ul>
+<p>These books are listed because they appear in the supplied course
+prompt. The web-linked references above are the sources directly
+consulted during this guide’s preparation.</p>
+</body>
+</html>

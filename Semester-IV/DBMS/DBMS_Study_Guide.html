@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="OpenAI educational reference guide" name="author"/>
+<title>Database Management Systems — BCE24PC08 | Version 2.0</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<link href="theme.css" rel="stylesheet"/>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Database Management Systems — BCE24PC08</h1>
+<p class="author">OpenAI educational reference guide</p>
+</header>
+<section class="cover" id="database-management-systems">
+<h1>DATABASE MANAGEMENT SYSTEMS</h1>
+<h2 id="exam-ready-study-and-practical-reference-guide">Exam-ready study
+and practical reference guide</h2>
+<p><strong>Course:</strong> BCE24PC08 · S.Y. B.Tech Computer Engineering
+· Semester IV<br/>
+<strong>Institution / regulation:</strong> PCCOE · Regulation 2023 ·
+syllabus context 2026–27<br/>
+<strong>Audience:</strong> Second-year undergraduate Computer
+Engineering<br/>
+<strong>Version:</strong> 2.0 · <strong>Prepared:</strong> 21 December
+2026<br/>
+<strong>Theory target:</strong> MySQL Community Server 8.4.13.1
+LTS<br/>
+<strong>NoSQL target:</strong> MongoDB Community Server 8.0.41 /
+<code>mongosh</code><br/>
+<strong>Build pipeline:</strong> Path B · Pandoc 3.1.11.1 · WeasyPrint
+68.0 · PyMuPDF 1.26.7<br/>
+<strong>Tested on:</strong> Python 3.13.5 for calculations; document
+built with the versions above. Database servers unavailable.<br/>
+<strong>Execution status:</strong> Python verification executed; MySQL
+and MongoDB examples not executed in this environment.</p>
+<p><strong>Purpose:</strong> one coherent guide for understanding DBMS
+theory, writing SQL, solving normalization and transaction problems,
+completing practicals, and preparing 7–8 mark answers.</p>
+</section>
+<blockquote>
+<p><strong>Source limitation.</strong> This guide is based on the DBMS
+syllabus transcription and DBMS prompt supplied in this conversation.
+The original university syllabus PDF was not uploaded, so the wording
+and marks scheme have not been independently compared with the primary
+PDF. A discrepancy register is included near the end.</p>
+</blockquote>
+<h2 id="how-to-use-this-guide">How to use this guide</h2>
+<ol type="1">
+<li>Read the concept and diagram first; then trace the running
+college-registration example.</li>
+<li>Run the supplied setup script in a <strong>disposable</strong> MySQL
+or MongoDB practice instance. The scripts are version-targeted but are
+<strong>not represented as executed</strong> in this build.</li>
+<li>For exam preparation, use the boxed answer structures: define the
+term, draw the labelled diagram/table, explain the steps, give one
+example, and conclude.</li>
+<li>For practical preparation, use the ten-lab checklist and viva
+prompts. Do not run destructive commands on data you need.</li>
+</ol>
+<h3 id="course-snapshot">Course snapshot</h3>
+<table>
+<colgroup>
+<col style="width: 42%"/>
+<col style="width: 57%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th style="text-align: right;">Supplied course context</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Course code</td>
+<td style="text-align: right;">BCE24PC08</td>
+</tr>
+<tr class="even">
+<td>Credits</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>Teaching load</td>
+<td style="text-align: right;">L = 3, P = 4; 45 lecture hours in the
+supplied detailed prompt</td>
+</tr>
+<tr class="even">
+<td>Marks</td>
+<td style="text-align: right;">FA 40 + SA 60 + TW 50 + Oral 50 =
+200</td>
+</tr>
+<tr class="odd">
+<td>Main outcomes</td>
+<td style="text-align: right;">ER design; SQL; normalization;
+transaction management; NoSQL / MongoDB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Learning sequence:</strong> model the data → create relations
+→ query safely → normalize → reason about concurrent transactions →
+choose relational or NoSQL structures.</p>
+<h2 id="syllabus-coverage-map">Syllabus coverage map</h2>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Syllabus coverage</th>
+<th>Guide sections</th>
+<th>Practical / self-study coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>DBMS purpose, applications, views of data, languages, structure,
+data models</td>
+<td>1–2</td>
+<td>Architecture and data independence</td>
+</tr>
+<tr class="even">
+<td>I</td>
+<td>ER/EER entities, attributes, relationships, constraints, keys,
+design issues/process, ER-to-table conversion</td>
+<td>3–4</td>
+<td>Lab 1: real problem → ERD → tables</td>
+</tr>
+<tr class="odd">
+<td>I</td>
+<td>Codd’s relational paper</td>
+<td>5</td>
+<td>Self-study note and primary reference</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>SQL characteristics, data types, literals, DDL/DML/DCL/TCL,
+operators</td>
+<td>6–8</td>
+<td>Labs 2–4</td>
+</tr>
+<tr class="odd">
+<td>II</td>
+<td>SELECT, clauses, predicates, joins, set membership/comparison, tuple
+variables, ordering</td>
+<td>9</td>
+<td>Labs 4, 6, 7</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>Views, set operations, aggregates, SQL functions, nested
+queries</td>
+<td>10–11</td>
+<td>Labs 5–7</td>
+</tr>
+<tr class="odd">
+<td>II</td>
+<td>Online shopping and why SQL survived</td>
+<td>12</td>
+<td>Self-study comparison</td>
+</tr>
+<tr class="even">
+<td>III</td>
+<td>Relational model, attributes/domains, Codd’s 12 rules, integrity
+constraints</td>
+<td>13–14</td>
+<td>Constraint examples</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>Good design, atomic domains, 1NF, 2NF, 3NF, BCNF</td>
+<td>15</td>
+<td>Lab 1: normalization</td>
+</tr>
+<tr class="even">
+<td>III</td>
+<td>Aadhaar database design</td>
+<td>16</td>
+<td>Privacy-aware conceptual case study</td>
+</tr>
+<tr class="odd">
+<td>IV</td>
+<td>Transaction concept/states, ACID, schedules, serial schedules,
+conflict/view serializability</td>
+<td>17–18</td>
+<td>Schedule traces and precedence graph</td>
+</tr>
+<tr class="even">
+<td>IV</td>
+<td>Recoverability, non-recoverable schedules, cascading aborts</td>
+<td>19</td>
+<td>Schedule classification</td>
+</tr>
+<tr class="odd">
+<td>IV</td>
+<td>Lock/timestamp control, deadlock handling</td>
+<td>20</td>
+<td>Lock table and wait-for graph</td>
+</tr>
+<tr class="even">
+<td>IV</td>
+<td>Shadow paging and log-based recovery</td>
+<td>21</td>
+<td>Recovery trace</td>
+</tr>
+<tr class="odd">
+<td>IV</td>
+<td>Jim Gray and banking</td>
+<td>22</td>
+<td>Self-study case note</td>
+</tr>
+<tr class="even">
+<td>V</td>
+<td>Distributed DB advantages/disadvantages, CAP</td>
+<td>23–24</td>
+<td>Architecture / partition example</td>
+</tr>
+<tr class="odd">
+<td>V</td>
+<td>Structured, semi-structured, unstructured; NoSQL types; BASE; ACID
+vs BASE; RDBMS vs NoSQL</td>
+<td>24</td>
+<td>Model-selection table</td>
+</tr>
+<tr class="even">
+<td>V</td>
+<td>MongoDB CRUD, aggregation, MapReduce syntax</td>
+<td>25–26</td>
+<td>Labs 8–10</td>
+</tr>
+<tr class="odd">
+<td>V</td>
+<td>WhatsApp / Instagram and Aadhaar case study</td>
+<td>27</td>
+<td>Self-study and source discipline</td>
+</tr>
+<tr class="even">
+<td>All</td>
+<td>Ten listed practical assignments</td>
+<td>28</td>
+<td>SQL group and MongoDB group</td>
+</tr>
+<tr class="odd">
+<td>All</td>
+<td>Exam answers, revision, common errors</td>
+<td>29–31</td>
+<td>Model answers and checklists</td>
+</tr>
+</tbody>
+</table>
+<h2 id="running-example-college-course-registration">Running example:
+college course registration</h2>
+<p>Use one database throughout the guide. A student may register for
+many courses, and each course may have many students. The many-to-many
+relationship is represented by the <code>ENROLLMENT</code> relation.</p>
+<figure>
+<img alt="Figure 1. College registration ER model" src="diagrams/college_erd.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 1. College registration ER
+model</figcaption>
+</figure>
+<p><strong>Relational schema (PK = primary key; FK = foreign
+key):</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Relation</th>
+<th>Attributes</th>
+<th>Key / relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DEPARTMENT</code></td>
+<td><code>dept_id</code>, <code>dept_name</code></td>
+<td>PK <code>dept_id</code>; <code>dept_name</code> unique</td>
+</tr>
+<tr class="even">
+<td><code>STUDENT</code></td>
+<td><code>student_id</code>, <code>full_name</code>, <code>email</code>,
+<code>dept_id</code>, <code>join_year</code></td>
+<td>PK <code>student_id</code>; FK <code>dept_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>INSTRUCTOR</code></td>
+<td><code>instructor_id</code>, <code>instructor_name</code>,
+<code>dept_id</code></td>
+<td>PK <code>instructor_id</code>; FK <code>dept_id</code></td>
+</tr>
+<tr class="even">
+<td><code>COURSE</code></td>
+<td><code>course_id</code>, <code>title</code>, <code>credits</code>,
+<code>dept_id</code>, <code>instructor_id</code></td>
+<td>PK <code>course_id</code>; FKs to department and instructor</td>
+</tr>
+<tr class="odd">
+<td><code>ENROLLMENT</code></td>
+<td><code>student_id</code>, <code>course_id</code>, <code>term</code>,
+<code>grade</code></td>
+<td>Composite PK (<code>student_id</code>, <code>course_id</code>,
+<code>term</code>); two FKs</td>
+</tr>
+</tbody>
+</table>
+<p>The setup data contains four students, three courses and five
+enrollments. The guide’s Python reference checker validates those
+counts, key uniqueness, referential integrity, selected
+functional-dependency closures, a precedence-graph example, and a
+transfer arithmetic invariant. It does <strong>not</strong> emulate a
+MySQL or MongoDB server.</p>
+<h2 id="contents">Contents</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Jump to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit I — Database foundations and ER modelling</td>
+<td><a href="#unit-i">Unit I</a></td>
+</tr>
+<tr class="even">
+<td>Unit II — SQL and relational querying</td>
+<td><a href="#unit-ii">Unit II</a></td>
+</tr>
+<tr class="odd">
+<td>Unit III — Relational model and normalization</td>
+<td><a href="#unit-iii">Unit III</a></td>
+</tr>
+<tr class="even">
+<td>Unit IV — Transactions, concurrency and recovery</td>
+<td><a href="#unit-iv">Unit IV</a></td>
+</tr>
+<tr class="odd">
+<td>Unit V — Distributed databases, NoSQL and MongoDB</td>
+<td><a href="#unit-v">Unit V</a></td>
+</tr>
+<tr class="even">
+<td>Ten practical assignments</td>
+<td><a href="#practical-workbook">Practical workbook</a></td>
+</tr>
+<tr class="odd">
+<td>Model answers and revision</td>
+<td><a href="#exam-preparation">Exam preparation</a></td>
+</tr>
+<tr class="even">
+<td>Verification and references</td>
+<td><a href="#verification">Verification</a></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<hr/>
+<h1 id="unit-i">UNIT I — Database foundations and ER modelling</h1>
+<h2 id="dbms-fundamentals">1. DBMS fundamentals</h2>
+<p>A <strong>database</strong> is an organized collection of related
+data. A <strong>database management system (DBMS)</strong> is software
+that defines, stores, retrieves, updates and controls access to that
+data. A <strong>database system</strong> includes the database, DBMS,
+applications, users, procedures and underlying hardware.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>File-based approach</th>
+<th>DBMS approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Each application may maintain its own files</td>
+<td>Shared, managed data with controlled access</td>
+</tr>
+<tr class="even">
+<td>Duplication can cause inconsistent copies</td>
+<td>Constraints and transactions help maintain consistency</td>
+</tr>
+<tr class="odd">
+<td>Application code handles file formats and recovery</td>
+<td>DBMS provides query, authorization, concurrency and recovery
+services</td>
+</tr>
+<tr class="even">
+<td>Ad hoc querying is difficult</td>
+<td>Declarative query languages such as SQL are available</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why use a DBMS?</strong> Controlled redundancy, data sharing,
+integrity constraints, authorization, concurrent access,
+backup/recovery, data independence and standardized query interfaces. A
+DBMS also adds cost and complexity: it needs administration, storage,
+tuning and operational care.</p>
+<h3 id="views-of-data-and-data-independence">Views of data and data
+independence</h3>
+<ul>
+<li><strong>Physical/internal level:</strong> how bytes, pages, files
+and indexes are organized.</li>
+<li><strong>Logical/conceptual level:</strong> which entities,
+attributes, relationships and constraints exist.</li>
+<li><strong>External/view level:</strong> the subset or representation
+exposed to a particular user/application.</li>
+<li><strong>Physical data independence:</strong> changing storage
+structures without changing the conceptual schema or application
+meaning.</li>
+<li><strong>Logical data independence:</strong> changing the conceptual
+schema while preserving required external views and application
+contracts. It is generally harder to achieve.</li>
+</ul>
+<figure>
+<img alt="Figure 2. Three-schema architecture" src="diagrams/three_schema.svg" style="width:92.0%"/>
+<figcaption aria-hidden="true">Figure 2. Three-schema
+architecture</figcaption>
+</figure>
+<p><strong>Example:</strong> adding a B-tree index on
+<code>STUDENT(dept_id)</code> is normally a physical-level change.
+Adding a required column to a logical table is a logical-level change
+and may require updating dependent views or applications.</p>
+<div class="callout exam">
+<p><strong>7–8 mark answer pattern — DBMS and three-schema
+architecture</strong><br/>
+Define database, DBMS and database system. Explain the three levels with
+a labelled diagram. Define logical and physical data independence and
+give one example of each. Close with the benefits of abstraction: users
+need not manage low-level storage details.</p>
+</div>
+<h2 id="data-models-dbms-languages-and-system-structure">2. Data models,
+DBMS languages and system structure</h2>
+<p>A <strong>data model</strong> is a set of concepts used to describe
+data, relationships, constraints and operations.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Main representation</th>
+<th>Example / use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hierarchical</td>
+<td>Tree; one parent per child in its basic form</td>
+<td>Directory-like structures</td>
+</tr>
+<tr class="even">
+<td>Network</td>
+<td>Records connected by set/pointer relationships</td>
+<td>Complex navigational relationships</td>
+</tr>
+<tr class="odd">
+<td>Relational</td>
+<td>Relations (tables), tuples (rows), attributes (columns)</td>
+<td>MySQL, PostgreSQL</td>
+</tr>
+<tr class="even">
+<td>Entity–relationship</td>
+<td>Conceptual entities and relationships</td>
+<td>Database design before implementation</td>
+</tr>
+<tr class="odd">
+<td>Object-oriented</td>
+<td>Objects, identity, state and behavior</td>
+<td>Domain models with complex objects</td>
+</tr>
+<tr class="even">
+<td>Document</td>
+<td>Self-contained documents, often JSON-like</td>
+<td>MongoDB</td>
+</tr>
+<tr class="odd">
+<td>Key–value</td>
+<td>Key maps to a value</td>
+<td>Cache and session storage</td>
+</tr>
+<tr class="even">
+<td>Graph</td>
+<td>Nodes and edges</td>
+<td>Relationship-heavy queries</td>
+</tr>
+<tr class="odd">
+<td>Wide-column</td>
+<td>Rows with flexible column families</td>
+<td>Large distributed workloads</td>
+</tr>
+</tbody>
+</table>
+<h3 id="database-languages">Database languages</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Language family</th>
+<th>Purpose</th>
+<th>Typical statements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DDL</td>
+<td>Define or alter schema objects</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td>
+</tr>
+<tr class="even">
+<td>DML</td>
+<td>Read and modify rows</td>
+<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>,
+<code>DELETE</code></td>
+</tr>
+<tr class="odd">
+<td>DCL</td>
+<td>Control privileges</td>
+<td><code>GRANT</code>, <code>REVOKE</code></td>
+</tr>
+<tr class="even">
+<td>TCL</td>
+<td>Control transactions</td>
+<td><code>START TRANSACTION</code>, <code>COMMIT</code>,
+<code>ROLLBACK</code>, <code>SAVEPOINT</code></td>
+</tr>
+</tbody>
+</table>
+<p>The exact classification of <code>SELECT</code> can differ between
+teaching taxonomies; in practical SQL it is the query statement and is
+often grouped with DML. Use the classification expected by the course
+while understanding the operation itself.</p>
+<h3 id="simplified-dbms-components">Simplified DBMS components</h3>
+<p>A DBMS commonly contains a query processor (parser, validator and
+optimizer), execution engine, storage manager, buffer manager,
+transaction/concurrency manager, recovery manager, catalog/metadata and
+authorization mechanisms. Product architectures vary; the diagram is a
+conceptual pipeline, not a promise that every engine has identical
+internal modules.</p>
+<figure>
+<img alt="Figure 3. Simplified query-processing pipeline" src="diagrams/query_pipeline.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 3. Simplified query-processing
+pipeline</figcaption>
+</figure>
+<p><strong>Tuple / record / row:</strong> one occurrence in a relation.
+<strong>Attribute / field / column:</strong> a named property.
+<strong>Domain:</strong> the allowed set of values for an attribute.
+<strong>Catalog/data dictionary:</strong> metadata describing database
+objects, columns, constraints and privileges.</p>
+<h2 id="er-modelling-entities-attributes-relationships-and-keys">3. ER
+modelling: entities, attributes, relationships and keys</h2>
+<p>An <strong>entity</strong> is a distinguishable real-world object or
+concept, such as a student. An <strong>entity set</strong> is a
+collection of entities of the same type. An <strong>attribute</strong>
+describes an entity or relationship. A <strong>relationship</strong>
+associates entities.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ER concept</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simple attribute</td>
+<td>Cannot be meaningfully divided for the model</td>
+<td><code>join_year</code></td>
+</tr>
+<tr class="even">
+<td>Composite attribute</td>
+<td>Has components</td>
+<td><code>address</code> → street, city, postal code</td>
+</tr>
+<tr class="odd">
+<td>Single-valued</td>
+<td>One value per entity occurrence</td>
+<td>date of birth</td>
+</tr>
+<tr class="even">
+<td>Multivalued</td>
+<td>Several values per entity</td>
+<td>phone numbers</td>
+</tr>
+<tr class="odd">
+<td>Derived</td>
+<td>Computed from other stored facts</td>
+<td>age derived from date of birth</td>
+</tr>
+<tr class="even">
+<td>Key attribute</td>
+<td>Uniquely identifies an entity</td>
+<td><code>student_id</code></td>
+</tr>
+<tr class="odd">
+<td>Weak entity</td>
+<td>Cannot be uniquely identified without an owner entity</td>
+<td>dependent of an employee</td>
+</tr>
+</tbody>
+</table>
+<h3 id="keys">Keys</h3>
+<ul>
+<li><strong>Superkey:</strong> any attribute set that uniquely
+identifies tuples; it may contain unnecessary attributes.</li>
+<li><strong>Candidate key:</strong> a minimal superkey.</li>
+<li><strong>Primary key:</strong> the candidate key chosen as the main
+identifier.</li>
+<li><strong>Alternate key:</strong> a candidate key not chosen as
+primary.</li>
+<li><strong>Composite key:</strong> a key containing more than one
+attribute.</li>
+<li><strong>Foreign key:</strong> attribute(s) in one relation
+referencing a candidate/primary key in another (or the same)
+relation.</li>
+</ul>
+<h3 id="relationship-constraints">Relationship constraints</h3>
+<p><strong>Cardinality</strong> describes how many entities can
+participate: 1:1, 1:N or M:N. <strong>Participation</strong> describes
+whether participation is total/mandatory or partial/optional. Min–max
+notation can be written <code>(min,max)</code>, for example a student
+may have <code>(0,N)</code> enrollments and each enrollment has exactly
+<code>(1,1)</code> student.</p>
+<p><strong>Design process:</strong> collect requirements → identify
+entity sets → identify attributes and candidate keys → identify
+relationships and cardinalities → add integrity constraints → validate
+with representative queries and edge cases → convert to relations.</p>
+<p><strong>Common design issues:</strong> modelling a relationship as an
+entity when it has its own attributes; storing multivalued values in a
+single scalar column; confusing an attribute with an entity; omitting
+optionality; selecting a nonminimal key; and creating redundant
+relationships that can disagree.</p>
+<h2 id="ereer-features-and-conversion-to-relations">4. ER/EER features
+and conversion to relations</h2>
+<p><strong>EER (Enhanced ER)</strong> extends ER with concepts such as
+specialization/generalization, inheritance, disjoint/overlapping
+subclasses, total/partial completeness and aggregation. Example:
+<code>PERSON</code> can be generalized into <code>STUDENT</code> and
+<code>INSTRUCTOR</code>; a person may be assigned to one or both
+subclasses depending on the business rule.</p>
+<h3 id="er-to-relational-mapping-rules">ER-to-relational mapping
+rules</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ER construct</th>
+<th>Common relational mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strong entity</td>
+<td>One relation; simple attributes become columns; choose primary
+key</td>
+</tr>
+<tr class="even">
+<td>Composite attribute</td>
+<td>Store its meaningful atomic components as columns</td>
+</tr>
+<tr class="odd">
+<td>Multivalued attribute</td>
+<td>Separate relation containing owner key + value; composite key often
+uses both</td>
+</tr>
+<tr class="even">
+<td>1:1 relationship</td>
+<td>Place a FK on one side, normally where participation is total;
+enforce <code>UNIQUE</code> as needed</td>
+</tr>
+<tr class="odd">
+<td>1:N relationship</td>
+<td>Put the FK on the N-side</td>
+</tr>
+<tr class="even">
+<td>M:N relationship</td>
+<td>Create a bridge relation with FKs to both sides; add relationship
+attributes</td>
+</tr>
+<tr class="odd">
+<td>N-ary relationship</td>
+<td>Create a relation containing FKs to participating entities and
+relationship attributes</td>
+</tr>
+<tr class="even">
+<td>Weak entity</td>
+<td>Include owner PK as FK; combine owner key with partial key for
+primary key</td>
+</tr>
+<tr class="odd">
+<td>Specialization</td>
+<td>Choose a documented strategy: one table for hierarchy, one per
+subtype, or superclass + subclass tables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Running example:</strong> <code>STUDENT</code> ↔︎
+<code>COURSE</code> is M:N, so create
+<code>ENROLLMENT(student_id, course_id, term, grade)</code>.
+<code>grade</code> belongs to the registration relationship, not to the
+student or course alone.</p>
+<div class="callout mistake">
+<p><strong>Common mistake:</strong> storing <code>course_1</code>,
+<code>course_2</code>, <code>course_3</code> columns in
+<code>STUDENT</code>. This creates repeating groups, limits the number
+of courses, complicates searching and violates first normal form. Use a
+separate <code>ENROLLMENT</code> relation.</p>
+</div>
+<h2 id="self-study-codds-relational-paper">5. Self-study: Codd’s
+relational paper</h2>
+<p>E. F. Codd’s paper <em>A Relational Model of Data for Large Shared
+Data Banks</em> was published in the June 1970 issue of
+<em>Communications of the ACM</em>. It proposed representing data using
+relations and separating users/applications from physical representation
+details. The IBM research record is listed in References [R5].</p>
+<p><strong>Why it mattered:</strong> it shifted database access toward a
+logical, declarative relational model, rather than requiring
+applications to navigate physical pointer structures. The idea underpins
+relational theory, SQL systems and logical data independence.</p>
+<p><strong>Check your understanding:</strong> What problem does data
+independence solve? Why is an M:N relationship represented by a bridge
+relation? What is the difference between a candidate key and a foreign
+key?</p>
+<hr/>
+<h1 id="unit-ii">UNIT II — SQL and relational querying</h1>
+<h2 id="sql-characteristics-and-advantages">6. SQL: characteristics and
+advantages</h2>
+<p><strong>SQL (Structured Query Language)</strong> is a declarative
+language for defining and manipulating relational data. A query states
+<em>what</em> result is required; the DBMS chooses an execution plan for
+<em>how</em> to obtain it.</p>
+<p>Advantages include a standardized relational interface, expressive
+joins and aggregates, declarative queries, constraints, transaction
+support, views, access control and broad ecosystem support. SQL is not
+identical across vendors: data types, functions, identity syntax,
+procedural features and some operators vary.</p>
+<h2 id="data-types-literals-and-operators">7. Data types, literals and
+operators</h2>
+<h3 id="practical-mysql-type-selection">Practical MySQL type
+selection</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Examples</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Integer</td>
+<td><code>TINYINT</code>, <code>SMALLINT</code>, <code>INT</code>,
+<code>BIGINT</code></td>
+<td>Counts, identifiers, whole numbers</td>
+</tr>
+<tr class="even">
+<td>Exact numeric</td>
+<td><code>DECIMAL(p,s)</code></td>
+<td>Money, fixed-precision quantities</td>
+</tr>
+<tr class="odd">
+<td>Approximate numeric</td>
+<td><code>FLOAT</code>, <code>DOUBLE</code></td>
+<td>Approximate scientific values</td>
+</tr>
+<tr class="even">
+<td>Character</td>
+<td><code>CHAR(n)</code>, <code>VARCHAR(n)</code>,
+<code>TEXT</code></td>
+<td>Fixed/variable text</td>
+</tr>
+<tr class="odd">
+<td>Date/time</td>
+<td><code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>,
+<code>TIMESTAMP</code></td>
+<td>Calendar and time values</td>
+</tr>
+<tr class="even">
+<td>Binary</td>
+<td><code>BINARY</code>, <code>VARBINARY</code>, <code>BLOB</code></td>
+<td>Bytes and binary payloads</td>
+</tr>
+<tr class="odd">
+<td>Boolean-like</td>
+<td><code>BOOLEAN</code> (alias-style usage)</td>
+<td>Usually represented by a small integer type in MySQL</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>DECIMAL</code> rather than floating-point for currency-like
+values. Choose a column type from the domain and permitted range; do not
+use a string for every value.</p>
+<p><strong>Literals:</strong> numeric <code>42</code>; string
+<code>'Database'</code>; date <code>'2026-12-20'</code>;
+<code>NULL</code> for unknown/missing value. SQL string literals use
+single quotes. <code>NULL</code> is not equal to any value, including
+itself; use <code>IS NULL</code> or <code>IS NOT NULL</code>.</p>
+<h3 id="operator-groups">Operator groups</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Operators</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arithmetic</td>
+<td><code>+ - * / %</code></td>
+<td><code>credits * 2</code></td>
+</tr>
+<tr class="even">
+<td>Comparison</td>
+<td><code>= &lt;&gt; != &lt; &lt;= &gt; &gt;=</code></td>
+<td><code>credits &gt;= 4</code></td>
+</tr>
+<tr class="odd">
+<td>Logical</td>
+<td><code>AND OR NOT</code></td>
+<td><code>dept_id = 10 AND join_year &gt;= 2025</code></td>
+</tr>
+<tr class="even">
+<td>Membership</td>
+<td><code>IN</code>, <code>NOT IN</code></td>
+<td><code>dept_id IN (10,20)</code></td>
+</tr>
+<tr class="odd">
+<td>Range</td>
+<td><code>BETWEEN ... AND ...</code></td>
+<td><code>join_year BETWEEN 2024 AND 2026</code></td>
+</tr>
+<tr class="even">
+<td>Pattern</td>
+<td><code>LIKE</code>, <code>%</code>, <code>_</code></td>
+<td><code>full_name LIKE 'A%'</code></td>
+</tr>
+<tr class="odd">
+<td>Existence</td>
+<td><code>EXISTS</code>, <code>NOT EXISTS</code></td>
+<td>correlated subquery</td>
+</tr>
+<tr class="even">
+<td>Null test</td>
+<td><code>IS NULL</code>, <code>IS NOT NULL</code></td>
+<td><code>grade IS NULL</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>NOT IN</code> can behave unexpectedly when its subquery
+produces <code>NULL</code>; <code>NOT EXISTS</code> is often safer for
+anti-join logic.</p>
+<h2 id="ddl-dml-dcl-and-tcl">8. DDL, DML, DCL and TCL</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="co">-- DDL: define schema</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> department (</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a>  dept_id <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a>  dept_name <span class="dt">VARCHAR</span>(<span class="dv">60</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a>);</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> department <span class="kw">ADD</span> <span class="kw">COLUMN</span> campus <span class="dt">VARCHAR</span>(<span class="dv">40</span>);</span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="co">-- DML: modify and query rows</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> department (dept_id, dept_name) <span class="kw">VALUES</span> (<span class="dv">10</span>, <span class="st">'Computer Engineering'</span>);</span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> department;</span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="kw">UPDATE</span> department <span class="kw">SET</span> dept_name <span class="op">=</span> <span class="st">'Computer Engineering'</span> <span class="kw">WHERE</span> dept_id <span class="op">=</span> <span class="dv">10</span>;</span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> department <span class="kw">WHERE</span> dept_id <span class="op">=</span> <span class="dv">10</span>;</span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a></span>
+<span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a><span class="co">-- DCL: privileges (requires suitable administrative authority)</span></span>
+<span id="cb1-16"><a aria-hidden="true" href="#cb1-16" tabindex="-1"></a><span class="kw">GRANT</span> <span class="kw">SELECT</span> <span class="kw">ON</span> dbms_pilot.<span class="op">*</span> <span class="kw">TO</span> <span class="st">'dbms_reader'</span>@<span class="st">'localhost'</span>;</span>
+<span id="cb1-17"><a aria-hidden="true" href="#cb1-17" tabindex="-1"></a><span class="kw">REVOKE</span> <span class="kw">SELECT</span> <span class="kw">ON</span> dbms_pilot.<span class="op">*</span> <span class="kw">FROM</span> <span class="st">'dbms_reader'</span>@<span class="st">'localhost'</span>;</span>
+<span id="cb1-18"><a aria-hidden="true" href="#cb1-18" tabindex="-1"></a></span>
+<span id="cb1-19"><a aria-hidden="true" href="#cb1-19" tabindex="-1"></a><span class="co">-- TCL: transactions</span></span>
+<span id="cb1-20"><a aria-hidden="true" href="#cb1-20" tabindex="-1"></a><span class="kw">START</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb1-21"><a aria-hidden="true" href="#cb1-21" tabindex="-1"></a><span class="kw">UPDATE</span> bank_account <span class="kw">SET</span> balance <span class="op">=</span> balance <span class="op">-</span> <span class="dv">100</span> <span class="kw">WHERE</span> account_id <span class="op">=</span> <span class="dv">9001</span>;</span>
+<span id="cb1-22"><a aria-hidden="true" href="#cb1-22" tabindex="-1"></a><span class="kw">ROLLBACK</span>;</span></code></pre></div>
+<h3 id="do-not-confuse-delete-truncate-and-drop">Do not confuse DELETE,
+TRUNCATE and DROP</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%"/>
+<col style="width: 21%"/>
+<col style="width: 28%"/>
+<col style="width: 28%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statement</th>
+<th>Effect</th>
+<th style="text-align: right;"><code>WHERE</code>?</th>
+<th style="text-align: right;">Table definition remains?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DELETE FROM t WHERE ...</code></td>
+<td>Removes selected rows</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr class="even">
+<td><code>DELETE FROM t</code></td>
+<td>Removes all rows, row-by-row semantics</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr class="odd">
+<td><code>TRUNCATE TABLE t</code></td>
+<td>Empties the table using DDL-like semantics</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr class="even">
+<td><code>DROP TABLE t</code></td>
+<td>Removes the table object and its data</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">No</td>
+</tr>
+</tbody>
+</table>
+<p>Exact transactional and identity-reset behavior is DBMS-specific. In
+MySQL, <code>TRUNCATE TABLE</code> is DDL and causes an implicit commit;
+do not assume it can be rolled back like an ordinary
+<code>DELETE</code>.</p>
+<h3 id="minimal-schema-pattern">Minimal schema pattern</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> enrollment (</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  student_id <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>  course_id <span class="dt">VARCHAR</span>(<span class="dv">10</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>  term <span class="dt">CHAR</span>(<span class="dv">5</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a>  grade <span class="dt">VARCHAR</span>(<span class="dv">2</span>),</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a>  <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (student_id, course_id, term),</span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a>  <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (student_id) <span class="kw">REFERENCES</span> student(student_id),</span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a>  <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (course_id) <span class="kw">REFERENCES</span> course(course_id)</span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a>) ENGINE <span class="op">=</span> InnoDB;</span></code></pre></div>
+<p>A primary key is unique and not null. A foreign key enforces a
+reference to a matching parent key. In MySQL, InnoDB checks foreign keys
+and needs suitable indexes on referencing and referenced columns
+[R3].</p>
+<div class="callout exam">
+<p><strong>Exam tip:</strong> in a 7–8 mark question on SQL command
+types, state the purpose of each category, list at least three correct
+commands, and write one compact example. Do not classify
+<code>COMMIT</code> as DML; it is TCL.</p>
+</div>
+<h2 id="select-filtering-joins-and-ordering">9. SELECT, filtering, joins
+and ordering</h2>
+<h3 id="logical-clause-order">Logical clause order</h3>
+<p>A useful conceptual order is:</p>
+<p><code>FROM / JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code>
+→ <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> →
+<code>ORDER BY</code> → <code>LIMIT</code>.</p>
+<p>This is a logical explanation, not the literal order in which the
+parser reads the SQL text. The written syntax begins with
+<code>SELECT</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="kw">SELECT</span> s.student_id, s.full_name, c.title, e.grade</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="kw">FROM</span> enrollment <span class="kw">AS</span> e</span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a><span class="kw">JOIN</span> student <span class="kw">AS</span> s <span class="kw">ON</span> s.student_id <span class="op">=</span> e.student_id</span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a><span class="kw">JOIN</span> course  <span class="kw">AS</span> c <span class="kw">ON</span> c.course_id <span class="op">=</span> e.course_id</span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a><span class="kw">WHERE</span> e.term <span class="op">=</span> <span class="st">'2026S'</span></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> s.full_name <span class="kw">ASC</span>, c.title <span class="kw">ASC</span>;</span></code></pre></div>
+<p><strong>Table aliases</strong> (<code>s</code>, <code>c</code>,
+<code>e</code>) are tuple variables / range variables: they name a
+relation instance inside the query. Qualify columns when two joined
+tables share a column name.</p>
+<h3 id="join-types">Join types</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Join</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INNER JOIN</code></td>
+<td>Only matching row pairs</td>
+</tr>
+<tr class="even">
+<td><code>LEFT JOIN</code></td>
+<td>Every left row, plus matching right columns; unmatched right columns
+become <code>NULL</code></td>
+</tr>
+<tr class="odd">
+<td><code>RIGHT JOIN</code></td>
+<td>Every right row, plus matching left columns</td>
+</tr>
+<tr class="even">
+<td><code>CROSS JOIN</code></td>
+<td>Cartesian product</td>
+</tr>
+<tr class="odd">
+<td>Self join</td>
+<td>One table joined to another instance of itself</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example — students and course registrations:</strong> the
+query above returns one output row per matching enrollment. If a student
+is not enrolled, an inner join omits them; use <code>LEFT JOIN</code>
+from <code>student</code> when you need to retain all students.</p>
+<h3 id="set-operations">Set operations</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+<th>Duplicate behavior by default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>UNION</code></td>
+<td>Rows in either result</td>
+<td>Removes duplicates</td>
+</tr>
+<tr class="even">
+<td><code>INTERSECT</code></td>
+<td>Rows common to both results</td>
+<td>Removes duplicates</td>
+</tr>
+<tr class="odd">
+<td><code>EXCEPT</code></td>
+<td>Rows in first result but not second</td>
+<td>Removes duplicates</td>
+</tr>
+</tbody>
+</table>
+<p>MySQL 8.4 documents all three set operators [R2]. Corresponding
+SELECT lists must be union-compatible: same number of columns and
+compatible types.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="co">-- Students registered for CS201 or CS202</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="kw">SELECT</span> student_id <span class="kw">FROM</span> enrollment <span class="kw">WHERE</span> course_id <span class="op">=</span> <span class="st">'CS201'</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="kw">UNION</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a><span class="kw">SELECT</span> student_id <span class="kw">FROM</span> enrollment <span class="kw">WHERE</span> course_id <span class="op">=</span> <span class="st">'CS202'</span>;</span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="co">-- Students registered in both result sets</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a><span class="kw">SELECT</span> student_id <span class="kw">FROM</span> enrollment <span class="kw">WHERE</span> course_id <span class="op">=</span> <span class="st">'CS201'</span></span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a><span class="kw">INTERSECT</span></span>
+<span id="cb4-10"><a aria-hidden="true" href="#cb4-10" tabindex="-1"></a><span class="kw">SELECT</span> student_id <span class="kw">FROM</span> enrollment <span class="kw">WHERE</span> term <span class="op">=</span> <span class="st">'2026S'</span>;</span>
+<span id="cb4-11"><a aria-hidden="true" href="#cb4-11" tabindex="-1"></a></span>
+<span id="cb4-12"><a aria-hidden="true" href="#cb4-12" tabindex="-1"></a><span class="co">-- Students who have no enrollment row</span></span>
+<span id="cb4-13"><a aria-hidden="true" href="#cb4-13" tabindex="-1"></a><span class="kw">SELECT</span> student_id <span class="kw">FROM</span> student</span>
+<span id="cb4-14"><a aria-hidden="true" href="#cb4-14" tabindex="-1"></a><span class="kw">EXCEPT</span></span>
+<span id="cb4-15"><a aria-hidden="true" href="#cb4-15" tabindex="-1"></a><span class="kw">SELECT</span> student_id <span class="kw">FROM</span> enrollment;</span></code></pre></div>
+<h3 id="predicates-and-nested-queries">Predicates and nested
+queries</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="co">-- Membership</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="kw">SELECT</span> full_name <span class="kw">FROM</span> student <span class="kw">WHERE</span> dept_id <span class="kw">IN</span> (<span class="dv">10</span>, <span class="dv">20</span>);</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a></span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a><span class="co">-- Comparison with a scalar subquery</span></span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a><span class="kw">SELECT</span> course_id, title</span>
+<span id="cb5-7"><a aria-hidden="true" href="#cb5-7" tabindex="-1"></a><span class="kw">FROM</span> course</span>
+<span id="cb5-8"><a aria-hidden="true" href="#cb5-8" tabindex="-1"></a><span class="kw">WHERE</span> credits <span class="op">&gt;</span> (<span class="kw">SELECT</span> <span class="fu">AVG</span>(credits) <span class="kw">FROM</span> course);</span>
+<span id="cb5-9"><a aria-hidden="true" href="#cb5-9" tabindex="-1"></a></span>
+<span id="cb5-10"><a aria-hidden="true" href="#cb5-10" tabindex="-1"></a><span class="co">-- Correlated existence test</span></span>
+<span id="cb5-11"><a aria-hidden="true" href="#cb5-11" tabindex="-1"></a><span class="kw">SELECT</span> s.student_id, s.full_name</span>
+<span id="cb5-12"><a aria-hidden="true" href="#cb5-12" tabindex="-1"></a><span class="kw">FROM</span> student <span class="kw">AS</span> s</span>
+<span id="cb5-13"><a aria-hidden="true" href="#cb5-13" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">EXISTS</span> (</span>
+<span id="cb5-14"><a aria-hidden="true" href="#cb5-14" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="dv">1</span> <span class="kw">FROM</span> enrollment <span class="kw">AS</span> e</span>
+<span id="cb5-15"><a aria-hidden="true" href="#cb5-15" tabindex="-1"></a>  <span class="kw">WHERE</span> e.student_id <span class="op">=</span> s.student_id</span>
+<span id="cb5-16"><a aria-hidden="true" href="#cb5-16" tabindex="-1"></a>);</span></code></pre></div>
+<ul>
+<li><strong>Scalar subquery:</strong> returns one value.</li>
+<li><strong>Row subquery:</strong> returns one row with one or more
+columns.</li>
+<li><strong>Table subquery:</strong> returns a relation-like result
+usable in <code>FROM</code>, <code>IN</code>, <code>EXISTS</code>,
+etc.</li>
+<li><strong>Correlated subquery:</strong> refers to a column from an
+outer query; conceptually evaluated with respect to each outer row,
+though the optimizer may transform it.</li>
+<li><code>EXISTS</code> tests whether at least one row exists; the
+selected expression inside <code>EXISTS</code> is not the value being
+returned.</li>
+</ul>
+<div class="callout mistake">
+<p><strong>Common mistake:</strong> comparing a value with
+<code>= (SELECT ...)</code> when the subquery can return multiple rows.
+Use <code>IN</code>, <code>ANY</code> / <code>SOME</code>,
+<code>ALL</code>, or rewrite the logic with a join/<code>EXISTS</code>
+as appropriate.</p>
+</div>
+<h2 id="aggregate-functions-and-grouping">10. Aggregate functions and
+grouping</h2>
+<p>Aggregate functions summarize rows: <code>COUNT</code>,
+<code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.
+Most aggregates ignore <code>NULL</code> input values;
+<code>COUNT(*)</code> counts rows, while <code>COUNT(column)</code>
+counts non-NULL values in that column.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="kw">SELECT</span> course_id, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> enrollment_count</span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="kw">FROM</span> enrollment</span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> course_id</span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span></span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> enrollment_count <span class="kw">DESC</span>;</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clause</th>
+<th>Filters</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>WHERE</code></td>
+<td>Rows before grouping</td>
+<td>Keep only one term / department</td>
+</tr>
+<tr class="even">
+<td><code>HAVING</code></td>
+<td>Groups after aggregation</td>
+<td>Keep courses with at least two registrations</td>
+</tr>
+</tbody>
+</table>
+<p>Do not put an aggregate predicate such as
+<code>COUNT(*) &gt; 1</code> in <code>WHERE</code>. Use
+<code>HAVING</code>.</p>
+<h3 id="common-sql-scalar-functions">Common SQL scalar functions</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>MySQL examples</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>String</td>
+<td><code>CONCAT</code>, <code>LOWER</code>, <code>UPPER</code>,
+<code>LENGTH</code>, <code>TRIM</code>, <code>SUBSTRING</code></td>
+<td>Character-set and byte-length details matter</td>
+</tr>
+<tr class="even">
+<td>Numeric</td>
+<td><code>ABS</code>, <code>ROUND</code>, <code>CEIL</code>,
+<code>FLOOR</code>, <code>MOD</code></td>
+<td><code>ROUND</code> is not a substitute for exact numeric design</td>
+</tr>
+<tr class="odd">
+<td>Date/time</td>
+<td><code>CURRENT_DATE</code>, <code>NOW</code>, <code>DATE_ADD</code>,
+<code>DATEDIFF</code></td>
+<td>Time zone and date/time type matter</td>
+</tr>
+<tr class="even">
+<td>Null handling</td>
+<td><code>COALESCE</code>, <code>IFNULL</code></td>
+<td><code>COALESCE</code> is standard SQL style</td>
+</tr>
+<tr class="odd">
+<td>Conditional</td>
+<td><code>CASE</code></td>
+<td>Works inside expressions and projections</td>
+</tr>
+</tbody>
+</table>
+<h2 id="views-indexes-and-query-plans">11. Views, indexes and query
+plans</h2>
+<p>A <strong>view</strong> is a named query that behaves like a virtual
+table. It can simplify repeated joins, expose a restricted projection
+and provide a stable query interface. A normal MySQL view stores the
+query definition rather than a separately indexed copy of the
+result.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">OR</span> <span class="kw">REPLACE</span> <span class="kw">VIEW</span> v_student_basic <span class="kw">AS</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="kw">SELECT</span> student_id, full_name, email, dept_id</span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="kw">FROM</span> student;</span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a></span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> v_student_basic;</span></code></pre></div>
+<p><strong>Important correction to the supplied prompt:</strong> MySQL
+supports some updatable views, subject to rules such as a one-to-one row
+mapping to underlying rows. Views containing aggregates or window
+functions are not updatable under the documented rules. Create indexes
+on the underlying base tables; do not teach “creating an index on a
+view” as a normal MySQL operation [R4].</p>
+<p>An <strong>index</strong> is an auxiliary access structure that can
+reduce the rows/pages examined for suitable predicates and ordering. It
+costs storage and adds work to insert/update/delete operations. It is
+not automatically beneficial for every column.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_student_department <span class="kw">ON</span> student(dept_id);</span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a><span class="kw">EXPLAIN</span></span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="kw">SELECT</span> student_id, full_name</span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="kw">FROM</span> student</span>
+<span id="cb8-6"><a aria-hidden="true" href="#cb8-6" tabindex="-1"></a><span class="kw">WHERE</span> dept_id <span class="op">=</span> <span class="dv">10</span>;</span></code></pre></div>
+<p><code>EXPLAIN</code> displays the optimizer’s chosen plan
+estimate/structure. MySQL’s <code>EXPLAIN ANALYZE</code> can execute a
+SELECT and report actual timing/row information; use it carefully
+because it runs the statement [R6].</p>
+<h2 id="self-study-online-shopping-and-why-sql-survived">12. Self-study:
+online shopping and why SQL survived</h2>
+<p>A simplified online shop may contain <code>CUSTOMER</code>,
+<code>PRODUCT</code>, <code>ORDER_HEADER</code>,
+<code>ORDER_ITEM</code>, <code>PAYMENT</code> and
+<code>INVENTORY</code>. One order has many order items; one product can
+appear in many order items. <code>ORDER_ITEM</code> resolves the M:N
+relation between orders and products and stores order-specific facts
+such as quantity and unit price at purchase time.</p>
+<p><strong>Why SQL persists:</strong> relational algebra provides a
+principled query model; SQL expresses filters, joins, grouping and
+constraints compactly; transactions support multi-step business
+operations; standards and vendor ecosystems enable portability at the
+conceptual level; decades of operational tooling and expertise reduce
+migration incentives. This does not mean SQL is ideal for every workload
+or that every SQL product behaves identically.</p>
+<hr/>
+<h1 id="unit-iii">UNIT III — Relational model and normalization</h1>
+<h2 id="relational-model-formal-vocabulary">13. Relational model: formal
+vocabulary</h2>
+<p>A <strong>relation</strong> is a set of tuples over defined
+attributes; a database table is the practical representation. In the
+pure relational model, tuples are not ordered and duplicate tuples do
+not exist. SQL query results can contain duplicates unless
+<code>DISTINCT</code> or a set operator’s default duplicate elimination
+is used.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Relation schema</td>
+<td>Relation name plus attributes and their domains</td>
+</tr>
+<tr class="even">
+<td>Tuple</td>
+<td>One row/value assignment</td>
+</tr>
+<tr class="odd">
+<td>Attribute</td>
+<td>Named column in the schema</td>
+</tr>
+<tr class="even">
+<td>Domain</td>
+<td>Allowed values for an attribute</td>
+</tr>
+<tr class="odd">
+<td>Degree</td>
+<td>Number of attributes</td>
+</tr>
+<tr class="even">
+<td>Cardinality</td>
+<td>Number of tuples</td>
+</tr>
+<tr class="odd">
+<td>NULL</td>
+<td>SQL marker for missing/unknown/not-applicable information; not a
+normal domain value</td>
+</tr>
+</tbody>
+</table>
+<h3 id="integrity-constraints">Integrity constraints</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Constraint</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Domain integrity</td>
+<td>Values follow type/range/domain rules</td>
+<td><code>credits BETWEEN 1 AND 10</code></td>
+</tr>
+<tr class="even">
+<td>Entity integrity</td>
+<td>Primary key is unique and not null</td>
+<td><code>student_id PRIMARY KEY</code></td>
+</tr>
+<tr class="odd">
+<td>Referential integrity</td>
+<td>FK references an existing parent key or is NULL if allowed</td>
+<td><code>enrollment.student_id</code> references
+<code>student.student_id</code></td>
+</tr>
+<tr class="even">
+<td>Enterprise/business constraint</td>
+<td>Rule specific to the organization</td>
+<td>a student cannot register for the same course twice in one term</td>
+</tr>
+</tbody>
+</table>
+<p>The last example is implemented by the composite primary key
+<code>(student_id, course_id, term)</code>.</p>
+<h2 id="codds-rules-and-good-relational-design">14. Codd’s rules and
+good relational design</h2>
+<p>Codd published the twelve relational-DBMS rules in his 1985
+<em>Computerworld</em> articles; the first article introduces the rules,
+and the follow-up discusses their evaluation. The familiar list has
+rules 1–12; <strong>Rule 0</strong> is an additional foundational rule
+that says a system must manage the database entirely through its
+relational capabilities [R16, R17]. The 1970 paper in [R5] is the
+foundational relational-model paper, not the source of the twelve-rule
+checklist.</p>
+<table>
+<colgroup>
+<col style="width: 57%"/>
+<col style="width: 42%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rule</th>
+<th>Short meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Information rule: information is represented as values in
+tables</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Guaranteed access: each atomic value is addressable by table, key
+and column</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Systematic treatment of NULLs</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Relational online catalog / active metadata</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Comprehensive data sublanguage for definition, manipulation,
+integrity, authorization and transactions</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>View-updating rule: theoretically updatable views should be
+updatable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>High-level insert, update and delete operations</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Physical data independence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Logical data independence</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Integrity independence: constraints belong in the catalog, not only
+in applications</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>Distribution independence</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Nonsubversion: low-level access cannot bypass relational integrity
+rules</td>
+</tr>
+</tbody>
+</table>
+<p>These are ideals/criteria, not a simple feature checklist for
+declaring every modern product “fully relational”.</p>
+<p><strong>Features of a good relational design:</strong> clear
+attribute meaning, minimal avoidable redundancy, enforceable keys and
+constraints, lossless decompositions, dependency preservation where
+practical, sensible NULL use and queries that reflect business
+requirements.</p>
+<h2 id="functional-dependencies-and-normalization">15. Functional
+dependencies and normalization</h2>
+<p>A <strong>functional dependency (FD)</strong> <code>X → Y</code>
+means that in every valid instance of a relation, any two rows equal on
+attributes <code>X</code> must also be equal on attributes
+<code>Y</code>. <code>X</code> is the determinant. An FD is a statement
+about the rules of the data, not just an accidental pattern in a small
+sample.</p>
+<h3 id="running-normalization-example-one-flat-registration-table">Running
+normalization example: one flat registration table</h3>
+<p>Suppose we store:</p>
+<p><code>REGISTRATION_FLAT(student_id, student_name, dept_id, dept_name, course_id, course_title, instructor_id, instructor_name, term, grade)</code></p>
+<p>Assume these business rules:</p>
+<ul>
+<li><code>student_id → student_name, dept_id</code></li>
+<li><code>dept_id → dept_name</code></li>
+<li><code>course_id → course_title, instructor_id</code></li>
+<li><code>instructor_id → instructor_name</code></li>
+<li><code>(student_id, course_id, term) → grade</code></li>
+</ul>
+<p>The candidate key is <code>(student_id, course_id, term)</code> under
+these stated rules. The table repeats student, department, course and
+instructor facts for each registration.</p>
+<h3 id="anomalies">Anomalies</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Anomaly</th>
+<th>What goes wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Update</td>
+<td>Renaming a department requires updating many rows; one missed row
+creates disagreement</td>
+</tr>
+<tr class="even">
+<td>Insertion</td>
+<td>A course cannot be stored until a student registers if the table
+requires registration facts</td>
+</tr>
+<tr class="odd">
+<td>Deletion</td>
+<td>Deleting the final registration for a course may accidentally delete
+the only stored course/instructor facts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="normal-forms">Normal forms</h3>
+<p><strong>1NF — First Normal Form:</strong> each attribute position
+contains one value from its domain; no repeating groups or arrays packed
+into a scalar field. The values must be atomic with respect to the
+intended model.</p>
+<p><strong>2NF — Second Normal Form:</strong> in 1NF, and every
+non-prime attribute is fully functionally dependent on every candidate
+key; no non-prime attribute depends on a proper subset of a candidate
+key. This is especially relevant to composite candidate keys.</p>
+<p><strong>3NF — Third Normal Form:</strong> for every nontrivial FD
+<code>X → A</code>, either <code>X</code> is a superkey or
+<code>A</code> is a prime attribute (belongs to some candidate key). The
+common teaching shorthand is “remove transitive dependencies of non-key
+attributes”, but the formal condition is more precise.</p>
+<p><strong>BCNF — Boyce–Codd Normal Form:</strong> for every nontrivial
+FD <code>X → Y</code>, <code>X</code> must be a superkey. BCNF is
+stricter than 3NF.</p>
+<h3 id="step-by-step-decomposition">Step-by-step decomposition</h3>
+<figure>
+<img alt="Figure 7. Normalization pathway from a repeated registration record to separate relations" src="diagrams/normalization_map.svg" style="width:96.0%"/>
+<figcaption aria-hidden="true">Figure 7. Normalization pathway from a
+repeated registration record to separate relations</figcaption>
+</figure>
+<ol type="1">
+<li><strong>1NF:</strong> remove repeating groups; represent one
+registration per row. Our example already has single-valued columns, so
+assume it satisfies 1NF.</li>
+<li><strong>2NF:</strong> remove partial dependencies from the composite
+registration key. <code>student_id</code> determines student facts;
+<code>course_id</code> determines course facts. Move them to
+student/course relations.</li>
+<li><strong>3NF:</strong> remove transitive dependencies.
+<code>dept_id → dept_name</code> and
+<code>instructor_id → instructor_name</code> belong in their own
+relations.</li>
+<li><strong>Result:</strong> separate facts into <code>STUDENT</code>,
+<code>DEPARTMENT</code>, <code>COURSE</code>, <code>INSTRUCTOR</code>
+and <code>ENROLLMENT</code> with primary and foreign keys.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Final relation</th>
+<th>Key dependencies retained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>STUDENT(student_id, student_name, dept_id)</code></td>
+<td><code>student_id → student_name, dept_id</code></td>
+</tr>
+<tr class="even">
+<td><code>DEPARTMENT(dept_id, dept_name)</code></td>
+<td><code>dept_id → dept_name</code></td>
+</tr>
+<tr class="odd">
+<td><code>INSTRUCTOR(instructor_id, instructor_name)</code></td>
+<td><code>instructor_id → instructor_name</code></td>
+</tr>
+<tr class="even">
+<td><code>COURSE(course_id, course_title, instructor_id)</code></td>
+<td><code>course_id → course_title, instructor_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>ENROLLMENT(student_id, course_id, term, grade)</code></td>
+<td><code>(student_id, course_id, term) → grade</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Before → anomalies → FDs → decomposition → after</strong> is
+the required normalization answer flow. Also check that the
+decomposition is lossless; a good decomposition should not invent
+spurious joined tuples.</p>
+<h3 id="nf-versus-bcnf-example">3NF versus BCNF example</h3>
+<p>Consider <code>TEACHING(student_id, instructor_id, course_id)</code>
+under these explicit assumptions:</p>
+<ul>
+<li><code>(student_id, course_id) → instructor_id</code></li>
+<li><code>instructor_id → course_id</code> (each instructor is assigned
+to exactly one course in this simplified model)</li>
+</ul>
+<p>Candidate keys are <code>(student_id, course_id)</code> and
+<code>(student_id, instructor_id)</code>. <code>instructor_id</code>
+determines <code>course_id</code> but is not a superkey, so the relation
+violates BCNF. Because <code>course_id</code> is a prime attribute, this
+FD can satisfy the 3NF condition. Decompose into
+<code>INSTRUCTOR_COURSE(instructor_id, course_id)</code> and
+<code>STUDENT_INSTRUCTOR(student_id, instructor_id)</code>. Their common
+attribute <code>instructor_id</code> determines the first relation, so
+this decomposition is lossless under the stated FD.</p>
+<h3 id="candidate-key-closure-method">Candidate-key closure method</h3>
+<p>To test whether <code>X</code> is a superkey, compute
+<code>X+</code>, the closure of X: start with X, repeatedly add RHS
+attributes of any FD whose LHS is already included, and stop when no new
+attributes can be added. If <code>X+</code> contains all attributes of
+the relation, X is a superkey. A candidate key is a minimal
+superkey.</p>
+<p><strong>Computed check from the accompanying Python program:</strong>
+for <code>R(S,I,C)</code> with <code>I → C</code> and
+<code>SC → I</code>, both <code>SI</code> and <code>SC</code> close to
+<code>SIC</code>; <code>I+ = IC</code> and <code>S+ = S</code>. The
+program asserts these results.</p>
+<div class="callout exam">
+<p><strong>7–8 mark answer — normalization up to BCNF</strong><br/>
+Define normalization and explain why it is used. Write the initial
+relation and candidate key. List the relevant functional dependencies.
+Show the insertion/update/deletion anomalies. Decompose step by step
+into 1NF, 2NF and 3NF, then state the BCNF condition and show a
+determinant that is not a superkey. Finish with the final relations and
+keys. Never jump directly to the final schema without showing
+dependencies.</p>
+</div>
+<div class="callout mistake">
+<p><strong>Common mistake:</strong> “BCNF means every non-key attribute
+depends on the key.” That is an incomplete description. BCNF requires
+every determinant of every nontrivial FD to be a superkey. Also, not
+every relation with composite keys has a 2NF violation; the FDs must
+demonstrate a partial dependency.</p>
+</div>
+<h2 id="self-study-aadhaar-database-design">16. Self-study: Aadhaar
+database design</h2>
+<p>Treat this as a <strong>conceptual design and governance
+exercise</strong>, not a claim about the exact internal Aadhaar
+production schema. A safe educational model would separate:</p>
+<ul>
+<li>identity reference and demographic attributes;</li>
+<li>enrolment/update events and provenance;</li>
+<li>authentication requests and outcomes;</li>
+<li>operator/service-provider metadata;</li>
+<li>audit events, retention metadata and access-control records.</li>
+</ul>
+<p>The design discussion should cover minimal collection, purpose
+limitation, role-based access, encryption, auditability, data
+minimization, retention, availability and recovery. Do not invent an
+actual production schema, capacity number, security architecture or
+internal table design. Publicly documented facts and design proposals
+must be labelled separately.</p>
+<hr/>
+<h1 id="unit-iv">UNIT IV — Transactions, concurrency and recovery</h1>
+<h2 id="transaction-concept-states-and-acid">17. Transaction concept,
+states and ACID</h2>
+<p>A <strong>transaction</strong> is a logical unit of work that moves a
+database from one valid state to another. It may contain several reads
+and writes. It should commit as a unit or be rolled back according to
+the system’s failure model.</p>
+<figure>
+<img alt="Figure 4. Transaction state transitions" src="diagrams/transaction_states.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 4. Transaction state
+transitions</figcaption>
+</figure>
+<h3 id="acid-properties">ACID properties</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Meaning</th>
+<th>Bank-transfer example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atomicity</td>
+<td>All-or-nothing</td>
+<td>Debit and credit both happen, or neither does</td>
+</tr>
+<tr class="even">
+<td>Consistency</td>
+<td>Constraints remain satisfied across a committed transaction</td>
+<td>Account balances must obey defined rules</td>
+</tr>
+<tr class="odd">
+<td>Isolation</td>
+<td>Concurrent transactions behave according to the selected isolation
+guarantees</td>
+<td>Two transfers should not corrupt each other’s updates</td>
+</tr>
+<tr class="even">
+<td>Durability</td>
+<td>Committed effects survive the failures covered by the DBMS’s
+durability design</td>
+<td>A committed transfer is recoverable after a crash</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example:</strong> transfer ₹750 from account 9001
+(₹5,000) to account 9002 (₹2,000). After a successful transfer, balances
+are ₹4,250 and ₹2,750; total remains ₹7,000. The accompanying script
+computes and asserts the result. In a real database, use a transaction,
+verify that both account rows exist, reject insufficient funds, and
+commit only after both updates succeed.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="kw">START</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb9-3"><a aria-hidden="true" href="#cb9-3" tabindex="-1"></a><span class="kw">SELECT</span> account_id, balance</span>
+<span id="cb9-4"><a aria-hidden="true" href="#cb9-4" tabindex="-1"></a><span class="kw">FROM</span> bank_account</span>
+<span id="cb9-5"><a aria-hidden="true" href="#cb9-5" tabindex="-1"></a><span class="kw">WHERE</span> account_id <span class="kw">IN</span> (<span class="dv">9001</span>, <span class="dv">9002</span>)</span>
+<span id="cb9-6"><a aria-hidden="true" href="#cb9-6" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> account_id</span>
+<span id="cb9-7"><a aria-hidden="true" href="#cb9-7" tabindex="-1"></a><span class="cf">FOR</span> <span class="kw">UPDATE</span>;</span>
+<span id="cb9-8"><a aria-hidden="true" href="#cb9-8" tabindex="-1"></a><span class="co">-- Verify both accounts exist and account 9001 has at least 750. Otherwise ROLLBACK.</span></span>
+<span id="cb9-9"><a aria-hidden="true" href="#cb9-9" tabindex="-1"></a><span class="kw">UPDATE</span> bank_account</span>
+<span id="cb9-10"><a aria-hidden="true" href="#cb9-10" tabindex="-1"></a><span class="kw">SET</span> balance <span class="op">=</span> balance <span class="op">-</span> <span class="dv">750</span></span>
+<span id="cb9-11"><a aria-hidden="true" href="#cb9-11" tabindex="-1"></a><span class="kw">WHERE</span> account_id <span class="op">=</span> <span class="dv">9001</span> <span class="kw">AND</span> balance <span class="op">&gt;=</span> <span class="dv">750</span>;</span>
+<span id="cb9-12"><a aria-hidden="true" href="#cb9-12" tabindex="-1"></a><span class="co">-- Verify ROW_COUNT() = 1 before continuing; otherwise ROLLBACK.</span></span>
+<span id="cb9-13"><a aria-hidden="true" href="#cb9-13" tabindex="-1"></a><span class="kw">UPDATE</span> bank_account</span>
+<span id="cb9-14"><a aria-hidden="true" href="#cb9-14" tabindex="-1"></a><span class="kw">SET</span> balance <span class="op">=</span> balance <span class="op">+</span> <span class="dv">750</span></span>
+<span id="cb9-15"><a aria-hidden="true" href="#cb9-15" tabindex="-1"></a><span class="kw">WHERE</span> account_id <span class="op">=</span> <span class="dv">9002</span>;</span>
+<span id="cb9-16"><a aria-hidden="true" href="#cb9-16" tabindex="-1"></a><span class="co">-- Verify ROW_COUNT() = 1; otherwise ROLLBACK.</span></span>
+<span id="cb9-17"><a aria-hidden="true" href="#cb9-17" tabindex="-1"></a><span class="kw">COMMIT</span>;</span>
+<span id="cb9-18"><a aria-hidden="true" href="#cb9-18" tabindex="-1"></a><span class="co">-- In application code, every failed check/error path must execute ROLLBACK.</span></span></code></pre></div>
+<p>This is a teaching pattern, not a complete production transfer
+procedure. Production code must handle row counts, error paths,
+concurrent requests, idempotency and authorization.</p>
+<h2 id="schedules-and-serializability">18. Schedules and
+serializability</h2>
+<p>A <strong>schedule</strong> is an ordering of operations from
+multiple transactions that preserves the order of operations within each
+individual transaction. A <strong>serial schedule</strong> runs one
+transaction completely before the next. A <strong>nonserial
+schedule</strong> interleaves operations.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>R1(A)</code></td>
+<td>Transaction T1 reads item A</td>
+</tr>
+<tr class="even">
+<td><code>W1(A)</code></td>
+<td>Transaction T1 writes item A</td>
+</tr>
+<tr class="odd">
+<td><code>C1</code></td>
+<td>T1 commits</td>
+</tr>
+<tr class="even">
+<td><code>A1</code></td>
+<td>T1 aborts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conflict-serializability">Conflict serializability</h3>
+<p>Two operations conflict if they belong to different transactions,
+access the same data item, and at least one is a write: RW, WR or WW.
+Build a <strong>precedence/serialization graph</strong>: one node per
+transaction; add <code>Ti → Tj</code> when a conflicting operation of Ti
+appears before one of Tj. The schedule is conflict-serializable exactly
+when the graph is acyclic.</p>
+<p><strong>Worked schedule:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Time</th>
+<th>T1</th>
+<th>T2</th>
+<th>Conflict / edge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td><code>R(A)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td><code>W(A)</code></td>
+<td></td>
+<td>T1 before T2 on A → T1→T2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td></td>
+<td><code>R(A)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td></td>
+<td><code>W(A)</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td></td>
+<td><code>R(B)</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td></td>
+<td><code>W(B)</code></td>
+<td>T2 before T1 on B → T2→T1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td><code>R(B)</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td><code>W(B)</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img alt="Figure 5. Precedence graph with a cycle" src="diagrams/precedence_cycle.svg" style="width:52.0%"/>
+<figcaption aria-hidden="true">Figure 5. Precedence graph with a
+cycle</figcaption>
+</figure>
+<p>The graph contains a cycle <code>T1 → T2 → T1</code>; therefore this
+schedule is <strong>not conflict-serializable</strong>. The Python
+checker constructs the edges and asserts cycle detection.</p>
+<h3 id="view-serializability">View serializability</h3>
+<p>Two schedules are view-equivalent when they preserve (1) which
+transaction reads the initial value, (2) which write each read obtains
+its value from, and (3) the final writer of each data item. A schedule
+is view-serializable if it is view-equivalent to some serial schedule.
+View serializability is more general than conflict serializability;
+schedules with blind writes can be view-serializable without being
+conflict-serializable.</p>
+<h2 id="recoverability-and-cascading-aborts">19. Recoverability and
+cascading aborts</h2>
+<p>If T2 reads a value written by T1, T2 has read a value produced by
+T1. The commit order matters.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Schedule property</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recoverable</td>
+<td>If T2 reads from T1, T2 commits only after T1 commits</td>
+</tr>
+<tr class="even">
+<td>Cascadeless</td>
+<td>A transaction reads a value only after the writer has committed</td>
+</tr>
+<tr class="odd">
+<td>Strict</td>
+<td>A data item written by an uncommitted transaction cannot be read or
+overwritten by another transaction</td>
+</tr>
+<tr class="even">
+<td>Non-recoverable</td>
+<td>A reader commits before the transaction whose uncommitted write it
+read</td>
+</tr>
+</tbody>
+</table>
+<p>Strict schedules are cascadeless, and cascadeless schedules are
+recoverable. The reverse implications do not generally hold.</p>
+<p><strong>Example:</strong> <code>W1(A), R2(A), C2, A1</code> is
+non-recoverable: T2 commits a value that depends on T1, then T1 aborts.
+In a cascadeless schedule, T2 would wait until T1 commits before reading
+A.</p>
+<h2 id="concurrency-control-locks-timestamps-and-deadlocks">20.
+Concurrency control: locks, timestamps and deadlocks</h2>
+<p>Concurrency control aims to preserve correctness while transactions
+overlap.</p>
+<h3 id="lock-based-control">Lock-based control</h3>
+<ul>
+<li><strong>Shared (S) lock:</strong> permits reading; multiple
+transactions may hold compatible shared locks.</li>
+<li><strong>Exclusive (X) lock:</strong> permits writing; conflicts with
+shared and exclusive locks held by others.</li>
+<li><strong>Two-phase locking (2PL):</strong> growing phase obtains
+locks; shrinking phase releases locks. Basic 2PL guarantees conflict
+serializability.</li>
+<li><strong>Strict 2PL:</strong> holds exclusive locks until
+commit/abort (often shared locks too in rigorous variants); simplifies
+recovery and avoids many dirty-read/dirty-write cases.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Requested / held</th>
+<th style="text-align: right;">S held</th>
+<th style="text-align: right;">X held</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S requested</td>
+<td style="text-align: right;">Compatible</td>
+<td style="text-align: right;">Not compatible</td>
+</tr>
+<tr class="even">
+<td>X requested</td>
+<td style="text-align: right;">Not compatible</td>
+<td style="text-align: right;">Not compatible</td>
+</tr>
+</tbody>
+</table>
+<h3 id="timestamp-based-control">Timestamp-based control</h3>
+<p>Each transaction <code>T</code> receives a unique logical timestamp
+<code>TS(T)</code>. For each data item <code>X</code>, the basic
+timestamp-ordering protocol maintains <code>read_TS(X)</code> (largest
+timestamp of a transaction that has read X) and <code>write_TS(X)</code>
+(largest timestamp of a transaction that has written X).</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Basic timestamp-ordering test</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>read_T(X)</code></td>
+<td>If <code>TS(T) &lt; write_TS(X)</code>, the read would violate
+timestamp order</td>
+<td>Abort/restart T; otherwise allow the read and set
+<code>read_TS(X) = max(read_TS(X), TS(T))</code></td>
+</tr>
+<tr class="even">
+<td><code>write_T(X)</code></td>
+<td>If <code>TS(T) &lt; read_TS(X)</code> or
+<code>TS(T) &lt; write_TS(X)</code>, the write is too late in the
+order</td>
+<td>Abort/restart T; otherwise allow the write and set
+<code>write_TS(X) = TS(T)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Thomas Write Rule</strong> is a variant that can ignore
+an obsolete write when <code>TS(T) &lt; write_TS(X)</code> rather than
+aborting it. Do not mix this optimization with the basic protocol.
+Timestamp ordering avoids deadlocks caused by waiting, but can cause
+transaction restarts.</p>
+<h3 id="deadlock">Deadlock</h3>
+<p>A deadlock is a cycle of transactions waiting for resources held by
+one another. In a wait-for graph, <code>Ti → Tj</code> means Ti is
+waiting for a lock held by Tj. A cycle indicates deadlock in the
+single-instance resource model commonly used for database lock
+reasoning.</p>
+<figure>
+<img alt="Figure 6. Wait-for graph showing deadlock" src="diagrams/wait_for_cycle.svg" style="width:65.0%"/>
+<figcaption aria-hidden="true">Figure 6. Wait-for graph showing
+deadlock</figcaption>
+</figure>
+<p><strong>Handling approaches:</strong> prevention (order resources or
+use timestamp schemes such as wait-die/wound-wait), avoidance (grant
+only if safe under the chosen model), detection (find cycles in wait-for
+graph), and recovery (choose a victim, roll it back, release locks,
+restart later). Systems often use timeout as an additional practical
+heuristic; a timeout alone is not a formal proof of deadlock.</p>
+<h2 id="recovery-logging-and-shadow-paging">21. Recovery: logging and
+shadow paging</h2>
+<p>Recovery restores database consistency after transaction, process or
+system failures.</p>
+<h3 id="log-based-recovery-and-write-ahead-logging">Log-based recovery
+and write-ahead logging</h3>
+<p>A log records transaction actions and enough information for
+recovery. A simplified update record may contain transaction ID, data
+item/page and before/after values. <strong>Write-ahead logging
+(WAL)</strong> requires the relevant log record to reach stable storage
+before the changed data page is written. At commit, the commit record
+must be durable according to the DBMS’s commit protocol.</p>
+<ul>
+<li><strong>UNDO:</strong> restore the before-image of an uncommitted
+update.</li>
+<li><strong>REDO:</strong> reapply the after-image of a committed update
+that may not have reached a data page.</li>
+<li><strong>Checkpoint:</strong> records a recovery boundary / state to
+limit how far recovery must scan; it does not mean every dirty page is
+necessarily flushed in every design.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Log example</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;T1, start&gt;</code></td>
+<td>T1 begins</td>
+</tr>
+<tr class="even">
+<td><code>&lt;T1, A, 5000, 4250&gt;</code></td>
+<td>T1 changes A from 5000 to 4250</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;T1, commit&gt;</code></td>
+<td>T1 commits</td>
+</tr>
+</tbody>
+</table>
+<p>If the crash occurs before a durable commit, recovery may need to
+undo T1. If the commit record is durable, recovery must preserve its
+committed effects, redoing data-page updates if necessary.</p>
+<h3 id="shadow-paging">Shadow paging</h3>
+<p>Shadow paging keeps a stable page table (shadow) and a modified
+current page table. Updates write new page copies rather than
+overwriting the old pages. On commit, the system atomically switches the
+root/page-table pointer; on abort/crash before the switch, the old
+shadow remains the committed version.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Log-based recovery</th>
+<th>Shadow paging</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Uses log records and UNDO/REDO</td>
+<td>Uses copied pages and page-table switching</td>
+</tr>
+<tr class="even">
+<td>Supports fine-grained updates and established high-throughput
+designs</td>
+<td>Conceptually simple commit point</td>
+</tr>
+<tr class="odd">
+<td>Log management/checkpointing required</td>
+<td>Copying/fragmentation and pointer-management overhead can be
+significant</td>
+</tr>
+</tbody>
+</table>
+<p>MySQL InnoDB’s transaction/recovery design is log- and page-oriented;
+do not describe it as a simple shadow-paging system. InnoDB also
+combines multiversioning with locking. Its default isolation level is
+<code>REPEATABLE READ</code>, and it supports the four standard
+isolation levels described in its manual [R7].</p>
+<h2 id="self-study-jim-gray-and-why-banks-use-transactions">22.
+Self-study: Jim Gray and why banks use transactions</h2>
+<p>Jim Gray’s paper <em>The Transaction Concept: Virtues and
+Limitations</em> describes a transaction as a state transformation with
+atomicity, durability and consistency properties and discusses
+implementation approaches [R8].</p>
+<p>A bank does not “trust a database” merely because it has ACID in a
+brochure. Reliability depends on correctly configured storage, write
+ordering, replication, recovery tests, monitoring, access controls,
+failover design, operational procedures and application-level
+idempotency. Transactions protect a defined unit of work; they do not
+eliminate all system or business failures.</p>
+<hr/>
+<h1 id="unit-v">UNIT V — Distributed databases, NoSQL and MongoDB</h1>
+<h2 id="distributed-databases">23. Distributed databases</h2>
+<p>A <strong>distributed database</strong> is a logically related
+collection of data distributed across networked sites, managed so that
+applications can access it under a defined system model.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Potential advantage</th>
+<th>Cost / challenge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data can be placed near users</td>
+<td>Replication lag and consistency choices</td>
+</tr>
+<tr class="even">
+<td>Scale-out capacity</td>
+<td>Partitioning and coordination complexity</td>
+</tr>
+<tr class="odd">
+<td>Availability through replicas</td>
+<td>Failover and split-brain risks</td>
+</tr>
+<tr class="even">
+<td>Organizational/geographic autonomy</td>
+<td>Cross-site transactions and governance</td>
+</tr>
+<tr class="odd">
+<td>Parallel processing</td>
+<td>Network latency, partial failure and operations burden</td>
+</tr>
+</tbody>
+</table>
+<h3 id="distribution-patterns">Distribution patterns</h3>
+<ul>
+<li><strong>Fragmentation/partitioning:</strong> divide a relation or
+collection into subsets (horizontal rows, vertical columns, or hybrid
+fragments).</li>
+<li><strong>Replication:</strong> maintain copies at multiple sites.
+Replicas can improve availability/read locality but require consistency
+and conflict-handling rules.</li>
+<li><strong>Sharding:</strong> distribute data among shards using a
+shard key or partition strategy.</li>
+<li><strong>Distributed query:</strong> a query may need data from more
+than one site; data transfer and network cost influence planning.</li>
+</ul>
+<h2 id="cap-data-categories-nosql-types-and-base">24. CAP, data
+categories, NoSQL types and BASE</h2>
+<h3 id="cap-theorem-careful-interpretation">CAP theorem: careful
+interpretation</h3>
+<figure>
+<img alt="Figure 8. CAP trade-off during a network partition" src="diagrams/cap_partition.svg" style="width:96.0%"/>
+<figcaption aria-hidden="true">Figure 8. CAP trade-off during a network
+partition</figcaption>
+</figure>
+<p>CAP concerns a distributed service during a network partition:</p>
+<ul>
+<li><strong>Consistency (C):</strong> in the formal CAP discussion,
+atomic/linearizable behavior for the service’s operations; this is not
+the same as the C in ACID.</li>
+<li><strong>Availability (A):</strong> every request to a non-failing
+node receives a response, subject to the formal model.</li>
+<li><strong>Partition tolerance (P):</strong> the system continues
+operating despite communication loss/delay that separates nodes into
+partitions.</li>
+</ul>
+<p>When a partition occurs, a distributed system cannot guarantee both
+linearizable consistency and availability for every request. Since
+partitions cannot be ruled out in real distributed networks, the design
+choice concerns how the system behaves during the partition. “Pick any
+two” is a mnemonic, not a complete description. Brewer introduced the
+conjecture in a 2000 PODC keynote; Gilbert and Lynch formalized the
+result [R9, R10].</p>
+<p><strong>Worked scenario:</strong> two sites hold replicas of an
+account record and lose communication. A balance-update service that
+must preserve one linearizable value may reject or delay operations that
+cannot be coordinated (consistency-oriented, sacrificing availability
+for those requests). A social-feed counter may accept local increments
+and reconcile later (availability-oriented, allowing temporary
+divergence). These are illustrative design choices, not claims about a
+named product.</p>
+<p><strong>Do not confuse:</strong> CAP consistency is a
+distributed-systems consistency guarantee; ACID consistency means
+transactions preserve database constraints. They are related ideas but
+different definitions.</p>
+<h3 id="data-categories">Data categories</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data category</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Structured</td>
+<td>Fixed, explicitly modelled fields</td>
+<td>relational table rows</td>
+</tr>
+<tr class="even">
+<td>Semi-structured</td>
+<td>Flexible fields with tags/keys/metadata</td>
+<td>JSON, XML documents</td>
+</tr>
+<tr class="odd">
+<td>Unstructured</td>
+<td>No fixed tabular schema</td>
+<td>images, audio, free-form documents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nosql-data-models">NoSQL data models</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Data model</th>
+<th>Typical fit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Key–value</td>
+<td>key → opaque or structured value</td>
+<td>cache, session lookup</td>
+</tr>
+<tr class="even">
+<td>Document</td>
+<td>JSON/BSON-like documents</td>
+<td>flexible application records</td>
+</tr>
+<tr class="odd">
+<td>Wide-column</td>
+<td>partitioned rows and column families</td>
+<td>high-scale distributed data</td>
+</tr>
+<tr class="even">
+<td>Graph</td>
+<td>vertices and edges</td>
+<td>relationship traversal</td>
+</tr>
+</tbody>
+</table>
+<p>NoSQL does not mean “no schema” or “no transactions”. It generally
+means a family of non-relational data models and design choices. Schemas
+still exist in application contracts, validation rules and query
+expectations.</p>
+<h3 id="base-versus-acid">BASE versus ACID</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ACID</th>
+<th>BASE (informal design vocabulary)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atomicity, Consistency, Isolation, Durability</td>
+<td>Basically Available, Soft state, Eventual consistency</td>
+</tr>
+<tr class="even">
+<td>Emphasizes transactional guarantees</td>
+<td>Emphasizes availability and convergence in some distributed
+designs</td>
+</tr>
+<tr class="odd">
+<td>Commonly associated with traditional transactional systems</td>
+<td>Commonly associated with certain distributed NoSQL
+architectures</td>
+</tr>
+</tbody>
+</table>
+<p>This is not an absolute RDBMS-versus-NoSQL divide. MongoDB supports
+multi-document ACID transactions; document-level single-document writes
+are atomic, and multi-document transactions are available when needed
+[R11]. Schema design should still aim to keep related data together when
+that better fits the access pattern.</p>
+<h2 id="mongodb-documents-and-crud">25. MongoDB: documents and CRUD</h2>
+<p>MongoDB stores BSON documents in collections. A database contains
+collections; a collection contains documents. A document has fields and
+values, including nested objects and arrays. The <code>_id</code> field
+uniquely identifies a document in its collection.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="co">// NOT EXECUTED in this build environment; MongoDB 8.0.41 / mongosh target.</span></span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="kw">const</span> pilot <span class="op">=</span> db<span class="op">.</span><span class="fu">getSiblingDB</span>(<span class="st">"dbms_pilot"</span>)<span class="op">;</span></span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="co">// CREATE</span></span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">insertOne</span>({</span>
+<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a>   <span class="dt">_id</span><span class="op">:</span> <span class="dv">105</span><span class="op">,</span></span>
+<span id="cb10-6"><a aria-hidden="true" href="#cb10-6" tabindex="-1"></a>   <span class="dt">name</span><span class="op">:</span> <span class="st">"Kavya Deshmukh"</span><span class="op">,</span></span>
+<span id="cb10-7"><a aria-hidden="true" href="#cb10-7" tabindex="-1"></a>   <span class="dt">email</span><span class="op">:</span> <span class="st">"kavya@example.edu"</span><span class="op">,</span></span>
+<span id="cb10-8"><a aria-hidden="true" href="#cb10-8" tabindex="-1"></a>   <span class="dt">department</span><span class="op">:</span> <span class="st">"Computer Engineering"</span><span class="op">,</span></span>
+<span id="cb10-9"><a aria-hidden="true" href="#cb10-9" tabindex="-1"></a>   <span class="dt">joinYear</span><span class="op">:</span> <span class="dv">2025</span></span>
+<span id="cb10-10"><a aria-hidden="true" href="#cb10-10" tabindex="-1"></a> })<span class="op">;</span></span>
+<span id="cb10-11"><a aria-hidden="true" href="#cb10-11" tabindex="-1"></a></span>
+<span id="cb10-12"><a aria-hidden="true" href="#cb10-12" tabindex="-1"></a><span class="co">// READ</span></span>
+<span id="cb10-13"><a aria-hidden="true" href="#cb10-13" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">find</span>(</span>
+<span id="cb10-14"><a aria-hidden="true" href="#cb10-14" tabindex="-1"></a>   { <span class="dt">department</span><span class="op">:</span> <span class="st">"Computer Engineering"</span> }<span class="op">,</span></span>
+<span id="cb10-15"><a aria-hidden="true" href="#cb10-15" tabindex="-1"></a>   { <span class="dt">_id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">email</span><span class="op">:</span> <span class="dv">1</span> }</span>
+<span id="cb10-16"><a aria-hidden="true" href="#cb10-16" tabindex="-1"></a> )<span class="op">.</span><span class="fu">sort</span>({ <span class="dt">name</span><span class="op">:</span> <span class="dv">1</span> })<span class="op">;</span></span>
+<span id="cb10-17"><a aria-hidden="true" href="#cb10-17" tabindex="-1"></a></span>
+<span id="cb10-18"><a aria-hidden="true" href="#cb10-18" tabindex="-1"></a><span class="co">// UPDATE</span></span>
+<span id="cb10-19"><a aria-hidden="true" href="#cb10-19" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">updateOne</span>(</span>
+<span id="cb10-20"><a aria-hidden="true" href="#cb10-20" tabindex="-1"></a>   { <span class="dt">_id</span><span class="op">:</span> <span class="dv">105</span> }<span class="op">,</span></span>
+<span id="cb10-21"><a aria-hidden="true" href="#cb10-21" tabindex="-1"></a>   { <span class="dt">$set</span><span class="op">:</span> { <span class="dt">email</span><span class="op">:</span> <span class="st">"kavya.d@example.edu"</span> } }</span>
+<span id="cb10-22"><a aria-hidden="true" href="#cb10-22" tabindex="-1"></a> )<span class="op">;</span></span>
+<span id="cb10-23"><a aria-hidden="true" href="#cb10-23" tabindex="-1"></a></span>
+<span id="cb10-24"><a aria-hidden="true" href="#cb10-24" tabindex="-1"></a><span class="co">// DELETE - run only in a disposable practice database</span></span>
+<span id="cb10-25"><a aria-hidden="true" href="#cb10-25" tabindex="-1"></a> <span class="co">// pilot.students.deleteOne({ _id: 105 });</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>CRUD</th>
+<th>Typical mongosh method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create</td>
+<td><code>insertOne</code>, <code>insertMany</code></td>
+</tr>
+<tr class="even">
+<td>Read</td>
+<td><code>find</code>, <code>findOne</code></td>
+</tr>
+<tr class="odd">
+<td>Update</td>
+<td><code>updateOne</code>, <code>updateMany</code>,
+<code>replaceOne</code></td>
+</tr>
+<tr class="even">
+<td>Delete</td>
+<td><code>deleteOne</code>, <code>deleteMany</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important correction:</strong> the legacy
+<code>db.collection.save()</code> helper appears in older material, but
+it is deprecated in <code>mongosh</code>. The official compatibility
+guide lists <code>insertOne</code>, <code>insertMany</code>,
+<code>updateOne</code>, <code>updateMany</code> and
+<code>findOneAndUpdate</code> as alternatives [R18]. Teach modern
+methods for current practice.</p>
+<h3 id="query-and-logical-operators">Query and logical operators</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$eq</code>, <code>$ne</code></td>
+<td>equal / not equal</td>
+<td><code>{ joinYear: { $ne: 2024 } }</code></td>
+</tr>
+<tr class="even">
+<td><code>$gt</code>, <code>$gte</code>, <code>$lt</code>,
+<code>$lte</code></td>
+<td>comparisons</td>
+<td><code>{ credits: { $gte: 4 } }</code></td>
+</tr>
+<tr class="odd">
+<td><code>$in</code>, <code>$nin</code></td>
+<td>membership / not membership</td>
+<td><code>{ courseId: { $in: ["CS201", "CS202"] } }</code></td>
+</tr>
+<tr class="even">
+<td><code>$and</code>, <code>$or</code>, <code>$nor</code>,
+<code>$not</code></td>
+<td>logical composition</td>
+<td><code>{ $or: [{ grade: "A" }, { grade: "A+" }] }</code></td>
+</tr>
+<tr class="odd">
+<td><code>$exists</code></td>
+<td>field is present</td>
+<td><code>{ grade: { $exists: true } }</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mongodb-aggregation-indexing-and-mapreduce">26. MongoDB
+aggregation, indexing and MapReduce</h2>
+<h3 id="aggregation-pipeline">Aggregation pipeline</h3>
+<figure>
+<img alt="Figure 9. MongoDB aggregation pipeline stages" src="diagrams/mongodb_pipeline.svg" style="width:96.0%"/>
+<figcaption aria-hidden="true">Figure 9. MongoDB aggregation pipeline
+stages</figcaption>
+</figure>
+<p>An aggregation pipeline passes documents through ordered stages. Each
+stage transforms, filters, groups, sorts, joins or reshapes the
+documents. The result is not written back unless a write stage such as
+<code>$merge</code> or <code>$out</code> is used [R12].</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="co">// NOT EXECUTED in this build environment; MongoDB 8.0.41 / mongosh target.</span></span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="kw">const</span> pilot <span class="op">=</span> db<span class="op">.</span><span class="fu">getSiblingDB</span>(<span class="st">"dbms_pilot"</span>)<span class="op">;</span></span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">enrollments</span><span class="op">.</span><span class="fu">aggregate</span>([</span>
+<span id="cb11-4"><a aria-hidden="true" href="#cb11-4" tabindex="-1"></a>  { <span class="dt">$group</span><span class="op">:</span> {</span>
+<span id="cb11-5"><a aria-hidden="true" href="#cb11-5" tabindex="-1"></a>      <span class="dt">_id</span><span class="op">:</span> <span class="st">"$courseId"</span><span class="op">,</span></span>
+<span id="cb11-6"><a aria-hidden="true" href="#cb11-6" tabindex="-1"></a>      <span class="dt">enrollmentCount</span><span class="op">:</span> { <span class="dt">$sum</span><span class="op">:</span> <span class="dv">1</span> }</span>
+<span id="cb11-7"><a aria-hidden="true" href="#cb11-7" tabindex="-1"></a>  }}<span class="op">,</span></span>
+<span id="cb11-8"><a aria-hidden="true" href="#cb11-8" tabindex="-1"></a>  { <span class="dt">$sort</span><span class="op">:</span> { <span class="dt">_id</span><span class="op">:</span> <span class="dv">1</span> } }</span>
+<span id="cb11-9"><a aria-hidden="true" href="#cb11-9" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$match</code></td>
+<td>Filter documents; often place early</td>
+</tr>
+<tr class="even">
+<td><code>$project</code></td>
+<td>Include, exclude or compute output fields</td>
+</tr>
+<tr class="odd">
+<td><code>$group</code></td>
+<td>Group by key and calculate accumulators</td>
+</tr>
+<tr class="even">
+<td><code>$sort</code></td>
+<td>Sort output</td>
+</tr>
+<tr class="odd">
+<td><code>$limit</code> / <code>$skip</code></td>
+<td>Limit or paginate</td>
+</tr>
+<tr class="even">
+<td><code>$unwind</code></td>
+<td>Turn array elements into individual pipeline documents</td>
+</tr>
+<tr class="odd">
+<td><code>$lookup</code></td>
+<td>Perform a left-outer-join-like collection lookup</td>
+</tr>
+<tr class="even">
+<td><code>$count</code></td>
+<td>Count pipeline documents</td>
+</tr>
+<tr class="odd">
+<td><code>$merge</code> / <code>$out</code></td>
+<td>Write pipeline results to a collection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="indexing">Indexing</h3>
+<p>Indexes help repeated predicates, sorts and some join-like lookups.
+MongoDB supports single-field, compound, multikey, text, geospatial and
+other index types. Compound-index field order matters; a compound index
+can support queries on its leading field prefixes [R13]. Indexes require
+disk/memory and increase write cost.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="co">// NOT EXECUTED in this build environment; MongoDB 8.0.41 / mongosh target.</span></span>
+<span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a><span class="kw">const</span> pilot <span class="op">=</span> db<span class="op">.</span><span class="fu">getSiblingDB</span>(<span class="st">"dbms_pilot"</span>)<span class="op">;</span></span>
+<span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">enrollments</span><span class="op">.</span><span class="fu">createIndex</span>({ <span class="dt">courseId</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">term</span><span class="op">:</span> <span class="dv">1</span> })<span class="op">;</span></span>
+<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">enrollments</span><span class="op">.</span><span class="fu">find</span>({ <span class="dt">courseId</span><span class="op">:</span> <span class="st">"CS201"</span><span class="op">,</span> <span class="dt">term</span><span class="op">:</span> <span class="st">"2026S"</span> })<span class="op">.</span><span class="fu">explain</span>(<span class="st">"executionStats"</span>)<span class="op">;</span></span></code></pre></div>
+<h3 id="mapreduce-syllabus-coverage-with-deprecation-warning">MapReduce
+— syllabus coverage with deprecation warning</h3>
+<p>MapReduce is a data-processing pattern: <strong>map</strong> emits
+key/value pairs, <strong>reduce</strong> combines values for each key,
+and an optional finalize step can post-process output. MongoDB still
+documents MapReduce syntax, but it has been deprecated since MongoDB
+5.0; MongoDB recommends aggregation pipelines because they provide
+better performance and usability [R1].</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="co">// NOT EXECUTED in this build environment; MongoDB 8.0.41 / mongosh target.</span></span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a><span class="co">// Syllabus syntax example only; deprecated in MongoDB 5.0+.</span></span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a><span class="kw">const</span> pilot <span class="op">=</span> db<span class="op">.</span><span class="fu">getSiblingDB</span>(<span class="st">"dbms_pilot"</span>)<span class="op">;</span></span>
+<span id="cb13-4"><a aria-hidden="true" href="#cb13-4" tabindex="-1"></a><span class="kw">const</span> mapCourse <span class="op">=</span> <span class="kw">function</span> () {</span>
+<span id="cb13-5"><a aria-hidden="true" href="#cb13-5" tabindex="-1"></a>  <span class="fu">emit</span>(<span class="kw">this</span><span class="op">.</span><span class="at">courseId</span><span class="op">,</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb13-6"><a aria-hidden="true" href="#cb13-6" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb13-7"><a aria-hidden="true" href="#cb13-7" tabindex="-1"></a><span class="kw">const</span> reduceCount <span class="op">=</span> <span class="kw">function</span> (key<span class="op">,</span> values) {</span>
+<span id="cb13-8"><a aria-hidden="true" href="#cb13-8" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">sum</span>(values)<span class="op">;</span></span>
+<span id="cb13-9"><a aria-hidden="true" href="#cb13-9" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb13-10"><a aria-hidden="true" href="#cb13-10" tabindex="-1"></a></span>
+<span id="cb13-11"><a aria-hidden="true" href="#cb13-11" tabindex="-1"></a><span class="co">// In a disposable local database only:</span></span>
+<span id="cb13-12"><a aria-hidden="true" href="#cb13-12" tabindex="-1"></a><span class="co">// pilot.enrollments.mapReduce(mapCourse, reduceCount,</span></span>
+<span id="cb13-13"><a aria-hidden="true" href="#cb13-13" tabindex="-1"></a><span class="co">//                         { out: "course_count_mr" });</span></span></code></pre></div>
+<p><strong>Preferred equivalent:</strong> use the <code>$group</code>
+aggregation pipeline above. For custom reduction logic, MongoDB
+documents aggregation operators such as <code>$accumulator</code> and
+<code>$function</code>; prefer built-in pipeline stages when they can
+express the requirement.</p>
+<h2 id="self-study-whatsapp-instagram-and-aadhaar">27. Self-study:
+WhatsApp, Instagram and Aadhaar</h2>
+<p>Use these as architecture reasoning exercises, not as assertions
+about confidential internal database designs.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Application pattern</th>
+<th>Data-modeling question</th>
+<th>Concepts to discuss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Messaging (WhatsApp-like)</td>
+<td>How to store conversations, participants, messages, delivery/read
+state?</td>
+<td>append-heavy writes, partition key, indexes, retention,
+ordering</td>
+</tr>
+<tr class="even">
+<td>Social feed (Instagram-like)</td>
+<td>How to model accounts, media, follows, reactions and feeds?</td>
+<td>graph relationships, denormalized feed views, caching, fan-out</td>
+</tr>
+<tr class="odd">
+<td>National identity platform (Aadhaar case study)</td>
+<td>How to reason about identity, authentication requests and audit
+records?</td>
+<td>privacy, authorization, security, availability, audit,
+retention</td>
+</tr>
+</tbody>
+</table>
+<p>Avoid claiming that a named company uses a particular DBMS or exact
+schema unless a reliable public primary source supports the claim.
+Separate observed facts, public statements and your proposed design.</p>
+<div class="callout exam">
+<p><strong>7–8 mark answer — CAP and NoSQL</strong><br/>
+Define distributed database. Define C, A and P precisely. Explain the
+partition scenario and the C/A trade-off during a partition. State why
+“choose any two” is a simplification. Define NoSQL and compare
+key–value, document, wide-column and graph models. Finish by explaining
+that ACID transactions and NoSQL are not mutually exclusive.</p>
+</div>
+<hr/>
+<h1 id="practical-workbook">PRACTICAL WORKBOOK — all ten
+assignments</h1>
+<h2 id="ten-practical-assignments-procedure-queries-and-evidence">28.
+Ten practical assignments — procedure, queries and evidence</h2>
+<p><strong>Execution contract.</strong> SQL examples target MySQL
+Community Server 8.4.13.1 with InnoDB. MongoDB examples target MongoDB
+8.0.41 with <code>mongosh</code>. The build environment has no MySQL
+server/client or MongoDB server/shell, so these database statements are
+<strong>NOT EXECUTED</strong> here. The portable relational fixture is
+checked separately using Python’s SQLite module; that check is not a
+substitute for MySQL execution. Follow each lab in a disposable local
+database and retain the actual terminal output in your journal.</p>
+<h3 id="lab-1-er-design-and-normalization">Lab 1 — ER design and
+normalization</h3>
+<p><strong>Aim:</strong> Convert a written mini-domain into an ER/EER
+model, map it to relations, enforce keys and normalize the resulting
+schema.</p>
+<p><strong>Procedure:</strong> 1. List entity types and distinguish
+entity attributes from relationship attributes. For the running domain
+use <code>STUDENT</code>, <code>COURSE</code>, <code>INSTRUCTOR</code>,
+<code>DEPARTMENT</code> and <code>ENROLLMENT</code>. 2. State
+relationship cardinalities and participation. Student–Course is
+many-to-many; <code>ENROLLMENT</code> resolves it and carries
+<code>term</code> and <code>grade</code>. 3. Mark candidate keys, choose
+primary keys, and draw every foreign-key reference. 4. Convert the ER
+model to tables using the rules in Unit I. Put a composite key on
+<code>ENROLLMENT(student_id, course_id, term)</code>. 5. Write
+functional dependencies, identify insertion/update/deletion anomalies,
+and show decomposition to 3NF. Test BCNF separately; do not assume 3NF
+implies BCNF. 6. Compare the final table list to
+<code>examples/00_college_setup.sql</code>.</p>
+<p><strong>Expected evidence:</strong> labelled ERD; relational schema
+with PK/FK markings; functional-dependency set; candidate-key closures;
+1NF→2NF→3NF/BCNF reasoning; lossless-join discussion. The ERD in Figure
+1 is the reference example.</p>
+<p><strong>Common error:</strong> treating a many-to-many relationship
+as a direct foreign key on only one side. Use a bridge relation with
+both foreign keys.</p>
+<p><strong>Viva:</strong> Why can a relationship have attributes? What
+is a weak entity? What makes a relation decomposition lossless?</p>
+<h3 id="lab-2-mysql-basics-and-data-definitionmanipulation">Lab 2 —
+MySQL basics and data definition/manipulation</h3>
+<p><strong>Aim:</strong> Create and inspect a database and practise safe
+DDL/DML.</p>
+<p><strong>Procedure:</strong> 1. Start a local MySQL 8.4 instance and
+connect as an appropriately privileged lab user. 2. Run
+<code>examples/00_college_setup.sql</code> once. Confirm the selected
+database with <code>SELECT DATABASE();</code>. 3. Inspect
+<code>SHOW TABLES;</code>, <code>DESCRIBE student;</code> and
+<code>SELECT * FROM student ORDER BY student_id;</code>. 4. Practise
+<code>CREATE</code>, <code>ALTER</code>, <code>INSERT</code>,
+<code>SELECT</code>, <code>UPDATE</code> and <code>DELETE</code> on a
+disposable table or an isolated test row. 5. Explain <code>DELETE</code>
+(row removal), <code>TRUNCATE</code> (remove all rows with DDL-like
+semantics), and <code>DROP</code> (remove the object). Keep destructive
+examples commented until understood. 6. Run
+<code>01_sql_lab_queries.sql</code> sequentially after setup.</p>
+<p><strong>Expected evidence:</strong> database/table list;
+<code>DESCRIBE</code> output; four seeded student rows; before/after
+output for one insert/update/delete; exact server version from
+<code>SELECT VERSION();</code>.</p>
+<p><strong>Common error:</strong> running the seed script in an
+unintended database or using <code>DROP</code> when only one row should
+be removed.</p>
+<p><strong>Viva:</strong> DDL vs DML? What does
+<code>AUTO_INCREMENT</code> do? Why select <code>DECIMAL</code> rather
+than binary floating point for currency?</p>
+<h3 id="lab-3-constraints-and-integrity">Lab 3 — Constraints and
+integrity</h3>
+<p><strong>Aim:</strong> Demonstrate domain, entity and referential
+integrity.</p>
+<p><strong>Procedure:</strong> 1. Inspect <code>PRIMARY KEY</code>,
+<code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code>,
+<code>DEFAULT</code> and <code>FOREIGN KEY</code> constraints in the
+supplied schema. 2. Insert a valid row into a disposable test table. 3.
+Attempt a duplicate primary key, duplicate email, out-of-range credit
+value and foreign key that does not exist. Execute each negative test
+independently so one failure does not stop later tests. 4. Observe the
+server rejecting each invalid row. Record SQLSTATE/error code and exact
+version; do not memorise an error number copied from a different
+release. 5. Compare <code>ON DELETE RESTRICT</code> and
+<code>ON DELETE CASCADE</code> using a disposable parent/child
+example.</p>
+<p><strong>Expected evidence:</strong> constraint definitions and
+valid/invalid test outcomes; explain which integrity rule each test
+exercises.</p>
+<p><strong>Common error:</strong> assuming <code>CHECK</code> is a
+substitute for <code>NOT NULL</code>; a nullable value can satisfy a
+check according to SQL’s three-valued logic unless <code>NOT NULL</code>
+is also declared.</p>
+<p><strong>Viva:</strong> Difference between <code>UNIQUE</code> and
+<code>PRIMARY KEY</code>? What is a composite key? What happens when a
+parent row is referenced by a child?</p>
+<h3 id="lab-4-sql-functions-operators-and-computations">Lab 4 — SQL
+functions, operators and computations</h3>
+<p><strong>Aim:</strong> Apply data types, expressions, functions and
+predicates to a real relation.</p>
+<p><strong>Procedure:</strong> 1. Run the operator examples in
+<code>01_sql_lab_queries.sql</code>: <code>LIKE</code>, <code>IN</code>,
+comparison, arithmetic and logical operators. 2. Add test queries using
+<code>BETWEEN</code>, <code>IS NULL</code>, <code>COALESCE</code>,
+<code>LOWER</code>, <code>UPPER</code>, <code>ROUND</code> and date
+functions appropriate to the column type. 3. Compare
+<code>COUNT(*)</code> with <code>COUNT(grade)</code> when a grade is
+NULL. 4. Verify precedence with parentheses; write one equivalent query
+using explicit parentheses. 5. Explain why <code>NOT IN</code> can
+behave unexpectedly when its subquery returns NULL; compare with
+<code>NOT EXISTS</code>.</p>
+<p><strong>Expected evidence:</strong> query text and copied output; a
+note describing NULL semantics; one expression with a hand-calculated
+result checked against the returned value.</p>
+<p><strong>Common error:</strong> comparing NULL using
+<code>= NULL</code>. Use <code>IS NULL</code> /
+<code>IS NOT NULL</code>.</p>
+<p><strong>Viva:</strong> What is three-valued logic? Difference between
+<code>WHERE col = NULL</code> and <code>WHERE col IS NULL</code>? What
+does <code>COALESCE</code> return?</p>
+<h3 id="lab-5-group-by-having-and-views">Lab 5 — GROUP BY, HAVING and
+views</h3>
+<p><strong>Aim:</strong> Summarise rows, filter groups and create a
+reusable logical view.</p>
+<p><strong>Procedure:</strong> 1. Count enrollments by
+<code>course_id</code> using <code>GROUP BY</code>. 2. Use
+<code>HAVING COUNT(*) &gt;= 2</code> to retain only groups with at least
+two rows. 3. Use correlated <code>EXISTS</code> to list students with
+enrollments; use <code>NOT EXISTS</code> for those without. 4. Create
+<code>v_student_basic</code> from one base table and query it. 5.
+Explain view updatability. A simple one-table view may be updatable when
+MySQL’s restrictions are met; aggregate, grouping, set-operation and
+some join views are not. Indexes are created on underlying tables, not
+directly on a view. 6. Compare base-table and view query results for the
+same selected columns.</p>
+<p><strong>Expected evidence:</strong> grouped counts (CS201=3, CS202=1,
+EC201=1 in the supplied fixture), <code>EXISTS</code> output, view
+definition and query output.</p>
+<p><strong>Common error:</strong> putting aggregate predicates in
+<code>WHERE</code> rather than <code>HAVING</code>.</p>
+<p><strong>Viva:</strong> Difference between <code>WHERE</code> and
+<code>HAVING</code>? What is a correlated subquery? Does a view
+necessarily store a separate copy of rows?</p>
+<h3 id="lab-6-subqueries-joins-and-set-operations">Lab 6 — Subqueries,
+joins and set operations</h3>
+<p><strong>Aim:</strong> Combine related relations and compare
+result-set operators.</p>
+<p><strong>Procedure:</strong> 1. Join <code>ENROLLMENT</code> to
+<code>STUDENT</code> and <code>COURSE</code> using their key
+relationships. 2. Compare <code>INNER JOIN</code> and
+<code>LEFT JOIN</code>; identify rows retained when the right-side match
+is missing. 3. Project one compatible column from two SELECT statements
+and test <code>UNION</code>, <code>INTERSECT</code> and
+<code>EXCEPT</code> supported by the target MySQL release. 4. Remove
+duplicates deliberately with <code>UNION</code>; then use
+<code>UNION ALL</code> and explain the difference. 5. Ensure paired
+SELECT statements have the same number of columns and compatible data
+types.</p>
+<p><strong>Expected evidence:</strong> joined enrollment detail;
+left-join output; set-operation result; row-count comparison.</p>
+<p><strong>Common error:</strong> forgetting that a join condition is
+required, thereby creating a Cartesian product; or using incompatible
+projections in set operations.</p>
+<p><strong>Viva:</strong> Natural join vs equijoin? Does
+<code>UNION</code> preserve duplicates? What is a Cartesian product?</p>
+<h3 id="lab-7-nested-scalar-and-correlated-queries">Lab 7 — Nested,
+scalar and correlated queries</h3>
+<p><strong>Aim:</strong> Express multi-stage conditions using
+subqueries.</p>
+<p><strong>Procedure:</strong> 1. Find courses whose credit value
+exceeds the scalar average of all courses. 2. Find students with at
+least one enrollment using <code>EXISTS</code>. 3. Find students with no
+enrollment using <code>NOT EXISTS</code>. 4. Write a correlated subquery
+that compares each course’s count to a condition based on its
+department. 5. Compare a join solution with a subquery solution; explain
+which is clearer, not claim one syntax is always faster. 6. Use
+<code>EXPLAIN</code> on a representative query and identify the access
+type/key where available.</p>
+<p><strong>Expected evidence:</strong> scalar, multi-row and correlated
+query text; outputs; an <code>EXPLAIN</code> screenshot or copied plan
+with brief interpretation.</p>
+<p><strong>Common error:</strong> using <code>=</code> with a subquery
+that can return multiple rows. Use <code>IN</code>,
+<code>ANY</code>/<code>ALL</code> where semantically correct, or rewrite
+the query.</p>
+<p><strong>Viva:</strong> Scalar vs table subquery? What makes a
+subquery correlated? What does <code>EXISTS</code> evaluate?</p>
+<h3 id="lab-8-mongodb-crud">Lab 8 — MongoDB CRUD</h3>
+<p><strong>Aim:</strong> Work with databases, collections and BSON
+documents using <code>mongosh</code>.</p>
+<p><strong>Procedure:</strong> 1. Start MongoDB 8.0 and run
+<code>examples/02_mongodb_setup.js</code> to create the
+<code>dbms_pilot</code> sample collections. 2. Use <code>find()</code>
+and <code>findOne()</code> with filter and projection; sort the result.
+3. Insert a new student document using <code>insertOne()</code> with a
+unique <code>_id</code>. 4. Update it with <code>$set</code> and inspect
+the <code>matchedCount</code> / <code>modifiedCount</code> result. 5.
+Delete only the lab row, not the seeded dataset; record
+<code>deletedCount</code>. 6. Try <code>$and</code>, <code>$or</code>,
+<code>$in</code>, <code>$gte</code> and <code>$exists</code>
+filters.</p>
+<p><strong>Expected evidence:</strong> <code>countDocuments()</code>
+totals (4 students, 3 courses, 5 enrollments after setup); one CRUD
+output for each operation; example document in JSON-like Extended JSON
+notation.</p>
+<p><strong>Common error:</strong> treating a collection as a relational
+table with enforced fixed columns. MongoDB documents in a collection may
+differ in shape unless schema validation is configured. Do not use
+deprecated <code>db.collection.save()</code> for new code.</p>
+<p><strong>Viva:</strong> What is BSON? What is <code>_id</code>?
+<code>insertOne()</code> vs <code>updateOne()</code>? What does
+<code>matchedCount</code> mean?</p>
+<h3 id="lab-9-mongodb-aggregation-and-indexing">Lab 9 — MongoDB
+aggregation and indexing</h3>
+<p><strong>Aim:</strong> Summarise document collections through
+aggregation stages and inspect indexes.</p>
+<p><strong>Procedure:</strong> 1. Run a <code>$group</code> pipeline to
+count enrollments by <code>courseId</code>. 2. Extend it with
+<code>$match</code>, <code>$sort</code> and <code>$project</code>. 3.
+Use <code>$lookup</code> to combine an enrollment with its
+student/course document; inspect the output shape. 4. Create a compound
+index on <code>{courseId: 1, term: 1}</code> and inspect
+<code>getIndexes()</code>. 5. Run <code>explain("executionStats")</code>
+for a query that filters on those fields. Compare plans before and after
+index creation on a non-trivial dataset; a tiny fixture may not
+demonstrate a speed benefit.</p>
+<p><strong>Expected evidence:</strong> aggregation pipeline, sample
+grouped documents, index definition and explain plan; explain that
+indexes improve selected reads but consume storage and add write
+work.</p>
+<p><strong>Common error:</strong> assuming an index always improves
+every query. The query planner can correctly choose a collection scan
+for a small collection or an unselective predicate.</p>
+<p><strong>Viva:</strong> What does <code>$group</code> do? What is a
+compound index? What is the difference between
+<code>totalDocsExamined</code> and <code>nReturned</code>?</p>
+<h3 id="lab-10-mapreduce-and-aggregation-comparison">Lab 10 — MapReduce
+and aggregation comparison</h3>
+<p><strong>Aim:</strong> Understand the MapReduce processing model while
+implementing the same group-count problem with a modern aggregation
+pipeline.</p>
+<p><strong>Procedure:</strong> 1. Identify MapReduce’s <code>map</code>
+function, emitted key/value pairs and <code>reduce</code> function. 2.
+Trace one sample: <code>CS201</code> emits <code>1</code> three times;
+reduce sums the values to <code>3</code>. 3. Read the syllabus MapReduce
+example in <code>examples/03_mongodb_lab_queries.js</code>. The call is
+retained as a commented historical/compatibility example because
+MapReduce has been deprecated since MongoDB 5.0. 4. Run the aggregation
+equivalent using <code>$group</code> and <code>$sum</code> on MongoDB
+8.0. 5. Compare the input, intermediate key/value grouping, final
+output, operational status and recommendation.</p>
+<p><strong>Expected evidence:</strong> hand-traced map/reduce table;
+aggregation result; deprecation note and source citation. Do not claim
+the MapReduce command executed if it was not run.</p>
+<p><strong>Common error:</strong> presenting MapReduce as the
+recommended current MongoDB API. For new MongoDB work, prefer
+aggregation pipelines.</p>
+<p><strong>Viva:</strong> What does <code>emit(key,value)</code> do? Why
+must reduce be compatible with repeated reduction? What replaced most
+MapReduce use cases in MongoDB?</p>
+<h3 id="practical-script-map-and-clean-setup">Practical script map and
+clean setup</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Purpose</th>
+<th>Status in this build</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>examples/00_college_setup.sql</code></td>
+<td>Creates relational schema and seed data</td>
+<td>Not run on MySQL; portable fixture checked independently</td>
+</tr>
+<tr class="even">
+<td><code>examples/01_sql_lab_queries.sql</code></td>
+<td>Labs 2–7 SQL query bank</td>
+<td>Not run on MySQL</td>
+</tr>
+<tr class="odd">
+<td><code>examples/02_mongodb_setup.js</code></td>
+<td>Creates MongoDB collections and seed documents</td>
+<td>JavaScript syntax checked; not run on MongoDB</td>
+</tr>
+<tr class="even">
+<td><code>examples/03_mongodb_lab_queries.js</code></td>
+<td>CRUD, operators, aggregation, index and MapReduce note</td>
+<td>JavaScript syntax checked; not run on MongoDB</td>
+</tr>
+<tr class="odd">
+<td><code>examples/verify_reference.py</code></td>
+<td>Functional dependency, schedule and fixture assertions</td>
+<td>Executed; passed</td>
+</tr>
+<tr class="even">
+<td><code>examples/verify_sqlite_portable.py</code></td>
+<td>Independent portable SQL checks using Python SQLite</td>
+<td>Executed; labelled SQLite only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Safe sequence:</strong> create an isolated test database →
+run setup once → run non-destructive queries → perform
+negative-constraint tests separately → use disposable rows for
+updates/deletes → preserve terminal outputs. Do not run
+<code>TRUNCATE</code>/<code>DROP</code> against a database containing
+needed work.</p>
+<h2 id="model-long-answers-78-marks">29. Model long answers (7–8
+marks)</h2>
+<p>These are complete, concise answer models. In the examination,
+reproduce the labelled figure or table, adapt the example to the exact
+wording, and keep terminology consistent. The university’s detailed
+marking rubric was not supplied, so no mark-by-mark allocation is
+claimed.</p>
+<h3 id="q1.-explain-the-three-schema-architecture-and-data-independence.">Q1.
+Explain the three-schema architecture and data independence.</h3>
+<p><strong>Definition.</strong> The three-schema architecture separates
+a database description into external, conceptual and internal levels. It
+reduces the effect that changes at one level have on users and
+applications.</p>
+<p><strong>Diagram.</strong> Draw the flow: multiple <strong>external
+views</strong> ↔︎ external–conceptual mappings ↔︎ one <strong>conceptual
+schema</strong> ↔︎ conceptual–internal mapping ↔︎ <strong>internal
+schema</strong> ↔︎ physical storage. Label the three levels and both
+mappings. The labelled diagram in Section 1 can be reproduced.</p>
+<p><strong>Explanation.</strong> The external level describes the data
+needed by a user or application. The conceptual level describes the
+complete logical structure, entities, relationships and constraints. The
+internal level describes files, pages, indexes and access paths.
+<strong>Physical data independence</strong> means storage structures can
+change without changing the conceptual schema. <strong>Logical data
+independence</strong> means the conceptual schema can change while
+required external views remain stable; this is generally harder to
+achieve.</p>
+<p><strong>Example.</strong> Adding a B-tree index on
+<code>STUDENT(dept_id)</code> is normally a physical change. Adding a
+mandatory attribute to <code>STUDENT</code> is a logical change and may
+require view or application updates.</p>
+<p><strong>Conclusion.</strong> The architecture provides abstraction,
+supports multiple user views and limits application dependence on
+storage details.</p>
+<h3 id="q2.-explain-er-to-relational-mapping.">Q2. Explain
+ER-to-relational mapping.</h3>
+<p><strong>Definition.</strong> ER-to-relational mapping converts a
+conceptual entity–relationship design into relations (tables),
+attributes, primary keys and foreign keys that can be implemented in a
+relational DBMS.</p>
+<p><strong>Mapping rules.</strong> Map each strong entity to a relation
+and choose its key as the primary key. Store components of composite
+attributes as separate columns. Map a multivalued attribute to a new
+relation containing the owner key and the attribute value. For a 1:N
+relationship, place the primary key of the 1-side as a foreign key on
+the N-side. For a 1:1 relationship, place a foreign key on one
+side—often the total-participation side—and enforce uniqueness as
+required. For an M:N relationship, create a bridge relation containing
+the keys of both entities and any relationship attributes. For a weak
+entity, include its owner’s key and combine it with the weak entity’s
+partial key.</p>
+<p><strong>Example.</strong> <code>STUDENT</code> and
+<code>COURSE</code> have an M:N relationship. Convert it to
+<code>ENROLLMENT(student_id, course_id, term, grade)</code>, where the
+first two identifiers are foreign keys and
+<code>(student_id, course_id, term)</code> is the composite primary key.
+<code>grade</code> belongs to the enrollment relationship.</p>
+<p><strong>Conclusion.</strong> Correct mapping preserves entity
+identity, relationship cardinality and integrity constraints in the
+relational schema.</p>
+<h3 id="q3.-explain-sql-joins-and-aggregate-queries.">Q3. Explain SQL
+joins and aggregate queries.</h3>
+<p><strong>Definition.</strong> A join combines rows from relations
+using a related-column condition. An aggregate function computes a
+summary over a set of rows or a group of rows.</p>
+<p><strong>Join comparison.</strong> An <code>INNER JOIN</code> returns
+matching row pairs. A <code>LEFT JOIN</code> returns every row from the
+left relation and fills right-side columns with <code>NULL</code> when
+no match exists. A join predicate must express the intended key
+relationship; otherwise, the result may contain accidental Cartesian
+multiplication.</p>
+<p><strong>Example — join:</strong></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a><span class="kw">SELECT</span> s.full_name, c.title, e.grade</span>
+<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a><span class="kw">FROM</span> enrollment <span class="kw">AS</span> e</span>
+<span id="cb14-4"><a aria-hidden="true" href="#cb14-4" tabindex="-1"></a><span class="kw">JOIN</span> student <span class="kw">AS</span> s <span class="kw">ON</span> s.student_id <span class="op">=</span> e.student_id</span>
+<span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a><span class="kw">JOIN</span> course <span class="kw">AS</span> c <span class="kw">ON</span> c.course_id <span class="op">=</span> e.course_id;</span></code></pre></div>
+<p><strong>Example — grouping:</strong></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="co">-- NOT EXECUTED in this build environment; MySQL 8.4.13.1 LTS target.</span></span>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a><span class="kw">SELECT</span> course_id, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> enrolled</span>
+<span id="cb15-3"><a aria-hidden="true" href="#cb15-3" tabindex="-1"></a><span class="kw">FROM</span> enrollment</span>
+<span id="cb15-4"><a aria-hidden="true" href="#cb15-4" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> course_id</span>
+<span id="cb15-5"><a aria-hidden="true" href="#cb15-5" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div>
+<p><code>WHERE</code> filters individual rows before grouping;
+<code>HAVING</code> filters groups after aggregation.
+<code>COUNT(*)</code> counts rows, whereas <code>COUNT(column)</code>
+excludes rows where that column is <code>NULL</code>.</p>
+<p><strong>Conclusion.</strong> Joins retrieve related facts across
+tables, while <code>GROUP BY</code> and aggregate functions summarize
+them for reports and analysis.</p>
+<h3 id="q4.-explain-normalization-up-to-bcnf.">Q4. Explain normalization
+up to BCNF.</h3>
+<p><strong>Definition.</strong> Normalization organizes relations to
+reduce avoidable redundancy and insertion, update and deletion
+anomalies. Functional dependencies (FDs) express rules such as
+<code>student_id → student_name</code>.</p>
+<p><strong>Worked outline.</strong> Start with
+<code>REGISTRATION_FLAT(student_id, student_name, dept_id, dept_name, course_id, course_title, instructor_id, instructor_name, term, grade)</code>.
+Under the stated business rules, the candidate key is
+<code>(student_id, course_id, term)</code>. Repeating student,
+department, course and instructor facts causes anomalies. In
+<strong>1NF</strong>, attribute positions contain single atomic values
+and no repeating groups. In <strong>2NF</strong>, every non-prime
+attribute is fully dependent on every candidate key; remove partial
+dependencies such as student facts depending only on
+<code>student_id</code> and course facts depending only on
+<code>course_id</code>. In <strong>3NF</strong>, for every nontrivial FD
+<code>X → A</code>, <code>X</code> is a superkey or <code>A</code> is
+prime; separate transitive department and instructor facts. In
+<strong>BCNF</strong>, every determinant of every nontrivial FD must be
+a superkey.</p>
+<p><strong>Result.</strong> A suitable decomposition is
+<code>STUDENT</code>, <code>DEPARTMENT</code>, <code>INSTRUCTOR</code>,
+<code>COURSE</code> and <code>ENROLLMENT</code>, each with defined
+primary and foreign keys. Check losslessness and dependency preservation
+rather than assuming every decomposition has both.</p>
+<p><strong>Conclusion.</strong> Normalization is justified by the FDs
+and candidate keys, not by splitting tables arbitrarily. Show the
+initial relation, anomalies, FDs, decomposition and final relations in
+the answer.</p>
+<h3 id="q5.-explain-conflict-serializability-with-a-precedence-graph.">Q5.
+Explain conflict serializability with a precedence graph.</h3>
+<p><strong>Definition.</strong> A schedule is an ordering of operations
+from concurrent transactions that preserves the order within each
+transaction. Two operations conflict when they belong to different
+transactions, access the same item and at least one operation is a
+write.</p>
+<p><strong>Method.</strong> Create one graph node per transaction. For
+each conflicting pair, draw an edge from the transaction whose operation
+occurs first to the transaction whose operation occurs later. The
+schedule is conflict-serializable if and only if this precedence graph
+is acyclic. A topological ordering of an acyclic graph gives an
+equivalent serial order.</p>
+<p><strong>Example.</strong> Suppose <code>T1</code> writes
+<code>A</code> before <code>T2</code> reads <code>A</code>, producing
+<code>T1 → T2</code>. Suppose <code>T2</code> writes <code>B</code>
+before <code>T1</code> reads <code>B</code>, producing
+<code>T2 → T1</code>. The graph contains a cycle
+<code>T1 → T2 → T1</code>, so the schedule is not
+conflict-serializable.</p>
+<p><strong>Conclusion.</strong> The graph test gives a systematic way to
+decide conflict serializability. Do not confuse a cycle with a proof
+that every possible serializability notion fails; view serializability
+is more general.</p>
+<h3 id="q6.-explain-acid-and-recovery-techniques.">Q6. Explain ACID and
+recovery techniques.</h3>
+<p><strong>Definition.</strong> A transaction is a logical unit of
+database work. ACID describes four properties expected of reliable
+transactions: <strong>Atomicity</strong> (all-or-nothing),
+<strong>Consistency</strong> (preserve defined constraints),
+<strong>Isolation</strong> (concurrent execution follows the selected
+isolation guarantees) and <strong>Durability</strong> (committed effects
+survive covered failures).</p>
+<p><strong>Example.</strong> Transfer ₹750 from account 9001 (₹5,000) to
+account 9002 (₹2,000). A correct transaction debits one account and
+credits the other; if either required update fails, it rolls back. A
+successful transfer leaves ₹4,250 and ₹2,750, preserving the total
+₹7,000.</p>
+<p><strong>Recovery.</strong> A log records transaction actions. Under
+write-ahead logging, the relevant log record must reach stable storage
+before the changed data page is written. Recovery may
+<strong>UNDO</strong> effects of incomplete transactions and
+<strong>REDO</strong> committed effects not yet reflected in data pages.
+Shadow paging instead updates copied pages and commits by atomically
+switching the page-table root.</p>
+<p><strong>Conclusion.</strong> Transactions coordinate concurrent
+changes; recovery mechanisms restore the database after failures. ACID
+is delivered through database mechanisms and correct application logic,
+not by the acronym alone.</p>
+<h3 id="q7.-explain-cap-theorem-and-nosql-data-models.">Q7. Explain CAP
+theorem and NoSQL data models.</h3>
+<p><strong>Definition.</strong> CAP describes a limitation in
+distributed systems during a network partition.
+<strong>Consistency</strong> in CAP means linearizable/atomic behavior
+for operations; <strong>availability</strong> means each request to a
+non-failing node receives a response; <strong>partition
+tolerance</strong> means operation despite communication loss between
+parts of the system.</p>
+<p><strong>Explanation.</strong> When a partition occurs, a distributed
+service cannot guarantee both CAP consistency and availability for every
+request. It must decide whether to reject/delay some requests to
+preserve a single consistent view, or respond in a way that may
+temporarily expose divergent values. “Choose any two” is only a
+mnemonic; the trade-off is specifically about behavior during a
+partition.</p>
+<p><strong>NoSQL models.</strong> Key–value stores map a key to a value;
+document stores use document-shaped records; wide-column stores organize
+partitioned rows into column families; graph databases represent
+vertices and edges. <strong>BASE</strong>—Basically Available, Soft
+state, Eventual consistency—is informal vocabulary often associated with
+eventually consistent distributed designs; it is not a universal
+property of all NoSQL products. Some NoSQL systems support ACID
+transactions.</p>
+<p><strong>Conclusion.</strong> Select a data model from access
+patterns, consistency needs, failure assumptions and operational
+costs—not from a blanket claim that SQL or NoSQL is always superior.</p>
+<h3 id="q8.-explain-mongodb-crud-and-aggregation.">Q8. Explain MongoDB
+CRUD and aggregation.</h3>
+<p><strong>Definition.</strong> MongoDB is a document database. A
+database contains collections, and collections contain BSON documents.
+CRUD means create, read, update and delete.</p>
+<p><strong>Syntax example:</strong></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="co">// NOT EXECUTED in this build environment; MongoDB 8.0.41 / mongosh target.</span></span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="kw">const</span> pilot <span class="op">=</span> db<span class="op">.</span><span class="fu">getSiblingDB</span>(<span class="st">"dbms_pilot"</span>)<span class="op">;</span></span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a></span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a><span class="co">// Create</span></span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">insertOne</span>({ <span class="dt">_id</span><span class="op">:</span> <span class="dv">105</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"Kavya Deshmukh"</span><span class="op">,</span> <span class="dt">joinYear</span><span class="op">:</span> <span class="dv">2025</span> })<span class="op">;</span></span>
+<span id="cb16-6"><a aria-hidden="true" href="#cb16-6" tabindex="-1"></a></span>
+<span id="cb16-7"><a aria-hidden="true" href="#cb16-7" tabindex="-1"></a><span class="co">// Read</span></span>
+<span id="cb16-8"><a aria-hidden="true" href="#cb16-8" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">find</span>({ <span class="dt">joinYear</span><span class="op">:</span> { <span class="dt">$gte</span><span class="op">:</span> <span class="dv">2025</span> } })<span class="op">;</span></span>
+<span id="cb16-9"><a aria-hidden="true" href="#cb16-9" tabindex="-1"></a></span>
+<span id="cb16-10"><a aria-hidden="true" href="#cb16-10" tabindex="-1"></a><span class="co">// Update</span></span>
+<span id="cb16-11"><a aria-hidden="true" href="#cb16-11" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">updateOne</span>({ <span class="dt">_id</span><span class="op">:</span> <span class="dv">105</span> }<span class="op">,</span> { <span class="dt">$set</span><span class="op">:</span> { <span class="dt">joinYear</span><span class="op">:</span> <span class="dv">2026</span> } })<span class="op">;</span></span>
+<span id="cb16-12"><a aria-hidden="true" href="#cb16-12" tabindex="-1"></a></span>
+<span id="cb16-13"><a aria-hidden="true" href="#cb16-13" tabindex="-1"></a><span class="co">// Delete (use only in a disposable lab database)</span></span>
+<span id="cb16-14"><a aria-hidden="true" href="#cb16-14" tabindex="-1"></a>pilot<span class="op">.</span><span class="at">students</span><span class="op">.</span><span class="fu">deleteOne</span>({ <span class="dt">_id</span><span class="op">:</span> <span class="dv">105</span> })<span class="op">;</span></span></code></pre></div>
+<p>An aggregation pipeline passes documents through ordered stages.
+<code>$match</code> filters, <code>$group</code> aggregates,
+<code>$sort</code> orders and <code>$project</code> reshapes fields. For
+example, grouping <code>enrollments</code> by <code>courseId</code> and
+summing <code>1</code> calculates enrolment counts. An index can improve
+suitable filters and sorts but consumes storage and adds write overhead.
+MapReduce remains in the syllabus for syntax coverage, but MongoDB
+deprecated it starting in version 5.0 and recommends aggregation
+pipelines [R1].</p>
+<p><strong>Conclusion.</strong> Use modern CRUD methods and aggregation
+for current practice; learn MapReduce as a syllabus concept with its
+deprecation clearly noted.</p>
+<h2 id="common-mistakes-and-troubleshooting">30. Common mistakes and
+troubleshooting</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom / mistake</th>
+<th>Cause</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Duplicate student facts across course rows</td>
+<td>M:N relationship stored in one flat table</td>
+<td>Create <code>ENROLLMENT</code> bridge relation</td>
+</tr>
+<tr class="even">
+<td>Foreign-key insert fails</td>
+<td>Parent key is missing, type/engine mismatch, or key not indexed
+appropriately</td>
+<td>Insert parent first; inspect FK definitions and matching types</td>
+</tr>
+<tr class="odd">
+<td><code>Unknown column</code></td>
+<td>Typo, wrong table alias or schema</td>
+<td>Qualify with table alias; inspect <code>DESCRIBE</code></td>
+</tr>
+<tr class="even">
+<td>Aggregate in <code>WHERE</code> rejected</td>
+<td>Aggregates operate after grouping</td>
+<td>Move aggregate condition to <code>HAVING</code></td>
+</tr>
+<tr class="odd">
+<td>Join returns too many rows</td>
+<td>Missing or incomplete join predicate</td>
+<td>Join on the full key; check cardinality</td>
+</tr>
+<tr class="even">
+<td><code>NOT IN</code> unexpectedly returns no rows</td>
+<td>Subquery includes <code>NULL</code></td>
+<td>Use <code>NOT EXISTS</code> or exclude NULL explicitly</td>
+</tr>
+<tr class="odd">
+<td>View cannot be updated</td>
+<td>View definition violates updatability restrictions</td>
+<td>Update base table or redesign simple view; check MySQL view
+rules</td>
+</tr>
+<tr class="even">
+<td>Index does not improve query</td>
+<td>Low selectivity, wrong leading column, small table, stale stats, or
+query shape</td>
+<td>Inspect <code>EXPLAIN</code>; measure before/after</td>
+</tr>
+<tr class="odd">
+<td>Deadlock</td>
+<td>Transactions acquire locks in conflicting orders</td>
+<td>Keep transactions short, use consistent lock order, retry victim
+transactions safely</td>
+</tr>
+<tr class="even">
+<td>Dirty / inconsistent result</td>
+<td>Isolation and transaction logic misunderstood</td>
+<td>Identify read/write dependencies and selected isolation level</td>
+</tr>
+<tr class="odd">
+<td>MongoDB update changes no row</td>
+<td>Filter matched nothing</td>
+<td>Check filter and <code>matchedCount</code> /
+<code>modifiedCount</code></td>
+</tr>
+<tr class="even">
+<td>Aggregation output unexpected</td>
+<td>Wrong field path or stage order</td>
+<td>Inspect each stage; validate <code>$group</code> key and
+accumulator</td>
+</tr>
+<tr class="odd">
+<td>MapReduce unavailable / discouraged</td>
+<td>Deprecated or unsupported deployment context</td>
+<td>Use aggregation pipeline; check server/deployment compatibility</td>
+</tr>
+</tbody>
+</table>
+<h2 id="one-page-revision-tables">31. One-page revision tables</h2>
+<h3 id="core-vocabulary">Core vocabulary</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Recall definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DBMS</td>
+<td>Software that defines, stores, retrieves and controls databases</td>
+</tr>
+<tr class="even">
+<td>Schema</td>
+<td>Database structure/definition</td>
+</tr>
+<tr class="odd">
+<td>Instance</td>
+<td>Data contents at a particular time</td>
+</tr>
+<tr class="even">
+<td>Primary key</td>
+<td>Selected candidate key; unique and not null</td>
+</tr>
+<tr class="odd">
+<td>Foreign key</td>
+<td>Attribute(s) referencing a parent key</td>
+</tr>
+<tr class="even">
+<td>Functional dependency</td>
+<td>X determines Y if equal X-values imply equal Y-values in every valid
+relation instance</td>
+</tr>
+<tr class="odd">
+<td>Normalization</td>
+<td>Decomposition/design process to reduce redundancy and anomalies</td>
+</tr>
+<tr class="even">
+<td>Transaction</td>
+<td>Logical unit of work</td>
+</tr>
+<tr class="odd">
+<td>Schedule</td>
+<td>Interleaving/order of transaction operations</td>
+</tr>
+<tr class="even">
+<td>Conflict serializable</td>
+<td>Precedence graph is acyclic</td>
+</tr>
+<tr class="odd">
+<td>Deadlock</td>
+<td>Circular wait among transactions/resources</td>
+</tr>
+<tr class="even">
+<td>WAL</td>
+<td>Log reaches stable storage before corresponding data-page write</td>
+</tr>
+<tr class="odd">
+<td>CAP</td>
+<td>Consistency/availability trade-off during a network partition</td>
+</tr>
+<tr class="even">
+<td>Document DB</td>
+<td>Database storing document-shaped records, commonly
+BSON/JSON-like</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sql-query-order-and-transaction-keywords">SQL query order and
+transaction keywords</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Query filters</td>
+<td><code>WHERE</code> before grouping; <code>HAVING</code> after
+grouping</td>
+</tr>
+<tr class="even">
+<td>Grouping</td>
+<td>Every selected nonaggregated expression must be valid under the SQL
+mode/grouping rules</td>
+</tr>
+<tr class="odd">
+<td>Joins</td>
+<td>INNER = matching; LEFT = all left plus matches</td>
+</tr>
+<tr class="even">
+<td>Set operators</td>
+<td>UNION = either; INTERSECT = common; EXCEPT = first minus second</td>
+</tr>
+<tr class="odd">
+<td>Transaction success</td>
+<td><code>COMMIT</code></td>
+</tr>
+<tr class="even">
+<td>Transaction abort</td>
+<td><code>ROLLBACK</code></td>
+</tr>
+<tr class="odd">
+<td>Savepoint</td>
+<td>Named point for partial rollback</td>
+</tr>
+<tr class="even">
+<td>ACID</td>
+<td>Atomicity, consistency, isolation, durability</td>
+</tr>
+</tbody>
+</table>
+<h3 id="normal-forms-1">Normal forms</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Form</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1NF</td>
+<td>Atomic values; no repeating groups</td>
+</tr>
+<tr class="even">
+<td>2NF</td>
+<td>1NF + no partial dependency of a non-prime attribute on a proper
+subset of a candidate key</td>
+</tr>
+<tr class="odd">
+<td>3NF</td>
+<td>For each nontrivial FD X→A: X superkey or A prime</td>
+</tr>
+<tr class="even">
+<td>BCNF</td>
+<td>For every nontrivial FD X→Y, X is a superkey</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification">Verification results</h2>
+<p>The following output is the actual output from
+<code>examples/verify_reference.py</code>, executed with Python 3.13.5
+in the build environment. It verifies the small deterministic examples
+only; it is not the output of MySQL or MongoDB.</p>
+<pre class="text"><code>Fixture integrity: PASS (4 students, 3 courses, 5 enrollments)
+Enrollment counts by course: {'CS201': 3, 'CS202': 1, 'EC201': 1}
+FD closures: key(S,I)=S,I,C; key(S,C)=S,C,I; I+=I,C
+Precedence edges: [(1, 2), (2, 1)] -&gt; cycle detected -&gt; NOT conflict-serializable
+Transfer check: source=4250, destination=2750, total=7000
+All assertions: PASS</code></pre>
+<p>The separate portable SQLite verification
+(<code>examples/verify_sqlite_portable.py</code>) was also executed.
+This tests only portable relational query semantics using Python
+3.13.5’s SQLite library; it does <strong>not</strong> establish MySQL
+8.4 compatibility.</p>
+<pre class="text"><code>SQLite portable-query cross-check: PASS
+Fixture counts: {'students': 4, 'courses': 3, 'enrollments': 5}
+GROUP BY counts: {'CS201': 3, 'CS202': 1, 'EC201': 1}
+HAVING count &gt;= 2: [('CS201', 3)]
+INNER JOIN rows: 5; LEFT JOIN rows: 5
+EXISTS students: [101, 102, 103, 104]; NOT EXISTS students: []
+UNION CS201 ∪ CS202 student IDs: [101, 102, 104]
+Courses above average credits: ['CS201', 'CS202']
+Simple view row count: 4
+All SQLite assertions: PASS</code></pre>
+<p>Node.js <code>--check</code> succeeded for both MongoDB
+<code>.js</code> files. That validates JavaScript syntax only; it does
+not run a MongoDB command.</p>
+<h2 id="changelog">Changelog</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version / date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.0 · 21 Dec 2026</td>
+<td>Rebuilt using the educational-PDF skill: expanded all ten practicals
+into procedures, evidence, common errors and viva prompts; added
+normalization/CAP/aggregation diagrams; expanded model answers; added
+SQLite portability checks and a per-item coverage matrix. Preserved
+explicit MySQL/MongoDB non-execution status. Previous pilot corrections
+remain: organized all five units and ten labs; added
+college-registration schema, diagrams, exam answer structures and setup
+files; corrected MySQL view/index wording; included MySQL 8.4 set
+operators; replaced legacy MongoDB <code>save()</code> with modern CRUD
+methods; documented MapReduce deprecation; clarified CAP terminology;
+added executable Python checks.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="discrepancy-and-limitations-register">Discrepancy and
+limitations register</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Status / handling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Syllabus / assessment scope</td>
+<td>Original PCCOE PDF was not uploaded; this guide uses the supplied
+transcription and DBMS prompt. One summary table says
+<code>PR 50</code>; the detailed prompt says <code>OR 50</code>; guide
+follows <code>OR 50</code> pending primary-source confirmation. No
+official question-weighting rubric was supplied.</td>
+</tr>
+<tr class="even">
+<td>Database-engine execution</td>
+<td>Targets: MySQL 8.4.13.1 and MongoDB 8.0.41. The MySQL and MongoDB
+scripts were <strong>NOT EXECUTED</strong> because server/client
+binaries were unavailable. SQLite portable subset ran separately.</td>
+</tr>
+<tr class="odd">
+<td>Python verification / visual QA</td>
+<td>Python 3.13.5 checks deterministic fixture integrity, selected FD
+closures, precedence-cycle detection, transfer arithmetic, and a
+portable SQLite query subset—not MySQL/MongoDB engines. PDF pages
+individually rendered and inspected; text, links, bookmarks and layout
+warnings checked.</td>
+</tr>
+<tr class="even">
+<td>Case-study scope</td>
+<td>Aadhaar, WhatsApp and Instagram are conceptual exercises; no claims
+are made about private production schemas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references-sources-actually-used">References — sources actually
+used</h2>
+<p><strong>Official version and product documentation</strong></p>
+<ul>
+<li>[R1] MongoDB, <em>Map-Reduce, Database Manual v8.0</em> —
+deprecation since MongoDB 5.0 and aggregation-pipeline alternative. <a class="uri" href="https://www.mongodb.com/docs/v8.0/core/map-reduce/">https://www.mongodb.com/docs/v8.0/core/map-reduce/</a></li>
+<li>[R2] Oracle, <em>MySQL 8.4 Reference Manual: Set Operations with
+UNION, INTERSECT, and EXCEPT</em>. <a class="uri" href="https://dev.mysql.com/doc/refman/8.4/en/set-operations.html">https://dev.mysql.com/doc/refman/8.4/en/set-operations.html</a></li>
+<li>[R3] Oracle, <em>MySQL 8.4 Reference Manual: FOREIGN KEY
+Constraints</em>. <a class="uri" href="https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html">https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html</a></li>
+<li>[R4] Oracle, <em>MySQL 8.4 Reference Manual: Updatable and
+Insertable Views</em>. <a class="uri" href="https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html">https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html</a></li>
+<li>[R5] E. F. Codd, <em>A Relational Model of Data for Large Shared
+Data Banks</em>, Communications of the ACM, 13(6), June 1970; IBM
+research record. <a class="uri" href="https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks">https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks</a></li>
+<li>[R6] Oracle, <em>MySQL 8.4 Reference Manual: EXPLAIN Statement</em>.
+<a class="uri" href="https://dev.mysql.com/doc/refman/8.4/en/explain.html">https://dev.mysql.com/doc/refman/8.4/en/explain.html</a></li>
+<li>[R7] Oracle, <em>MySQL 8.4 Reference Manual: InnoDB Transaction
+Isolation Levels</em>. <a class="uri" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html</a></li>
+<li>[R8] Jim Gray, <em>The Transaction Concept: Virtues and
+Limitations</em> (1981). <a class="uri" href="https://web.stanford.edu/class/archive/cs/cs240/cs240.1036/readings/Gray81.pdf">https://web.stanford.edu/class/archive/cs/cs240/cs240.1036/readings/Gray81.pdf</a></li>
+<li>[R9] Eric A. Brewer, <em>Towards Robust Distributed Systems</em>,
+PODC 2000 invited talk. <a class="uri" href="https://www.podc.org/podc2000/brewer.html">https://www.podc.org/podc2000/brewer.html</a></li>
+<li>[R10] Seth Gilbert and Nancy Lynch, <em>Brewer’s Conjecture and the
+Feasibility of Consistent, Available, Partition-Tolerant Web
+Services</em>, SIGACT News 33(2), 2002. <a class="uri" href="https://doi.org/10.1145/564585.564601">https://doi.org/10.1145/564585.564601</a></li>
+<li>[R11] MongoDB, <em>Transactions, Database Manual</em>. <a class="uri" href="https://www.mongodb.com/docs/manual/core/transactions/">https://www.mongodb.com/docs/manual/core/transactions/</a></li>
+<li>[R12] MongoDB, <em>Aggregation Pipeline, Database Manual v8.0</em>.
+<a class="uri" href="https://www.mongodb.com/docs/v8.0/core/aggregation-pipeline/">https://www.mongodb.com/docs/v8.0/core/aggregation-pipeline/</a></li>
+<li>[R13] MongoDB, <em>Compound Indexes, Database Manual v8.0</em>. <a class="uri" href="https://www.mongodb.com/docs/v8.0/core/indexes/index-types/index-compound/">https://www.mongodb.com/docs/v8.0/core/indexes/index-types/index-compound/</a></li>
+<li>[R14] Oracle, <em>MySQL 8.4 Release Notes: Changes in MySQL 8.4.13.1
+(2026-11-24)</em> — exact update release and security patch notes. <a class="uri" href="https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html">https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html</a></li>
+<li>[R15] MongoDB, <em>Release Notes for MongoDB 8.0</em> — lists
+MongoDB 8.0.41 as the 8.0-series patch release on 16 December 2026. <a class="uri" href="https://www.mongodb.com/docs/manual/release-notes/8.0/">https://www.mongodb.com/docs/manual/release-notes/8.0/</a></li>
+<li>[R16] E. F. Codd, “Is Your DBMS Really Relational?”,
+<em>Computerworld</em>, 14 October 1985; archived original issue. <a class="uri" href="https://archive.org/details/sim_computerworld_1985-10-14_19_41">https://archive.org/details/sim_computerworld_1985-10-14_19_41</a></li>
+<li>[R17] E. F. Codd, “Does Your DBMS Run by the Rules?”,
+<em>Computerworld</em>, 21 October 1985; archived original issue. <a class="uri" href="https://archive.org/details/sim_computerworld_1985-10-21_19_42">https://archive.org/details/sim_computerworld_1985-10-21_19_42</a></li>
+<li>[R18] MongoDB, <em>Compatibility Changes with Legacy mongo
+Shell</em> — <code>db.collection.save()</code> is deprecated in
+<code>mongosh</code>; lists modern alternatives. <a class="uri" href="https://www.mongodb.com/docs/mongodb-shell/reference/compatibility/">https://www.mongodb.com/docs/mongodb-shell/reference/compatibility/</a></li>
+<li>[R19] Oracle, <em>MySQL Releases: Innovation and LTS</em> — explains
+four-part versioning from 8.4.13; the final component identifies a
+separately delivered update. <a class="uri" href="https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html">https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html</a></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Build/test environment snapshot (21 December 2026)
+Python 3.13.5
+NumPy 2.3.5
+pandas 2.2.3
+Matplotlib 3.10.8
+scikit-learn 1.8.0
+SciPy 1.17.0
+XGBoost 3.1.3
+PyTorch 2.10.0+cpu
+torchvision 0.25.0+cpu
+FastAPI 0.128.2
+Uvicorn 0.48.0
+Optuna 4.8.0
+ONNX: not installed
+ONNX Runtime: not installed
+Transformers: not installed
+PEFT: not installed
+TensorBoard: not installed
+NVIDIA CUDA runtime in test PyTorch build: unavailable
+ROCm runtime in test environment: unavailable
+CUDA/GPU model runs: not executed
+
+Note: these are the actual build-container versions, not a recommendation to install a CPU-only build on an NVIDIA/AMD workstation. Select the matching PyTorch package from https://pytorch.org/get-started/locally/ and validate the device runtime after installation.

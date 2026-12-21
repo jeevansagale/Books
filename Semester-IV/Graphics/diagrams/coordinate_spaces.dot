@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#fbf8f2", pad="0.28", nodesep="0.22", ranksep="0.27", fontname="Lato", label="COORDINATE-SPACE TRANSFORM CHAIN", labelloc=t, fontsize=20, fontcolor="#24282b"];
+  node [shape=box, style="rounded,filled", color="#147f83", penwidth=1.5, fillcolor="#e5f1ef", fontname="Lato", fontsize=15, fontcolor="#24282b", margin="0.18,0.12", width=6.1];
+  edge [color="#68757a", penwidth=1.45, arrowsize=0.8, fontname="Lato", fontsize=14, fontcolor="#51595d"];
+  local [label="OBJECT / LOCAL SPACE\np_local = (x, y, z, 1)"];
+  world [label="WORLD SPACE\np_world = M × p_local"];
+  view [label="VIEW / EYE SPACE\np_view = V × p_world"];
+  clip [label="CLIP SPACE\np_clip = P × p_view", fillcolor="#f7e9e1", color="#b94f30"];
+  ndc [label="NORMALIZED DEVICE COORDINATES\n(x / w, y / w, z / w)"];
+  screen [label="WINDOW / FRAMEBUFFER SPACE\nviewport transform → pixel coordinates"];
+  local -> world [label="Model matrix"];
+  world -> view [label="View matrix"];
+  view -> clip [label="Projection matrix"];
+  clip -> ndc [label="Perspective divide"];
+  ndc -> screen [label="Viewport transform"];
+  note [shape=note, width=6.1, fontsize=14, label="COLUMN-VECTOR CONVENTION USED THROUGHOUT THIS GUIDE\np_clip = P × V × M × p_local", fillcolor="#f5efdf", color="#a9782f", fontcolor="#755a2b"];
+  screen -> note [style=dashed, arrowhead=none, color="#a9782f"];
+}

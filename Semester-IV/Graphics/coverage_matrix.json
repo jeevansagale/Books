@@ -1,0 +1,1090 @@
+{
+  "subject": "Graphics Programming — full 12-module self-learning roadmap",
+  "scope_source": "User-supplied MAKEPDF.zip / 5_Graphics_Programming_prompt.md, 12-module graphics roadmap; existing v1 guide and Context_3.md used only as progress/context cross-checks.",
+  "scope_url": "",
+  "topics": [
+    {
+      "id": "G00",
+      "title": "Module 0: diagnostic, Arch setup and development project",
+      "learning_objective": "Diagnose existing OpenGL/math knowledge and configure a reproducible graphics project on Arch Linux.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 0 — Audit and setup",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": "Section 3: eight-question diagnostic, Arch setup audit, project layout and acceptance checks.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G01",
+      "title": "Graphics runtime and driver verification",
+      "learning_objective": "Inspect the active OpenGL renderer/version and Vulkan device/driver without assuming a GPU model guarantees support.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 0 — Audit and setup",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": "Section 3.2: runtime/driver verification commands and what each command establishes or cannot establish.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G02",
+      "title": "GLFW, GL loader, GLM, RenderDoc and CMake workflow",
+      "learning_objective": "Describe initialization order and project roles for window/context, function loading, mathematics, debugging and builds.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 0 — Audit and setup",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": "Section 3.3: GLFW, GL loader, GLM, RenderDoc and CMake dependency roles plus project layout.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G03",
+      "title": "Vectors, dot product and cross product",
+      "learning_objective": "Compute vector length, normalization, dot products and cross products and relate them to angles, facing and surface normals.",
+      "depth": [
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Section 4.1: vector operation table, dot/cross worked calculation and asserted Python result.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G04",
+      "title": "Matrices and homogeneous coordinates",
+      "learning_objective": "Explain point/direction w-components and compose translation, rotation and scale using a declared column-vector convention.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Section 4.2: homogeneous coordinates, column-vector convention and T·R·S worked transform.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G05",
+      "title": "Coordinate spaces and model-view-projection",
+      "learning_objective": "Trace local, world, view, clip, NDC and viewport spaces and apply transforms in the correct order.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Figure 2 and Section 4.2: object → world → view → clip → NDC → window transform chain.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G06",
+      "title": "Perspective projection and depth mapping",
+      "learning_objective": "Derive or interpret perspective projection, field of view, aspect ratio, near/far planes and depth precision.",
+      "depth": [
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Section 4.3: perspective projection, homogeneous divide, depth range and near/far projection assertions.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G07",
+      "title": "Euler angles and quaternions",
+      "learning_objective": "Compare orientation representations, explain gimbal lock and normalize/interpolate quaternions.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Section 4.4: Euler rotation and quaternion representations, interpolation and failure modes.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G08",
+      "title": "Normals and normal matrix",
+      "learning_objective": "Explain why non-uniform scaling requires an inverse-transpose normal transform and how to validate normal orientation.",
+      "depth": [
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Section 4.4: inverse-transpose normal matrix derivation and non-uniform scaling example.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G09",
+      "title": "GLM and a small custom math library",
+      "learning_objective": "Use GLM conventions and inspect the included column-major C++ math implementation and tests.",
+      "depth": [
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 1 — Graphics mathematics",
+      "status": "covered",
+      "pdf_pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "evidence": "Section 4.5 and examples/math.hpp: GLM quick reference and compact custom math types.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G10",
+      "title": "VAO, VBO, EBO and vertex attribute layout",
+      "learning_objective": "Explain which data/state each object stores and trace an indexed vertex fetch.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 2 — Pipeline and draw calls",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13,
+        14
+      ],
+      "evidence": "Section 5.1 and Figure 3: VAO/VBO/EBO state, attribute layout and indexed draw fetch.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G11",
+      "title": "Graphics pipeline stages",
+      "learning_objective": "Trace vertex processing, optional tessellation/geometry, clipping, primitive assembly, rasterization, fragment shading and per-sample operations.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 2 — Pipeline and draw calls",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13,
+        14
+      ],
+      "evidence": "Section 5.2 and Figure 1: vertex input through fragment/per-sample operations, including optional stages.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G12",
+      "title": "Uniforms, varyings and shader interfaces",
+      "learning_objective": "Distinguish vertex attributes, uniforms and inter-stage variables; explain smooth, noperspective and flat interpolation.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 2 — Pipeline and draw calls",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13,
+        14
+      ],
+      "evidence": "Section 5.3: uniforms, varyings, shader interfaces and matching locations/types.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G13",
+      "title": "Draw calls, depth, stencil, blending and MSAA",
+      "learning_objective": "Explain draw submission and the purpose/limits of depth, stencil, blend state and multisample attachments.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 2 — Pipeline and draw calls",
+      "status": "covered",
+      "pdf_pages": [
+        12,
+        13,
+        14
+      ],
+      "evidence": "Section 5.4–5.5: depth, stencil, blending, MSAA and draw-call debugging sequence.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G14",
+      "title": "Bresenham line rasterization",
+      "learning_objective": "Trace the integer error accumulator across octants and rasterize line endpoints safely.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 3 — Software rasterizer",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        17
+      ],
+      "evidence": "Section 6.1: Bresenham error-term trace and compiled software_rasterizer.cpp outline path.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G15",
+      "title": "Triangle coverage and barycentric coordinates",
+      "learning_objective": "Use edge functions/barycentric weights to test sample coverage and interpolate vertex attributes.",
+      "depth": [
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — Software rasterizer",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        17
+      ],
+      "evidence": "Section 6.2: triangle coverage, barycentric derivation and asserted worked weights.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G16",
+      "title": "Z-buffer visibility",
+      "learning_objective": "Compute and compare per-sample depth and explain clearing, depth conventions and precision.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — Software rasterizer",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        17
+      ],
+      "evidence": "Section 6.3: depth-buffer visibility, depth comparison and clearing/writing behavior.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G17",
+      "title": "Perspective-correct interpolation",
+      "learning_objective": "Derive reciprocal-w interpolation and explain why naive screen-linear UV interpolation warps textures.",
+      "depth": [
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 3 — Software rasterizer",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        17
+      ],
+      "evidence": "Section 6.4: perspective-correct interpolation equation, numerical UV example and assertion.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G18",
+      "title": "CPU texture mapping and rasterizer implementation limits",
+      "learning_objective": "Trace UV-to-texel sampling and identify missing steps required for a general 3D software rasterizer.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 3 — Software rasterizer",
+      "status": "covered",
+      "pdf_pages": [
+        15,
+        16,
+        17
+      ],
+      "evidence": "Section 6.5: CPU rasterizer scope, checker-texture output, depth/UV data and explicit limitations.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G19",
+      "title": "GLSL types and shader compilation/linking",
+      "learning_objective": "Identify shader stages/types, compile and link programs, and inspect compiler/linker logs.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 4 — Shaders and GLSL",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "evidence": "Section 7.1 and shaders/basic.vert/basic.frag: GLSL stage lifecycle and compile/link responsibilities.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G20",
+      "title": "Uniforms and shader-stage interfaces",
+      "learning_objective": "Pass transforms, material values and interpolated attributes correctly between CPU and shader stages.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 4 — Shaders and GLSL",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "evidence": "Sections 5.3 and 7.1: uniform and varying interfaces, location matching and program state.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G21",
+      "title": "Texture sampling, filtering and mipmaps",
+      "learning_objective": "Explain sampler/texture roles, UV addressing, nearest/linear filtering, mipmaps and anisotropic filtering.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 4 — Shaders and GLSL",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "evidence": "Section 7.2: texture sampling, filtering, mip levels and sampler state.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G22",
+      "title": "Tangent-space normal mapping",
+      "learning_objective": "Decode normal-map values, construct a TBN basis and transform sampled normals into the lighting space.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 4 — Shaders and GLSL",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "evidence": "Section 7.2: tangent-space normal mapping, TBN basis and debug validation.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G23",
+      "title": "Post-processing: blur, bloom and grayscale",
+      "learning_objective": "Explain off-screen rendering and multi-pass image effects and identify linear-light requirements.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 4 — Shaders and GLSL",
+      "status": "covered",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ],
+      "evidence": "Section 7.3 and grayscale.frag: post-process passes for grayscale, blur and bloom.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G24",
+      "title": "Lambert diffuse lighting",
+      "learning_objective": "Derive the cosine term and evaluate a normalized normal/light example.",
+      "depth": [
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 5 — Lighting",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "evidence": "Section 8.1: Lambert cosine law, derivation, numeric result and visual exercise.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G25",
+      "title": "Phong and Blinn–Phong lighting",
+      "learning_objective": "Compare reflection-vector and halfway-vector specular models and distinguish Phong reflection from Phong shading.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 5 — Lighting",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "evidence": "Section 8.2: Phong reflection-vector and Blinn–Phong halfway-vector equations.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G26",
+      "title": "Directional, point, spot and area lights",
+      "learning_objective": "Compare light direction, distance attenuation, cone falloff and area-source integration.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Module 5 — Lighting",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "evidence": "Section 8.3: directional, point, spot and area-light distinctions and attenuation.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G27",
+      "title": "Shadow mapping and PCF",
+      "learning_objective": "Trace the light-depth pass, shadow comparison, bias, acne/peter-panning and percentage-closer filtering.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 5 — Lighting",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "evidence": "Section 8.4: shadow-map pass, bias, PCF filtering and acne/peter-panning trade-offs.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G28",
+      "title": "Ambient occlusion introduction",
+      "learning_objective": "Explain local occlusion intuition and distinguish screen-space AO from physically complete indirect illumination.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Module 5 — Lighting",
+      "status": "covered",
+      "pdf_pages": [
+        21,
+        22
+      ],
+      "evidence": "Section 8.4: ambient-occlusion/SSAO purpose, screen-space limitation and artifacts.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G29",
+      "title": "Model loading: Assimp, tinyobj and glTF",
+      "learning_objective": "Compare mesh/scene import routes and identify coordinate, material, texture and ownership data to validate.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 6 — Real scenes and model viewing",
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "evidence": "Section 9.1: Assimp, tinyobj and glTF loading roles, hierarchy and asset validation.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G30",
+      "title": "Camera controllers",
+      "learning_objective": "Implement/compare FPS and orbit camera bases, view matrices and controls.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 6 — Real scenes and model viewing",
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "evidence": "Section 9.3: orbit/FPS camera controller behavior and view transform connection.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G31",
+      "title": "Scene graphs and hierarchical transforms",
+      "learning_objective": "Evaluate parent-to-child transform composition and distinguish scene graph, ECS and render graph.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 6 — Real scenes and model viewing",
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "evidence": "Section 9.2: scene graph parent/local transform composition and Figure 2 relationship.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G32",
+      "title": "Instancing and frustum culling",
+      "learning_objective": "Explain per-instance data and reject bounding volumes outside the view frustum.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 6 — Real scenes and model viewing",
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "evidence": "Section 9.3: instancing and frustum culling concepts, benefits and checks.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G33",
+      "title": "Skyboxes, FBOs and MSAA",
+      "learning_objective": "Explain environment backgrounds, off-screen attachments, resolve operations and common use cases.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 6 — Real scenes and model viewing",
+      "status": "covered",
+      "pdf_pages": [
+        22,
+        23
+      ],
+      "evidence": "Section 9.3: skyboxes, framebuffer objects, render-to-texture and MSAA considerations.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G34",
+      "title": "Camera rays and ray-primitive intersection",
+      "learning_objective": "Construct a ray per pixel and solve ray-sphere intersection with valid t intervals.",
+      "depth": [
+        "derive",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 7 — Ray tracing and path tracing",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "evidence": "Sections 10.1–10.2 and Figure 6: camera ray construction, ray–sphere quadratic and asserted roots.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G35",
+      "title": "Diffuse, metal and dielectric materials",
+      "learning_objective": "Explain scattering, reflection, refraction, Fresnel probability and total internal reflection.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 7 — Ray tracing and path tracing",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "evidence": "Section 10.3 and raytracer.cpp: diffuse, metal and dielectric scattering paths.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G36",
+      "title": "Anti-aliasing and Monte Carlo sampling",
+      "learning_objective": "Explain sample jitter, accumulation, estimator variance and the trade-off between sample count and noise.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 7 — Ray tracing and path tracing",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "evidence": "Sections 10.1/10.3: jittered multi-sampling, Monte Carlo estimate and fixed-seed image output.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G37",
+      "title": "Path throughput and Russian roulette",
+      "learning_objective": "Trace how throughput accumulates across bounces and why unbiased termination uses survival probability compensation.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 7 — Ray tracing and path tracing",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "evidence": "Section 10.3: path throughput update, Russian roulette termination and survival-probability compensation.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G38",
+      "title": "BVH acceleration",
+      "learning_objective": "Explain AABB traversal, hierarchy construction, rejected subtrees and why performance depends on scene/tree quality.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 7 — Ray tracing and path tracing",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "evidence": "Section 10.4 explains AABB bounds, median split and SAH trade-offs; examples/bvh_demo.cpp constructs a median-split tree and verifies 400 nearest-hit queries against brute force (96 AABBs).",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": "The BVH correctness demo is a separate synthetic AABB scene; the current sphere path tracer still uses linear primitive traversal."
+    },
+    {
+      "id": "G39",
+      "title": "Multithreaded rendering and later GPU port",
+      "learning_objective": "Partition pixels/tiles safely, control RNG state and identify GPU-port data-parallel work.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "practise"
+      ],
+      "section": "Module 7 — Ray tracing and path tracing",
+      "status": "covered",
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "evidence": "Section 10.4 explains atomic tile claiming, disjoint image writes and per-pixel RNG; examples/raytracer.cpp executes with 3 worker threads and 8-row tiles on the build host.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": "Worker count is runtime-dependent; performance timing is reported but no speedup is claimed."
+    },
+    {
+      "id": "G40",
+      "title": "BRDF and microfacet model",
+      "learning_objective": "Define the rendering equation/BRDF role and explain the Cook–Torrance D, F and G terms.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 8 — PBR and advanced rendering",
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "evidence": "Section 11.2: Cook–Torrance microfacet BRDF, rendering-equation role and D/F/G terms.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G41",
+      "title": "GGX distribution and metallic-roughness workflow",
+      "learning_objective": "Explain the role of roughness, metallic, base color and dielectric/metal F0 in a glTF-style workflow.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 8 — PBR and advanced rendering",
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "evidence": "Sections 11.1–11.2: GGX distribution, metallic/roughness factors, dielectric F0 and glTF material mapping.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G42",
+      "title": "Image-based lighting, HDR and tone mapping",
+      "learning_objective": "Explain environment convolution/prefiltering, HDR radiance, exposure, tone mapping and display transfer.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 8 — PBR and advanced rendering",
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "evidence": "Section 11.3: environment-map IBL, HDR radiance, exposure, tone mapping and display transfer.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G43",
+      "title": "Deferred shading, SSAO and MSAA trade-offs",
+      "learning_objective": "Trace G-buffer and lighting passes and compare memory/bandwidth, transparency and sample-resolution costs.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 8 — PBR and advanced rendering",
+      "status": "covered",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "evidence": "Section 11.4 and Figure 10: G-buffer, deferred lighting, SSAO and MSAA trade-offs.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G44",
+      "title": "OpenGL, Vulkan and wgpu abstraction comparison",
+      "learning_objective": "Compare resource creation, state, shader/pipeline configuration, draw submission and synchronization across APIs.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Module 9 — Modern APIs",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "evidence": "Section 12.2: same window/buffer/shader/draw/synchronization concept compared across raylib, raw OpenGL and Vulkan/wgpu.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G45",
+      "title": "Vulkan command buffers, queues and synchronization",
+      "learning_objective": "Explain instance/device/queue/command buffer submission and the roles of semaphores, fences and barriers.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Module 9 — Modern APIs",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "evidence": "Section 12.1, Figure 9: Vulkan command buffers, queues, submission, semaphores, fences and barriers.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G46",
+      "title": "wgpu in Rust",
+      "learning_objective": "Map device, queue, buffers, bind groups, render pipelines, command encoders and WGSL to the same rendering model.",
+      "depth": [
+        "explain",
+        "reference"
+      ],
+      "section": "Module 9 — Modern APIs",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "evidence": "Section 12.2: wgpu Rust device/queue, buffers, bind groups, pipelines, command encoders and WGSL mapping.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G47",
+      "title": "Compute shaders and workgroups",
+      "learning_objective": "Calculate dispatch dimensions, bounds checks and memory dependencies for a compute workload.",
+      "depth": [
+        "explain",
+        "derive",
+        "demonstrate"
+      ],
+      "section": "Module 9 — Modern APIs",
+      "status": "covered",
+      "pdf_pages": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "evidence": "Section 12.1: compute dispatch dimensions, workgroup arithmetic, bounds checks and synchronization concepts.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G48",
+      "title": "Game loop, ECS and renderer architecture",
+      "learning_objective": "Separate update, visibility, render submission, UI and resource ownership responsibilities.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 10 — Engine thinking",
+      "status": "covered",
+      "pdf_pages": [
+        33,
+        34
+      ],
+      "evidence": "Section 13.1–13.2: update/render loop, ECS roles, render submission and architectural boundaries.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G49",
+      "title": "Resource management and lifetime",
+      "learning_objective": "Explain CPU/GPU ownership and why resources must remain valid until device use completes.",
+      "depth": [
+        "explain",
+        "demonstrate"
+      ],
+      "section": "Module 10 — Engine thinking",
+      "status": "covered",
+      "pdf_pages": [
+        33,
+        34
+      ],
+      "evidence": "Section 13.3: CPU/GPU resource ownership, in-flight lifetime and synchronization responsibility.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G50",
+      "title": "Render graph, particles, text and Dear ImGui",
+      "learning_objective": "Describe pass dependencies, resource transitions and how particles/text/debug UI integrate into a renderer.",
+      "depth": [
+        "explain",
+        "reference",
+        "practise"
+      ],
+      "section": "Module 10 — Engine thinking",
+      "status": "covered",
+      "pdf_pages": [
+        33,
+        34
+      ],
+      "evidence": "Section 13.1–13.2 and Figure 10: render graph passes/dependencies plus particles, text and Dear ImGui integration.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G51",
+      "title": "Capstone alternatives and acceptance criteria",
+      "learning_objective": "Select one PBR, voxel, BVH ray-tracing, 3D game or fluid/particle project and define measurable acceptance evidence.",
+      "depth": [
+        "explain",
+        "practise"
+      ],
+      "section": "Module 11 — Capstone",
+      "status": "covered",
+      "pdf_pages": [
+        35,
+        36
+      ],
+      "evidence": "Section 14: five capstone paths, acceptance criteria, repository deliverables and reproducible evidence.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G52",
+      "title": "Graphics debugging and diagnostics",
+      "learning_objective": "Diagnose black screens, NaNs, normal/winding errors, z-fighting, UV and shadow artifacts with targeted debug views.",
+      "depth": [
+        "explain",
+        "demonstrate",
+        "reference"
+      ],
+      "section": "Global debugging checklist",
+      "status": "covered",
+      "pdf_pages": [
+        36,
+        37
+      ],
+      "evidence": "Section 15: symptom-to-cause debugging table and required debug views.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    },
+    {
+      "id": "G53",
+      "title": "Module quiz, cheat sheet and stretch challenges",
+      "learning_objective": "Use five questions, a compact reference table and a stretch task to test every module’s stated learning outcomes.",
+      "depth": [
+        "practise",
+        "reference"
+      ],
+      "section": "End of Modules 0–11",
+      "status": "covered",
+      "pdf_pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "evidence": "Each module 0–11 includes Five checks, Cheat table and Stretch; Module 11 includes capstone review questions and acceptance evidence.",
+      "source": "5_Graphics_Programming_prompt.md (uploaded in MAKEPDF.zip), roadmap / always-include requirements",
+      "notes": ""
+    }
+  ]
+}

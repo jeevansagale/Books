@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="Graphics Programming Study Track" name="author"/>
+<title>Graphics Programming — From API Call to Rendered Pixel</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+
+<div class="cover">
+<p class="cover-kicker">
+COMPUTER GRAPHICS / FIELD GUIDE 02
+</p>
+<h1 id="graphics-programming">GRAPHICS PROGRAMMING</h1>
+<h2 id="from-api-call-to-rendered-pixel">From API call to rendered
+pixel</h2>
+<p><strong>Scope:</strong> 12-module self-learning roadmap and project
+workbook<br/>
+<strong>Starting point:</strong> Basic C++ OpenGL and raylib; strong
+C/C++ fundamentals<br/>
+<strong>Platform:</strong> Arch Linux<br/>
+<strong>Core stack:</strong> C++20 · OpenGL 4.6 Core concepts · GLSL
+4.60<br/>
+<strong>Next API route:</strong> Vulkan 1.4 or Rust/wgpu<br/>
+<strong>Edition:</strong> 2.1 · 21 December 2026<br/>
+<strong>Authoring:</strong> Pandoc 3.1.11.1 · HTML/CSS · WeasyPrint
+68.0</p>
+<p><strong>Outcome:</strong> understand the mathematics, stages and
+resource rules behind graphics APIs; implement a CPU rasterizer and path
+tracer; then use those models to build a real-time renderer.</p>
+<div class="cover-art">
+<img alt="A triangle transformed from object space through clip space to raster samples" class="cover-motif" src="diagrams/cover_motif.png"/>
+</div>
+</div><nav id="TOC" role="doc-toc"><h1 class="toc-title">Contents</h1>
+<ul>
+<li><a href="#how-to-use-this-guide" id="toc-how-to-use-this-guide">How
+to use this guide</a></li>
+<li><a href="#route-map" id="toc-route-map">1. Route map</a></li>
+<li><a href="#the-pipeline-at-a-glance" id="toc-the-pipeline-at-a-glance">2. The pipeline at a glance</a></li>
+<li><a href="#module-0-audit-and-arch-setup" id="toc-module-0-audit-and-arch-setup">3. Module 0 — Audit and Arch
+setup</a>
+<ul>
+<li><a href="#eight-question-diagnostic" id="toc-eight-question-diagnostic">3.1 Eight-question
+diagnostic</a></li>
+<li><a href="#runtime-and-driver-audit" id="toc-runtime-and-driver-audit">3.2 Runtime and driver audit</a></li>
+<li><a href="#project-layout" id="toc-project-layout">3.3 Project
+layout</a></li>
+<li><a href="#api-lens-setup-responsibility" id="toc-api-lens-setup-responsibility">API lens — setup
+responsibility</a></li>
+</ul></li>
+<li><a href="#module-1-graphics-math" id="toc-module-1-graphics-math">4.
+Module 1 — Graphics math</a>
+<ul>
+<li><a href="#vectors" id="toc-vectors">4.1 Vectors</a></li>
+<li><a href="#matrix-transforms-and-homogeneous-coordinates" id="toc-matrix-transforms-and-homogeneous-coordinates">4.2 Matrix
+transforms and homogeneous coordinates</a></li>
+<li><a href="#perspective-projection" id="toc-perspective-projection">4.3 Perspective projection</a></li>
+<li><a href="#normals-euler-angles-and-quaternions" id="toc-normals-euler-angles-and-quaternions">4.4 Normals, Euler angles
+and quaternions</a></li>
+<li><a href="#glm-quick-reference" id="toc-glm-quick-reference">4.5 GLM
+quick reference</a></li>
+<li><a href="#api-lens-who-owns-the-math" id="toc-api-lens-who-owns-the-math">API lens — who owns the
+math?</a></li>
+</ul></li>
+<li><a href="#module-2-pipeline-buffers-and-draw-calls" id="toc-module-2-pipeline-buffers-and-draw-calls">5. Module 2 —
+Pipeline, buffers and draw calls</a>
+<ul>
+<li><a href="#vertex-input-vao-vbo-ebo" id="toc-vertex-input-vao-vbo-ebo">5.1 Vertex input: VAO, VBO,
+EBO</a></li>
+<li><a href="#stage-order-and-what-actually-happens" id="toc-stage-order-and-what-actually-happens">5.2 Stage order and what
+actually happens</a></li>
+<li><a href="#shader-interface" id="toc-shader-interface">5.3 Shader
+interface</a></li>
+<li><a href="#depth-stencil-blending-and-msaa" id="toc-depth-stencil-blending-and-msaa">5.4 Depth, stencil, blending
+and MSAA</a></li>
+<li><a href="#debugging-draw-calls" id="toc-debugging-draw-calls">5.5
+Debugging draw calls</a></li>
+<li><a href="#api-lens-vertex-data-and-draw-submission" id="toc-api-lens-vertex-data-and-draw-submission">API lens — vertex data
+and draw submission</a></li>
+</ul></li>
+<li><a href="#module-3-software-rasterizer" id="toc-module-3-software-rasterizer">6. Module 3 — Software
+rasterizer</a>
+<ul>
+<li><a href="#line-rasterization-bresenham" id="toc-line-rasterization-bresenham">6.1 Line rasterization:
+Bresenham</a></li>
+<li><a href="#from-triangle-to-pixels" id="toc-from-triangle-to-pixels">6.2 From triangle to pixels</a></li>
+<li><a href="#z-buffer" id="toc-z-buffer">6.3 Z-buffer</a></li>
+<li><a href="#perspective-correct-interpolation" id="toc-perspective-correct-interpolation">6.4 Perspective-correct
+interpolation</a></li>
+<li><a href="#what-the-included-rasterizer-does" id="toc-what-the-included-rasterizer-does">6.5 What the included
+rasterizer does</a></li>
+<li><a href="#api-lens-rasterization-ownership" id="toc-api-lens-rasterization-ownership">API lens — rasterization
+ownership</a></li>
+</ul></li>
+<li><a href="#module-4-shaders-and-glsl" id="toc-module-4-shaders-and-glsl">7. Module 4 — Shaders and GLSL</a>
+<ul>
+<li><a href="#vertex-and-fragment-shader" id="toc-vertex-and-fragment-shader">7.1 Vertex and fragment
+shader</a></li>
+<li><a href="#textures-and-sampling" id="toc-textures-and-sampling">7.2
+Textures and sampling</a></li>
+<li><a href="#post-processing" id="toc-post-processing">7.3
+Post-processing</a></li>
+<li><a href="#api-lens-shader-lifecycle" id="toc-api-lens-shader-lifecycle">API lens — shader lifecycle</a></li>
+</ul></li>
+<li><a href="#module-5-lighting" id="toc-module-5-lighting">8. Module 5
+— Lighting</a>
+<ul>
+<li><a href="#lambert-diffuse" id="toc-lambert-diffuse">8.1 Lambert
+diffuse</a></li>
+<li><a href="#phong-and-blinnphong" id="toc-phong-and-blinnphong">8.2
+Phong and Blinn–Phong</a></li>
+<li><a href="#light-types" id="toc-light-types">8.3 Light types</a></li>
+<li><a href="#shadow-mapping" id="toc-shadow-mapping">8.4 Shadow
+mapping</a></li>
+<li><a href="#api-lens-lighting-data-and-visibility" id="toc-api-lens-lighting-data-and-visibility">API lens — lighting data
+and visibility</a></li>
+</ul></li>
+<li><a href="#module-6-real-scenes-and-model-viewing" id="toc-module-6-real-scenes-and-model-viewing">9. Module 6 — Real
+scenes and model viewing</a>
+<ul>
+<li><a href="#model-loading" id="toc-model-loading">9.1 Model
+loading</a></li>
+<li><a href="#scene-graph" id="toc-scene-graph">9.2 Scene graph</a></li>
+<li><a href="#cameras-and-visibility" id="toc-cameras-and-visibility">9.3 Cameras and visibility</a></li>
+<li><a href="#api-lens-scene-and-asset-ownership" id="toc-api-lens-scene-and-asset-ownership">API lens — scene and asset
+ownership</a></li>
+</ul></li>
+<li><a href="#module-7-ray-tracing-and-path-tracing" id="toc-module-7-ray-tracing-and-path-tracing">10. Module 7 — Ray
+tracing and path tracing</a>
+<ul>
+<li><a href="#camera-ray" id="toc-camera-ray">10.1 Camera ray</a></li>
+<li><a href="#raysphere-intersection" id="toc-raysphere-intersection">10.2 Ray–sphere intersection</a></li>
+<li><a href="#materials-and-paths" id="toc-materials-and-paths">10.3
+Materials and paths</a></li>
+<li><a href="#bvh-and-parallel-rendering" id="toc-bvh-and-parallel-rendering">10.4 BVH and parallel
+rendering</a></li>
+<li><a href="#api-lens-ray-generation-and-traversal" id="toc-api-lens-ray-generation-and-traversal">API lens — ray generation
+and traversal</a></li>
+</ul></li>
+<li><a href="#module-8-pbr-and-advanced-rendering" id="toc-module-8-pbr-and-advanced-rendering">11. Module 8 — PBR and
+advanced rendering</a>
+<ul>
+<li><a href="#metallicroughness-workflow" id="toc-metallicroughness-workflow">11.1 Metallic–roughness
+workflow</a></li>
+<li><a href="#cooktorrance-microfacet-brdf" id="toc-cooktorrance-microfacet-brdf">11.2 Cook–Torrance microfacet
+BRDF</a></li>
+<li><a href="#ibl-hdr-and-tone-mapping" id="toc-ibl-hdr-and-tone-mapping">11.3 IBL, HDR and tone
+mapping</a></li>
+<li><a href="#deferred-shading-ssao-and-msaa" id="toc-deferred-shading-ssao-and-msaa">11.4 Deferred shading, SSAO and
+MSAA</a></li>
+<li><a href="#api-lens-material-model-and-render-passes" id="toc-api-lens-material-model-and-render-passes">API lens — material
+model and render passes</a></li>
+</ul></li>
+<li><a href="#module-9-modern-apis-vulkan-and-wgpu" id="toc-module-9-modern-apis-vulkan-and-wgpu">12. Module 9 — Modern
+APIs: Vulkan and wgpu</a>
+<ul>
+<li><a href="#compute-shaders-and-gpu-work" id="toc-compute-shaders-and-gpu-work">12.1 Compute shaders and GPU
+work</a></li>
+<li><a href="#api-lens-explicitness-gradient" id="toc-api-lens-explicitness-gradient">API lens — explicitness
+gradient</a></li>
+<li><a href="#same-concept-across-the-three-api-levels" id="toc-same-concept-across-the-three-api-levels">12.2 Same concept
+across the three API levels</a></li>
+</ul></li>
+<li><a href="#module-10-engine-thinking" id="toc-module-10-engine-thinking">13. Module 10 — Engine thinking</a>
+<ul>
+<li><a href="#frame-loop-responsibilities" id="toc-frame-loop-responsibilities">13.1 Frame loop
+responsibilities</a></li>
+<li><a href="#architecture-vocabulary" id="toc-architecture-vocabulary">13.2 Architecture vocabulary</a></li>
+<li><a href="#resource-lifetime" id="toc-resource-lifetime">13.3
+Resource lifetime</a></li>
+<li><a href="#api-lens-where-the-engine-sits" id="toc-api-lens-where-the-engine-sits">API lens — where the engine
+sits</a></li>
+</ul></li>
+<li><a href="#module-11-capstone-choices-and-acceptance-criteria" id="toc-module-11-capstone-choices-and-acceptance-criteria">14. Module
+11 — Capstone choices and acceptance criteria</a>
+<ul>
+<li><a href="#api-lens-choosing-a-capstone-backend" id="toc-api-lens-choosing-a-capstone-backend">API lens — choosing a
+capstone backend</a></li>
+</ul></li>
+<li><a href="#debugging-checklist" id="toc-debugging-checklist">15.
+Debugging checklist</a>
+<ul>
+<li><a href="#debug-views-every-renderer-should-have" id="toc-debug-views-every-renderer-should-have">Debug views every
+renderer should have</a></li>
+</ul></li>
+<li><a href="#core-api-math-cheat-sheet" id="toc-core-api-math-cheat-sheet">16. Core API / math cheat
+sheet</a></li>
+<li><a href="#execution-log-and-supplied-examples" id="toc-execution-log-and-supplied-examples">17. Execution log and
+supplied examples</a>
+<ul>
+<li><a href="#math-tests" id="toc-math-tests">Math tests</a></li>
+<li><a href="#independent-worked-example-calculations" id="toc-independent-worked-example-calculations">Independent
+worked-example calculations</a></li>
+<li><a href="#software-rasterizer" id="toc-software-rasterizer">Software
+rasterizer</a></li>
+<li><a href="#cpu-path-tracer" id="toc-cpu-path-tracer">CPU path
+tracer</a></li>
+<li><a href="#bvh-correctness-demonstration" id="toc-bvh-correctness-demonstration">BVH correctness
+demonstration</a></li>
+<li><a href="#output-image-verification" id="toc-output-image-verification">Output-image verification</a></li>
+</ul></li>
+<li><a href="#changelog-and-known-limitations" id="toc-changelog-and-known-limitations">18. Changelog and known
+limitations</a></li>
+<li><a href="#references-primary-and-learning-sources" id="toc-references-primary-and-learning-sources">References — primary
+and learning sources</a></li>
+</ul>
+</nav>
+<h2 id="how-to-use-this-guide">How to use this guide</h2>
+<p>This is a <strong>learning route, not a graphics glossary</strong>.
+Each module connects a mathematical model to a pipeline stage, then to
+an implementation task and a visible test. Start from the first concept
+you cannot explain or reproduce; the diagnostic in Module 0 is intended
+to skip material you already know.</p>
+<p><strong>Prerequisites:</strong> C++ functions, structs, arrays,
+pointers/references, basic DSA, a working raylib/OpenGL project, and
+comfort compiling with CMake. The guide does not re-teach general C++ or
+beginner game-loop concepts.</p>
+<p><strong>Learning outcomes:</strong></p>
+<ul>
+<li>Trace a vertex from CPU memory through coordinate transforms to
+framebuffer samples.</li>
+<li>Derive and implement vector, matrix, projection, barycentric,
+ray-intersection and BRDF expressions.</li>
+<li>Build a CPU triangle rasterizer and a CPU path tracer, and explain
+their limitations.</li>
+<li>Write and debug GLSL stages, textures, lighting, shadows and
+post-processing passes.</li>
+<li>Load a real scene, organize transforms/resources, and choose a
+capstone architecture.</li>
+<li>Explain what raylib abstracts, what OpenGL exposes, and what
+Vulkan/wgpu make explicit.</li>
+</ul>
+<p><strong>Reading pattern:</strong> concept → diagram/equation → worked
+trace → code or command → expected image/state → failure modes → five
+checks → stretch task. Code blocks labelled <strong>NOT
+EXECUTED</strong> are illustrative or require a graphics runtime that
+was unavailable during this PDF build.</p>
+<p><strong>Scope boundary:</strong> the CPU demos are executable
+teaching projects. OpenGL, shader, Vulkan and wgpu sections teach the
+API model and provide starter material; they are not represented as a
+complete Vulkan renderer or a production PBR engine.</p>
+<blockquote>
+<p><strong>Baseline note:</strong> This guide does not restart from
+“what is a game loop?” You already have basic C++ OpenGL and raylib
+experience. Module 0 is a short diagnostic and environment audit; move
+past anything you can already explain and reproduce.</p>
+</blockquote>
+<h2 id="route-map">1. Route map</h2>
+<p>The order matters: math explains transforms; transforms explain the
+pipeline; the pipeline explains rasterization; rasterization and shading
+explain lighting; the same geometry and material ideas later reappear in
+ray tracing and PBR.</p>
+<table>
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 21%"/>
+<col style="width: 21%"/>
+<col style="width: 28%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th>Module</th>
+<th>Main outcome</th>
+<th style="text-align: right;">Suggested hours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>Audit + Arch setup</td>
+<td>Reproducible CMake/OpenGL project and diagnostics</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>Graphics math</td>
+<td>Own <code>vec3</code> / <code>mat4</code>; understand spaces and
+quaternions</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td>Pipeline deep dive</td>
+<td>Explain and debug vertex-to-framebuffer flow</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>Software rasterizer</td>
+<td>Triangle fill, z-buffer, barycentrics, perspective
+interpolation</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td>Shaders + GLSL</td>
+<td>Write vertex/fragment shaders and post effects</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td>Lighting</td>
+<td>Lambert, Phong, shadows and PCF</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td>Real scenes</td>
+<td>Load models, camera, scene graph, instancing and FBOs</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td>Ray tracing</td>
+<td>Sphere hits, materials, anti-aliasing, BVH and threads</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td>PBR + advanced</td>
+<td>BRDF, GGX, IBL, HDR and tone mapping</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td>Modern APIs</td>
+<td>Understand Vulkan’s explicit model; build a triangle or wgpu
+cube</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td>Engine thinking</td>
+<td>ECS, render graph, resource lifetime, particles and UI</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">11</td>
+<td>Capstone</td>
+<td>A polished renderer/demo with tests, captures and a repo</td>
+<td style="text-align: right;">14–18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td><strong>Total</strong></td>
+<td><strong>Approximate guided workload</strong></td>
+<td style="text-align: right;"><strong>98–100 h</strong></td>
+</tr>
+</tbody>
+</table>
+<p>These are planning estimates, not guaranteed completion times. A
+difficult module should be split into smaller sessions rather than
+rushed.</p>
+<p><strong>Dependency path:</strong> math → coordinate transforms →
+hardware pipeline → software rasterization → shader/texture data →
+lighting and scene assets → ray tracing → PBR → explicit API/engine
+architecture → capstone. Module 3 is deliberately placed before more
+complex lighting so visibility and interpolation are understood rather
+than hidden by the GPU.</p>
+<h2 id="the-pipeline-at-a-glance">2. The pipeline at a glance</h2>
+<figure>
+<img alt="Figure 1. Simplified real-time graphics pipeline" src="diagrams/pipeline.svg" style="width:100.0%">
+<figcaption aria-hidden="true">Figure 1. Simplified real-time graphics
+pipeline</figcaption>
+</img></figure>
+<p>The CPU prepares resources and submits draw commands. The GPU
+consumes vertex/index data, executes programmable stages, converts
+primitives into fragments, shades those fragments, and conditionally
+updates framebuffer attachments. A fragment is not exactly the same
+thing as a final pixel: multisampling can produce multiple sample
+fragments associated with one pixel.</p>
+<p><strong>Where to look when debugging:</strong> wrong geometry often
+begins before/inside vertex fetch or transforms; a missing triangle can
+be clipping/culling/viewport state; a black surface can be shader,
+texture, normal or lighting state; incorrect overlap is usually
+depth/state; halos and jagged edges can involve shadow bias, filtering
+or sampling.</p>
+<h2 id="module-0-audit-and-arch-setup">3. Module 0 — Audit and Arch
+setup</h2>
+<p><strong>Pipeline position:</strong> before the graphics stages -
+platform, context, driver and diagnostic setup.</p>
+<h3 id="eight-question-diagnostic">3.1 Eight-question diagnostic</h3>
+<p>Answer these without looking them up. The goal is to identify the
+next useful topic, not to grade you harshly.</p>
+<ol type="1">
+<li>What state does a VAO remember, and what does a VBO store?</li>
+<li>Why does a perspective projection use a 4D homogeneous
+position?</li>
+<li>What is the difference between clip space and normalized device
+coordinates (NDC)?</li>
+<li>Why does a non-uniformly scaled object need a normal matrix?</li>
+<li>What is the depth buffer testing, and why is it cleared each
+frame?</li>
+<li>Why can a <code>vec3</code> passed from a vertex shader to a
+fragment shader have a different value at every fragment?</li>
+<li>What does a framebuffer object let you render to that the default
+framebuffer does not?</li>
+<li>Why does <code>glEnable(GL_DEPTH_TEST)</code> not itself create a
+depth buffer?</li>
+</ol>
+<p><strong>Interpretation:</strong> questions 1–3 diagnose vertex
+setup/transforms; 4–6 diagnose lighting/interpolation; 7–8 diagnose
+render targets and state. Any unclear item becomes a short review, not a
+reason to repeat the whole course.</p>
+<h3 id="runtime-and-driver-audit">3.2 Runtime and driver audit</h3>
+<p>Use the actual machine as the authority. An NVIDIA model name or CUDA
+installation does not prove that a particular OpenGL context/profile is
+available.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co"># COMMANDS NOT EXECUTED in this PDF build environment; shown for your Arch workstation.</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="co"># Arch Linux: install common development and inspection tools.</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">sudo</span> pacman <span class="at">-S</span> <span class="at">--needed</span> base-devel cmake ninja pkgconf glfw glm assimp <span class="dt">\</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a>  mesa-utils renderdoc vulkan-tools vulkan-headers glslang spirv-tools</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="co"># Identify the active OpenGL implementation and renderer.</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="ex">glxinfo</span> <span class="at">-B</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="co"># Inspect Vulkan devices and installed loader/driver support.</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="ex">vulkaninfo</span> <span class="at">--summary</span></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="co"># Record compiler/build-system versions.</span></span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a><span class="ex">g++</span> <span class="at">--version</span></span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--version</span></span>
+<span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a><span class="ex">ninja</span> <span class="at">--version</span></span></code></pre></div>
+<p>The command installs repository packages only; it does not replace or
+configure your NVIDIA driver. Review pacman output before accepting
+package changes. On a hybrid laptop, check whether the application is
+using the integrated or discrete GPU.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>What it establishes</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>glxinfo -B</code></td>
+<td>Current GL vendor, renderer, version and profile details</td>
+<td>That every optional extension is supported</td>
+</tr>
+<tr class="even">
+<td><code>vulkaninfo --summary</code></td>
+<td>Vulkan loader and visible physical devices</td>
+<td>That your app’s synchronization is correct</td>
+</tr>
+<tr class="odd">
+<td><code>glGetString(GL_VERSION)</code></td>
+<td>Version of the current GL context</td>
+<td>Version supported by every GPU in the system</td>
+</tr>
+<tr class="even">
+<td><code>glGetString(GL_RENDERER)</code></td>
+<td>Active renderer label</td>
+<td>Performance or correct PRIME/offload selection</td>
+</tr>
+<tr class="odd">
+<td>RenderDoc capture</td>
+<td>Resource/state/draw-event visibility for a supported capture</td>
+<td>A guarantee that every driver/context can be captured</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GLFW initialization rule:</strong> initialize GLFW before
+most GLFW calls; request a context; create a window; make the context
+current; load OpenGL entry points; only then call GL functions.
+Terminate GLFW after destroying window resources [R5, R6].</p>
+<p><strong>Diagnostic answer key (brief):</strong> a VAO stores
+vertex-input format and buffer references; a VBO stores attribute bytes;
+homogeneous <code>w</code> supports affine transforms and perspective
+divide; clip space is before clipping/divide while NDC is after divide;
+non-uniform scale requires inverse-transpose normals; depth testing
+compares fragment/sample depth with an attachment; vertex outputs are
+interpolated over covered samples; an FBO routes rendering to
+attachments; enabling depth test does not allocate a depth
+attachment.</p>
+<h3 id="project-layout">3.3 Project layout</h3>
+<pre class="text"><code>graphics-lab/
+├── CMakeLists.txt
+├── src/
+│   ├── main.cpp
+│   ├── renderer/
+│   ├── scene/
+│   └── platform/
+├── shaders/
+│   ├── basic.vert
+│   └── basic.frag
+├── assets/
+├── external/       # generated GL loader or vendored dependencies
+└── captures/</code></pre>
+<p>Keep the window/platform layer separate from renderer logic. A
+renderer should not need to know how a keyboard key was translated into
+an input event.</p>
+<p><strong>GLAD note:</strong> OpenGL function loading is generated for
+the API/profile/version you choose. The optional GLFW starter in
+<code>examples/opengl_starter/</code> expects GLAD 2 headers/source
+generated for OpenGL 4.6 Core; generated loader files are intentionally
+not bundled. Add the generated source to your app target. Do not copy
+arbitrary loader files from a different version/profile.</p>
+<h3 id="api-lens-setup-responsibility">API lens — setup
+responsibility</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Window, input, context creation and compact drawing API</td>
+<td>Verify the selected renderer/context and inspect errors when leaving
+the high-level path</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Rendering commands after a context exists</td>
+<td>Create the window/context (usually GLFW), load entry points, own GL
+objects/state and check errors</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Core API does not create a window; surface support is an integration
+layer</td>
+<td>Select instance/device/queues, create swapchain/resources,
+record/submit commands, synchronize and manage lifetime</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a startup log with
+renderer, API/GLSL version and framebuffer size. Common failure: loading
+GL functions before a current context. Exercise: move the loader call
+earlier and observe the failure. <strong>Why?</strong> An OpenGL
+function pointer belongs to the active implementation; it is not a
+portable CPU function guaranteed to exist before context setup.</p>
+<p><strong>Module 0 acceptance:</strong> the compiler and CMake work;
+<code>glxinfo -B</code> records the actual GL context support; one
+window clears to a known color; the GL version/renderer are printed;
+shader compile/link errors are visible; a RenderDoc capture can be
+opened if the environment supports it.</p>
+<p><strong>Cheat table:</strong> <code>glfwInit</code> initializes GLFW;
+<code>glfwWindowHint</code> configures the next context/window;
+<code>glfwCreateWindow</code> creates it;
+<code>glfwMakeContextCurrent</code> binds it to the calling thread;
+<code>gladLoadGL</code> loads entry points; <code>glfwSwapBuffers</code>
+presents the back buffer; <code>glfwPollEvents</code> processes
+events.</p>
+<p><strong>Five checks:</strong> What must happen before
+<code>glfwCreateWindow</code>? Why load GL functions after a current
+context exists? What is the difference between GL version and GLSL
+version? What does a loader generate? Which command shows the active
+renderer?</p>
+<p><strong>Stretch:</strong> write a startup log that records vendor,
+renderer, GL version, GLSL version, framebuffer size and enabled debug
+output.</p>
+<h2 id="module-1-graphics-math">4. Module 1 — Graphics math</h2>
+<p><strong>Pipeline position:</strong> primarily CPU-side; produces
+transforms consumed by the vertex shader and directions consumed by
+lighting/shading.</p>
+<h3 id="vectors">4.1 Vectors</h3>
+<p>A vector represents a direction or quantity with magnitude. Positions
+are points; do not treat every <code>vec3</code> as the same semantic
+type even if both are stored as three floats.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Formula</th>
+<th>Graphics use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dot</td>
+<td><code>a · b = ax bx + ay by + az bz</code></td>
+<td>Angle relation, facing, diffuse lighting</td>
+</tr>
+<tr class="even">
+<td>Cross</td>
+<td><code>a × b</code></td>
+<td>Perpendicular vector, triangle normal, tangent frame</td>
+</tr>
+<tr class="odd">
+<td>Length</td>
+<td><code>|v| = sqrt(v · v)</code></td>
+<td>Distance and normalization</td>
+</tr>
+<tr class="even">
+<td>Normalize</td>
+<td><code>v / |v|</code></td>
+<td>Unit normal/view/light direction</td>
+</tr>
+<tr class="odd">
+<td>Reflection</td>
+<td><code>r = i - 2(i·n)n</code> for unit n</td>
+<td>Mirror ray and specular response</td>
+</tr>
+</tbody>
+</table>
+<p>The dot product gives <code>|a||b|cosθ</code>; for unit vectors it is
+directly <code>cosθ</code>. A cross product depends on operand order:
+<code>x × y = +z</code> in a right-handed coordinate system, while
+<code>y × x = -z</code>.</p>
+<p><strong>Worked example.</strong> Let <code>a = (1, 2, 0)</code> and
+<code>b = (3, 0, 4)</code>. Then <code>a·b = 1·3 + 2·0 + 0·4 = 3</code>.
+The cross product is <code>(8, -4, -6)</code>. Their lengths are
+<code>|a| = √5</code> and <code>|b| = 5</code>, so
+<code>cos θ = 3/(5√5) ≈ 0.2683</code> and <code>θ ≈ 74.44°</code>. The
+cross product is perpendicular to both inputs; its magnitude is the
+parallelogram area <code>|a||b|sin θ ≈ 10.77</code>.</p>
+<p><strong>Normalizing zero is invalid.</strong> Guard against tiny
+magnitudes. NaNs often begin with division by zero, invalid square roots
+or a bad inverse—not with “the GPU being random”.</p>
+<h3 id="matrix-transforms-and-homogeneous-coordinates">4.2 Matrix
+transforms and homogeneous coordinates</h3>
+<p>The convention used in this guide is <strong>column vectors</strong>
+and left multiplication: <code>p' = M p</code>. A point uses
+<code>w = 1</code>; a direction uses <code>w = 0</code>, so translation
+affects points but not directions.</p>
+<figure>
+<img alt="Figure 2. Coordinate-space transform chain" src="diagrams/coordinate_spaces.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 2. Coordinate-space transform
+chain</figcaption>
+</figure>
+<p>glTF is right-handed, +Y up, +Z forward, metres for linear units,
+radians for angles. OpenGL camera space commonly looks down -Z. These
+are related asset/camera conventions, not an instruction to assume every
+imported model has been authored in the same space [R8].</p>
+<p>The transform chain is:</p>
+<figure class="equation">
+<img alt="p clip equals P times V times M times p local" src="equations/clip_transform.svg"/>
+</figure>
+<ul>
+<li><code>M</code> (model): local/object space to world space.</li>
+<li><code>V</code> (view): world space to camera/eye space.</li>
+<li><code>P</code> (projection): view space to clip space.</li>
+<li>Divide <code>xyz</code> by clip <code>w</code> to obtain NDC, after
+clipping.</li>
+<li>Viewport mapping converts NDC to window/framebuffer
+coordinates.</li>
+</ul>
+<p><strong>Order matters.</strong> <code>P V M</code> means the
+rightmost operation happens first. Swapping <code>M</code> and
+<code>V</code> changes the transform. Matrix multiplication is not
+commutative.</p>
+<p><strong>Worked example (column vectors).</strong> Apply
+<code>S = scale(2,1,1)</code>, then a 90° counter-clockwise Z rotation
+<code>R</code>, then translation <code>T = (2,0,0)</code> to point
+<code>p = (1,1,0,1)</code>. <code>S p = (2,1,0,1)</code>,
+<code>R S p = (-1,2,0,1)</code>, and <code>T R S p = (1,2,0,1)</code>.
+Therefore <code>M = T R S</code>; writing <code>S R T</code> would
+describe a different transform. The included C++ math tests assert the
+column-major storage and column-vector composition convention.</p>
+<h3 id="perspective-projection">4.3 Perspective projection</h3>
+<p>For a right-handed OpenGL-style projection (default NDC depth -1 to
++1), the perspective matrix is commonly written:</p>
+<pre class="matrix">P = | 1 / (a tan(theta/2))     0                0                 0 |
+    | 0                       1 / tan(theta/2) 0                 0 |
+    | 0                       0               -(f+n)/(f-n)     -2fn/(f-n) |
+    | 0                       0               -1                0 |</pre>
+<p><code>a</code> is aspect ratio, <code>θ</code> vertical field of
+view, <code>n</code> near distance and <code>f</code> far distance. The
+output has <code>w_clip = -z_view</code>; the perspective divide creates
+depth-dependent scaling. A wider FOV shows more of the scene and makes
+perspective distortion more noticeable.</p>
+<p><strong>Where the matrix comes from.</strong> Let
+<code>q = cot(θ/2)</code>. The vertical scale is <code>q</code>; the
+horizontal scale is <code>q/a</code>, preserving the chosen vertical FOV
+when the aspect ratio changes. The fourth row creates
+<code>w_clip = -z_view</code>, which causes distant points to shrink
+after division. The z coefficients are selected so that camera-space
+<code>z=-n</code> maps to NDC <code>-1</code> and <code>z=-f</code> maps
+to NDC <code>+1</code>. The sample math test evaluates both endpoints;
+it does not merely compare matrix entries.</p>
+<p><strong>Depth precision:</strong> perspective depth is non-linear
+after projection; values are concentrated toward the near plane. A very
+small near plane and extremely distant far plane can waste precision.
+Move the near plane outward when possible; do not set it to zero.</p>
+<h3 id="normals-euler-angles-and-quaternions">4.4 Normals, Euler angles
+and quaternions</h3>
+<p>Normals are directions perpendicular to a surface. Under a
+non-uniform scale, transforming a normal with the model matrix generally
+does not preserve perpendicularity. Use the inverse-transpose of the
+upper-left 3×3 transform:</p>
+<figure class="equation">
+<img alt="Normal matrix equals inverse transpose of the model 3 by 3 matrix" src="equations/normal_matrix.svg"/>
+</figure>
+<p>Euler angles are intuitive but can suffer from gimbal lock and order
+dependence. Quaternions represent rotations without the same Euler
+singularity; normalize them and use spherical interpolation
+(<code>slerp</code>) for smooth interpolation between orientations. A
+quaternion is not a replacement for every matrix operation; it is a
+rotation representation.</p>
+<h3 id="glm-quick-reference">4.5 GLM quick reference</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: GLM headers are not installed in the PDF build environment.</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;glm/glm.hpp&gt;</span></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;glm/gtc/matrix_transform.hpp&gt;</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a><span class="kw">using</span> glm<span class="op">::</span>vec3<span class="op">;</span></span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a><span class="kw">using</span> glm<span class="op">::</span>mat4<span class="op">;</span></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a>vec3 forward <span class="op">=</span> glm<span class="op">::</span>normalize<span class="op">(</span>target <span class="op">-</span> eye<span class="op">);</span></span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a>mat4 model <span class="op">=</span> glm<span class="op">::</span>translate<span class="op">(</span>mat4<span class="op">(</span><span class="fl">1.0</span><span class="bu">f</span><span class="op">),</span> position<span class="op">);</span></span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a>model <span class="op">=</span> glm<span class="op">::</span>rotate<span class="op">(</span>model<span class="op">,</span> angleRadians<span class="op">,</span> axis<span class="op">);</span></span>
+<span id="cb3-10"><a aria-hidden="true" href="#cb3-10" tabindex="-1"></a>model <span class="op">=</span> glm<span class="op">::</span>scale<span class="op">(</span>model<span class="op">,</span> scale<span class="op">);</span></span>
+<span id="cb3-11"><a aria-hidden="true" href="#cb3-11" tabindex="-1"></a>mat4 view <span class="op">=</span> glm<span class="op">::</span>lookAt<span class="op">(</span>eye<span class="op">,</span> target<span class="op">,</span> up<span class="op">);</span></span>
+<span id="cb3-12"><a aria-hidden="true" href="#cb3-12" tabindex="-1"></a>mat4 projection <span class="op">=</span> glm<span class="op">::</span>perspective<span class="op">(</span>glm<span class="op">::</span>radians<span class="op">(</span><span class="fl">60.0</span><span class="bu">f</span><span class="op">),</span> aspect<span class="op">,</span> <span class="fl">0.1</span><span class="bu">f</span><span class="op">,</span> <span class="fl">100.0</span><span class="bu">f</span><span class="op">);</span></span>
+<span id="cb3-13"><a aria-hidden="true" href="#cb3-13" tabindex="-1"></a>mat4 mvp <span class="op">=</span> projection <span class="op">*</span> view <span class="op">*</span> model<span class="op">;</span></span></code></pre></div>
+<p>GLM is a header-only C++ mathematics library with GLSL-like types and
+conventions. Its transform functions expect radians for FOV/rotation
+parameters in the relevant APIs; convert degrees using
+<code>glm::radians</code> [R7]. The included <code>math.hpp</code> is a
+deliberately small teaching implementation with explicit column-major
+storage; it is not a replacement for a production math library.</p>
+<p><strong>Compare the abstraction:</strong> raylib’s
+<code>Camera3D</code> and model functions hide much of the
+view/projection construction; raw OpenGL receives your matrix uniform
+but does not choose your camera semantics; Vulkan also needs matrices,
+but the depth/viewport conventions must be chosen consistently. The
+maths is not an OpenGL-only feature.</p>
+<h3 id="api-lens-who-owns-the-math">API lens — who owns the math?</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td><code>Vector3</code>, <code>Matrix</code>, <code>Quaternion</code>,
+<code>Camera3D</code> helpers</td>
+<td>Know coordinate conventions and inspect matrices when a model
+appears mirrored or clipped</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Accepts matrix/vector values through uniforms and vertex data</td>
+<td>Construct transforms, choose multiplication convention, transform
+normals and keep depth conventions consistent</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Does not prescribe a scene-math library</td>
+<td>Same transforms, but account for Vulkan clip/depth convention and
+viewport</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is the worked point
+<code>(1,2,0,1)</code> after <code>T·R·S</code>. Common failures: wrong
+matrix order, mixed row/column conventions, and degrees passed to a
+radians API. Exercise: transform the point by <code>R·T·S</code> and
+compare. <strong>Why?</strong> Matrix multiplication is not commutative,
+so changing the order changes the sequence of coordinate-space
+operations.</p>
+<p><strong>Module 1 acceptance:</strong> transform a point through
+model/view/projection; prove that <code>x × y = z</code>; build a camera
+basis; compare Euler and quaternion interpolation; verify near/far NDC
+mapping with a test.</p>
+<p><strong>Five checks:</strong> Why are points and directions
+represented with different <code>w</code>? Why is <code>P V M</code>
+right-to-left? What does the dot product say about two unit vectors? Why
+is a normal matrix inverse-transpose? What failure can Euler angles
+encounter?</p>
+<p><strong>Cheat table:</strong> point=<code>w=1</code>;
+direction=<code>w=0</code>; clip→NDC=<code>xyz/w</code>;
+<code>dot</code> measures alignment; <code>cross</code> gives
+perpendicular direction; normalize before using cosine-based lighting;
+GLM angle inputs are radians.</p>
+<p><strong>Stretch:</strong> implement <code>lookAt</code>, quaternion
+normalization and <code>slerp</code>, then compare the resulting camera
+rotation to Euler interpolation.</p>
+<h2 id="module-2-pipeline-buffers-and-draw-calls">5. Module 2 —
+Pipeline, buffers and draw calls</h2>
+<p><strong>Pipeline position:</strong> vertex fetch through per-sample
+processing - this module traces the complete raster pipeline.</p>
+<h3 id="vertex-input-vao-vbo-ebo">5.1 Vertex input: VAO, VBO, EBO</h3>
+<figure>
+<img alt="Figure 3. VAO, VBO and EBO relationships" src="diagrams/vao_buffers.svg" style="width:86.0%"/>
+<figcaption aria-hidden="true">Figure 3. VAO, VBO and EBO
+relationships</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Stores / describes</th>
+<th>Does not mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VBO</td>
+<td>Vertex attribute bytes in a buffer object</td>
+<td>A complete mesh by itself</td>
+</tr>
+<tr class="even">
+<td>EBO/IBO</td>
+<td>Vertex indices used by indexed drawing</td>
+<td>A vertex array format</td>
+</tr>
+<tr class="odd">
+<td>VAO</td>
+<td>Vertex input format, enabled attributes and references/bindings to
+buffers; element-buffer binding is VAO state</td>
+<td>A copy of the vertex data</td>
+</tr>
+<tr class="even">
+<td>Program</td>
+<td>Linked shader stages and uniform state</td>
+<td>Vertex geometry</td>
+</tr>
+<tr class="odd">
+<td>FBO</td>
+<td>Attachments and draw/read buffer routing</td>
+<td>The texture/image data itself in every case</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb4"><pre class="sourceCode cpp keep-together"><code class="sourceCode cpp"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: illustrative OpenGL setup; GL/GLFW/GLAD headers are unavailable.</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="co">// Conceptual setup: 3 floats position + 3 floats color per vertex.</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>glBindVertexArray<span class="op">(</span>vao<span class="op">);</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>glBindBuffer<span class="op">(</span>GL_ARRAY_BUFFER<span class="op">,</span> vbo<span class="op">);</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>glBufferData<span class="op">(</span>GL_ARRAY_BUFFER<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>vertices<span class="op">),</span> vertices<span class="op">,</span> GL_STATIC_DRAW<span class="op">);</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>glVertexAttribPointer<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> GL_FLOAT<span class="op">,</span> GL_FALSE<span class="op">,</span> <span class="dv">6</span> <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">float</span><span class="op">),</span> <span class="op">(</span><span class="dt">void</span><span class="op">*)</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a>glEnableVertexAttribArray<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>glVertexAttribPointer<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> GL_FLOAT<span class="op">,</span> GL_FALSE<span class="op">,</span> <span class="dv">6</span> <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">float</span><span class="op">),</span> <span class="op">(</span><span class="dt">void</span><span class="op">*)(</span><span class="dv">3</span> <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">float</span><span class="op">)));</span></span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a>glEnableVertexAttribArray<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span></code></pre></div>
+<p><code>glVertexAttribPointer(index, size, type, normalized, stride, offset)</code>
+tells GL how to decode an attribute from the bound array buffer. The VAO
+remembers the format and buffer association. An indexed draw uses the
+EBO indices to reuse vertex records [R3].</p>
+<h3 id="stage-order-and-what-actually-happens">5.2 Stage order and what
+actually happens</h3>
+<ol type="1">
+<li><strong>Vertex fetch:</strong> read attributes according to VAO
+state.</li>
+<li><strong>Vertex shader:</strong> run once per vertex invocation;
+compute <code>gl_Position</code> and varyings.</li>
+<li><strong>Optional tessellation/geometry stages:</strong> subdivide
+patches or process primitives when enabled.</li>
+<li><strong>Post-processing and primitive assembly:</strong> clipping,
+perspective divide, viewport transform and facing determination are part
+of the relevant fixed-function post-processing/assembly sequence.</li>
+<li><strong>Rasterization:</strong> convert primitives into fragments
+and interpolate shader outputs.</li>
+<li><strong>Fragment shader:</strong> compute fragment outputs such as
+color and optional depth.</li>
+<li><strong>Per-sample processing:</strong> scissor/stencil/depth tests,
+blending, write masks and framebuffer updates.</li>
+</ol>
+<p>The authoritative OpenGL 4.6 specification and Khronos pipeline
+overview describe the full sequence and optional stages [R1, R2].</p>
+<p><strong>Why clipping is before rasterization.</strong> A primitive
+partly outside the clip volume must be clipped to the visible volume;
+otherwise vertices behind the camera or beyond the near plane can create
+invalid perspective divides and enormous screen-space triangles. After
+clipping, perspective division produces NDC. The viewport transform then
+maps NDC x/y to framebuffer coordinates. Face winding is evaluated under
+the configured front-face convention; culling can reject a face before
+fragment work.</p>
+<h3 id="shader-interface">5.3 Shader interface</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode glsl"><code class="sourceCode glsl"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: no GLSL compiler or OpenGL context is installed.</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="co">// Vertex shader output is interpolated for the fragment stage.</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="dt">out</span> <span class="dt">vec3</span> vWorldNormal<span class="op">;</span></span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="dt">out</span> <span class="dt">vec2</span> vUV<span class="op">;</span></span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a></span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a><span class="co">// Fragment shader inputs use matching names/types.</span></span>
+<span id="cb5-7"><a aria-hidden="true" href="#cb5-7" tabindex="-1"></a><span class="dt">in</span> <span class="dt">vec3</span> vWorldNormal<span class="op">;</span></span>
+<span id="cb5-8"><a aria-hidden="true" href="#cb5-8" tabindex="-1"></a><span class="dt">in</span> <span class="dt">vec2</span> vUV<span class="op">;</span></span></code></pre></div>
+<p>Interpolation qualifiers matter: <code>smooth</code> (the default)
+uses perspective-correct interpolation; <code>noperspective</code> is
+linear in screen space; <code>flat</code> carries one provoking-vertex
+value across the primitive. Integer attributes must be handled with
+appropriate integer attribute formats and <code>flat</code> shader
+inputs where required.</p>
+<h3 id="depth-stencil-blending-and-msaa">5.4 Depth, stencil, blending
+and MSAA</h3>
+<ul>
+<li>Depth testing compares a fragment/sample depth to the depth
+attachment. A common setup clears depth to 1 and uses
+<code>GL_LESS</code>; the choice must match the projection/depth
+convention.</li>
+<li>Stencil is an integer-like per-sample mask/value used for region
+tests, outlines and more complex effects.</li>
+<li>Blending combines a new source output with the existing destination.
+Standard alpha blending uses source alpha and one-minus-source-alpha,
+but alpha is not automatically a physically correct transparency
+solution for every draw order.</li>
+<li>MSAA stores multiple coverage/depth samples per pixel to reduce
+geometric edge aliasing; shader shading may still occur at fewer than
+one invocation per sample unless sample shading is used.</li>
+</ul>
+<h3 id="debugging-draw-calls">5.5 Debugging draw calls</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Inspect first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nothing drawn</td>
+<td>Context current? Program linked? VAO bound? Attribute
+locations/stride correct? Draw count correct?</td>
+</tr>
+<tr class="even">
+<td>Triangle distorted</td>
+<td>Wrong stride/offset/type, interleaved layout mismatch, index type
+mismatch</td>
+</tr>
+<tr class="odd">
+<td>Object behind everything</td>
+<td>Depth clear value, depth func, depth write mask, projection
+convention</td>
+</tr>
+<tr class="even">
+<td>Back side disappears</td>
+<td>Winding order, <code>glFrontFace</code>, <code>glCullFace</code>,
+negative scale</td>
+</tr>
+<tr class="odd">
+<td>Shader output all black</td>
+<td>Program active, uniforms bound, texture unit/sampler correct,
+fragment output assigned</td>
+</tr>
+<tr class="even">
+<td>Flickering surfaces</td>
+<td>Z-fighting, duplicate geometry, depth precision, polygon offset
+where appropriate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-lens-vertex-data-and-draw-submission">API lens — vertex data
+and draw submission</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Mesh structures, uploads and calls such as <code>DrawMesh</code> /
+<code>DrawModel</code></td>
+<td>Define mesh/material data; inspect uploads when debugging</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>VAO/VBO/EBO formats, shader program, uniforms and draw call</td>
+<td>Ensure stride, offset, index type, VAO and program agree with the
+CPU layout</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Buffers, memory allocation, vertex-input descriptions, pipeline
+state and recorded draws</td>
+<td>Track resource lifetime, descriptor/pipeline compatibility, queue
+submission and synchronization</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is an indexed triangle
+whose positions and colours match the CPU arrays. Common failures:
+incorrect stride/offset, wrong VAO, wrong index type or drawing before
+uploads complete. Exercise: add a UV attribute and inspect it as colour.
+<strong>Why?</strong> The GPU does not infer a C++ struct layout;
+vertex-input state defines how bytes become shader attributes.</p>
+<p><strong>Module 2 acceptance:</strong> draw a colored triangle,
+indexed cube, wireframe view and depth-tested overlapping objects;
+capture the frame and explain each important draw state.</p>
+<p><strong>Five checks:</strong> What does a VAO remember? What does the
+EBO index? Which stage writes clip-space position? Why is a fragment
+different from a pixel? Which tests can prevent a framebuffer write?</p>
+<p><strong>Cheat table:</strong> <code>glBufferData</code>
+allocates/uploads; <code>glVertexAttribPointer</code> defines layout;
+<code>glEnableVertexAttribArray</code> activates it;
+<code>glUseProgram</code> binds the shader program;
+<code>glDrawArrays</code> uses sequential vertices;
+<code>glDrawElements</code> uses indices; <code>glViewport</code>
+defines the viewport mapping.</p>
+<p><strong>Stretch:</strong> inspect a captured draw in RenderDoc and
+annotate the bound pipeline/program, vertex buffers, index buffer,
+textures, uniforms and output attachments.</p>
+<h2 id="module-3-software-rasterizer">6. Module 3 — Software
+rasterizer</h2>
+<p><strong>Pipeline position:</strong> CPU implementation of
+clipping/triangle setup, rasterization, interpolation, depth and color
+output.</p>
+<p>The GPU rasterizer is hardware, but the core mathematics can be
+written on the CPU. This is the most direct way to understand triangle
+coverage, barycentric coordinates, depth and interpolation.</p>
+<h3 id="line-rasterization-bresenham">6.1 Line rasterization:
+Bresenham</h3>
+<p>A line is continuous geometry, but a framebuffer is a discrete grid.
+Bresenham chooses the next pixel using an integer error term rather than
+calculating a floating-point distance to the ideal line for every pixel.
+A symmetric all-octant form is:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="dt">int</span> dx <span class="op">=</span> abs<span class="op">(</span>x1 <span class="op">-</span> x0<span class="op">),</span> sx <span class="op">=</span> x0 <span class="op">&lt;</span> x1 <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="dt">int</span> dy <span class="op">=</span> <span class="op">-</span>abs<span class="op">(</span>y1 <span class="op">-</span> y0<span class="op">),</span> sy <span class="op">=</span> y0 <span class="op">&lt;</span> y1 <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="dt">int</span> error <span class="op">=</span> dx <span class="op">+</span> dy<span class="op">;</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span><span class="kw">true</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a>    plot<span class="op">(</span>x0<span class="op">,</span> y0<span class="op">);</span></span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>x0 <span class="op">==</span> x1 <span class="op">&amp;&amp;</span> y0 <span class="op">==</span> y1<span class="op">)</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a>    <span class="dt">int</span> twice <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> error<span class="op">;</span></span>
+<span id="cb6-8"><a aria-hidden="true" href="#cb6-8" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>twice <span class="op">&gt;=</span> dy<span class="op">)</span> <span class="op">{</span> error <span class="op">+=</span> dy<span class="op">;</span> x0 <span class="op">+=</span> sx<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb6-9"><a aria-hidden="true" href="#cb6-9" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>twice <span class="op">&lt;=</span> dx<span class="op">)</span> <span class="op">{</span> error <span class="op">+=</span> dx<span class="op">;</span> y0 <span class="op">+=</span> sy<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb6-10"><a aria-hidden="true" href="#cb6-10" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The error accumulator tracks which candidate pixel best approximates
+the ideal line. This avoids floating-point slope handling and works for
+horizontal, vertical, steep, shallow and reversed-direction lines. The
+provided rasterizer uses this routine to draw the triangle outline.</p>
+<h3 id="from-triangle-to-pixels">6.2 From triangle to pixels</h3>
+<figure>
+<img alt="Figure 4. Barycentric coordinate idea" src="diagrams/raster_math.svg" style="width:72.0%"/>
+<figcaption aria-hidden="true">Figure 4. Barycentric coordinate
+idea</figcaption>
+</figure>
+<p>For triangle vertices <code>A</code>, <code>B</code>, <code>C</code>,
+a point <code>P</code> inside the triangle can be written:</p>
+<figure class="equation">
+<img alt="P equals alpha A plus beta B plus gamma C, with weights summing to one and non-negative" src="equations/barycentric.svg"/>
+</figure>
+<p>The weights are barycentric coordinates. They can be computed using
+signed edge functions/areas. If any weight is negative (under a
+consistent orientation test), the sample lies outside. The sample point
+is normally pixel-centred at <code>(x+0.5, y+0.5)</code>.</p>
+<p><strong>Worked example.</strong> For the right triangle
+<code>A=(0,0)</code>, <code>B=(4,0)</code>, <code>C=(0,4)</code>, sample
+<code>P=(1,1)</code> has barycentric weights
+<code>(α,β,γ)=(0.5,0.25,0.25)</code>. They are all non-negative and sum
+to one, so P is inside. If a scalar attribute is <code>q(A)=0.2</code>,
+<code>q(B)=0.4</code>, <code>q(C)=0.6</code>, its affine screen-space
+value is <code>0.5(0.2)+0.25(0.4)+0.25(0.6)=0.35</code>. For
+perspective-correct UVs, use the reciprocal-w expression in the next
+subsection instead.</p>
+<h3 id="z-buffer">6.3 Z-buffer</h3>
+<p>For every pixel/sample, store the nearest depth found so far. When a
+new fragment arrives, compare its depth to the stored depth; if it is
+nearer, update both depth and color. Clear depth at frame start. The
+exact comparison and depth range depend on the chosen convention
+(standard depth versus reversed-Z). In standard OpenGL depth, the
+default NDC z range <code>[-1,+1]</code> is mapped to window depth
+<code>[0,1]</code>; with a conventional clear value 1 and
+<code>GL_LESS</code>, smaller depth wins. A reversed-Z setup
+deliberately changes projection, clear value and comparison together; do
+not change only the comparison function.</p>
+<p><strong>Shared-edge rule.</strong> Adjacent triangles must agree on
+which triangle owns a sample exactly on their common edge. A top-left
+(or equivalent API-defined) fill convention prevents cracks and double
+coverage. The teaching rasterizer does not implement clipping or a
+complete API-equivalent top-left setup; its limits are documented next
+to the code output.</p>
+<h3 id="perspective-correct-interpolation">6.4 Perspective-correct
+interpolation</h3>
+<p>Screen-space barycentric coordinates are not sufficient for
+perspective-correct UV interpolation. If <code>w_i</code> are the
+original clip-space w values, interpolate:</p>
+<div aria-label="Perspective-correct UV interpolation" class="equation-display" role="math">
+<p><span>uv(P) = </span> <span class="fraction"><span>Σ<sub>i</sub>
+λ<sub>i</sub> (uv<sub>i</sub> / w<sub>i</sub>)</span><span>Σ<sub>i</sub>
+λ<sub>i</sub> / w<sub>i</sub></span></span></p>
+</div>
+<p>Depth in NDC is linearly interpolated in screen space; generic smooth
+varyings use reciprocal-w correction. This is why a texture can look
+warped when UVs are interpolated naively after perspective
+projection.</p>
+<p><strong>Worked UV trace.</strong> Use screen barycentrics
+<code>(0.5,0.25,0.25)</code>, clip-space w values <code>(1,2,4)</code>
+and UV vertices <code>(0,0)</code>, <code>(1,0)</code>,
+<code>(0,1)</code>. The denominator is
+<code>0.5/1 + 0.25/2 + 0.25/4 = 0.6875</code>. The corrected UV is
+<code>(0.125/0.6875, 0.0625/0.6875) ≈ (0.1818, 0.0909)</code>. The naive
+affine UV would be <code>(0.25,0.25)</code>, which is different. This
+example is also reproduced by the independent Python check in the build
+project.</p>
+<h3 id="what-the-included-rasterizer-does">6.5 What the included
+rasterizer does</h3>
+<p><code>examples/software_rasterizer.cpp</code> draws a triangle into a
+CPU color buffer, draws an outline with Bresenham, computes barycentric
+coordinates at pixel centres, performs a depth test, corrects UV
+interpolation with reciprocal clip-w, and writes a binary PPM image. It
+deliberately starts from screen-space vertices: clipping, viewport
+transform, triangle setup and top-left edge rules are separate
+extensions to implement next.</p>
+<figure>
+<img alt="Figure 5. Output from the CPU software rasterizer" src="rasterizer.png" style="width:82.0%"/>
+<figcaption aria-hidden="true">Figure 5. Output from the CPU software
+rasterizer</figcaption>
+</figure>
+<p><strong>Current limitation:</strong> this is a one-triangle teaching
+rasterizer, not a drop-in OpenGL implementation. It maps already-defined
+screen-space vertices, uses an edge/barycentric test, interpolates UVs
+and writes a checker texture. Shared-edge consistency needs a top-left
+fill convention; robust clipping is needed before rasterizing arbitrary
+triangles; interpolation and depth must follow the selected clip-space
+convention. A full CPU model viewer additionally needs mesh import,
+homogeneous clipping, viewport mapping, culling, texture
+formats/filtering and a robust depth convention.</p>
+<h3 id="api-lens-rasterization-ownership">API lens — rasterization
+ownership</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Hardware rasterization hidden behind mesh draw calls</td>
+<td>Reason about coverage, depth and interpolation when diagnosing
+artefacts</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Fixed-function clipping/rasterization/interpolation after shader
+stages</td>
+<td>Supply clip-space positions and state; you normally do not write a
+CPU pixel loop</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Hardware rasterization through explicit pipeline state</td>
+<td>Configure rasterization, multisampling, depth/stencil and attachment
+formats</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a triangle with no
+holes, correct depth ordering and a checker texture that does not swim
+under perspective. Common failures: inconsistent edge rules, wrong
+winding, linear screen-space UV interpolation and depth-clear mismatch.
+Exercise: render UV, barycentric weights and depth as debug images.
+<strong>Why?</strong> Pixel coverage and attribute interpolation are
+separate problems; correct coverage alone does not guarantee
+perspective-correct texture coordinates.</p>
+<p><strong>Module 3 acceptance:</strong> render multiple triangles; add
+a top-left rule; clip a triangle against the near plane; display a depth
+visualization; then add perspective-correct normals and texture
+filtering.</p>
+<p><strong>Five checks:</strong> What does a barycentric weight
+represent? What condition means a point is inside? Why use pixel
+centres? Why do UVs need reciprocal-w correction? Why must the depth
+buffer be cleared?</p>
+<p><strong>Cheat table:</strong> bounding box limits work; barycentric
+weights test coverage; z-buffer resolves visibility; reciprocal-w
+corrects smooth varyings; top-left rule avoids cracks/double coverage on
+shared edges.</p>
+<p><strong>Stretch:</strong> load a simple OBJ mesh and rasterize it
+without OpenGL; output depth, UV and normal debug images.</p>
+<h2 id="module-4-shaders-and-glsl">7. Module 4 — Shaders and GLSL</h2>
+<p><strong>Pipeline position:</strong> programmable vertex and fragment
+stages, plus full-screen post-processing passes.</p>
+<p>GLSL is a programming language for GPU shader stages. A shader is
+compiled, stages are linked into a program, and that program is bound
+for drawing. The full GLSL 4.60 language specification is the reference
+for language rules [R4].</p>
+<h3 id="vertex-and-fragment-shader">7.1 Vertex and fragment shader</h3>
+<p>The included <code>shaders/basic.vert</code> receives position and
+color attributes, multiplies the point by <code>uMVP</code>, and passes
+color to the fragment shader. <code>shaders/basic.frag</code> writes
+that interpolated color to the framebuffer.</p>
+<p><strong>Minimal complete pair (GLSL 4.60):</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode glsl keep-together"><code class="sourceCode glsl"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: requires a current OpenGL 4.6 Core context and driver compiler.</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="co">// basic.vert</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="pp">#version 460 core</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span><span class="dt">location</span> <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="dt">in</span> <span class="dt">vec3</span> aPosition<span class="op">;</span></span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span><span class="dt">location</span> <span class="op">=</span> <span class="dv">1</span><span class="op">)</span> <span class="dt">in</span> <span class="dt">vec3</span> aColor<span class="op">;</span></span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a><span class="kw">uniform</span> <span class="dt">mat4</span> uMVP<span class="op">;</span></span>
+<span id="cb7-7"><a aria-hidden="true" href="#cb7-7" tabindex="-1"></a><span class="dt">out</span> <span class="dt">vec3</span> vColor<span class="op">;</span></span>
+<span id="cb7-8"><a aria-hidden="true" href="#cb7-8" tabindex="-1"></a><span class="dt">void</span> <span class="fu">main</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-9"><a aria-hidden="true" href="#cb7-9" tabindex="-1"></a>    <span class="bu">gl_Position</span> <span class="op">=</span> uMVP <span class="op">*</span> <span class="dt">vec4</span><span class="op">(</span>aPosition<span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb7-10"><a aria-hidden="true" href="#cb7-10" tabindex="-1"></a>    vColor <span class="op">=</span> aColor<span class="op">;</span></span>
+<span id="cb7-11"><a aria-hidden="true" href="#cb7-11" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode glsl keep-together"><code class="sourceCode glsl"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: matching fragment stage for basic.vert.</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="co">// basic.frag</span></span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a><span class="pp">#version 460 core</span></span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="dt">in</span> <span class="dt">vec3</span> vColor<span class="op">;</span></span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span><span class="dt">location</span> <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="dt">out</span> <span class="dt">vec4</span> outColor<span class="op">;</span></span>
+<span id="cb8-6"><a aria-hidden="true" href="#cb8-6" tabindex="-1"></a><span class="dt">void</span> <span class="fu">main</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-7"><a aria-hidden="true" href="#cb8-7" tabindex="-1"></a>    outColor <span class="op">=</span> <span class="dt">vec4</span><span class="op">(</span>vColor<span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb8-8"><a aria-hidden="true" href="#cb8-8" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The vertex shader writes clip-space position and a per-vertex colour.
+The rasterizer interpolates <code>vColor</code> for covered samples
+using the declared interpolation mode. The fragment shader receives that
+value and writes an RGBA output. If the attribute locations, types or
+shader interfaces do not match the VAO/program setup, the result may be
+constant, undefined for the intended design, or visibly wrong; inspect
+both compile and link logs.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>GLSL item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>in</code></td>
+<td>Input from previous stage / vertex attributes</td>
+</tr>
+<tr class="even">
+<td><code>out</code></td>
+<td>Output to next stage / framebuffer</td>
+</tr>
+<tr class="odd">
+<td><code>uniform</code></td>
+<td>Program parameter shared across shader invocations for a draw
+state</td>
+</tr>
+<tr class="even">
+<td><code>layout(location=...)</code></td>
+<td>Explicit attribute/output binding location</td>
+</tr>
+<tr class="odd">
+<td><code>sampler2D</code></td>
+<td>Opaque texture sampler referencing a texture unit</td>
+</tr>
+<tr class="even">
+<td><code>texture(sampler, uv)</code></td>
+<td>Sample a texture using sampler state</td>
+</tr>
+<tr class="odd">
+<td><code>discard</code></td>
+<td>Discard the current fragment</td>
+</tr>
+<tr class="even">
+<td><code>gl_Position</code></td>
+<td>Clip-space vertex position output</td>
+</tr>
+<tr class="odd">
+<td><code>gl_FragCoord</code></td>
+<td>Fragment window-space coordinate input</td>
+</tr>
+</tbody>
+</table>
+<h3 id="textures-and-sampling">7.2 Textures and sampling</h3>
+<p>A texture object stores image levels and format; a sampler controls
+filtering/wrap/compare behavior (depending on how it is configured).
+Texture coordinates are not pixel coordinates. UVs commonly use a
+normalized range, but address modes define what happens outside it.</p>
+<ul>
+<li>Nearest filtering selects a texel; linear filtering blends nearby
+texels.</li>
+<li>Mipmaps store progressively smaller levels to reduce aliasing at
+distance/oblique angles.</li>
+<li>Anisotropic filtering improves oblique texture sampling but costs
+additional work.</li>
+<li>Normal maps encode tangent-space normal directions; they are not
+ordinary color textures. Decode from <code>[0,1]</code> to
+<code>[-1,1]</code>, transform through a valid TBN basis, normalize,
+then light.</li>
+</ul>
+<h3 id="post-processing">7.3 Post-processing</h3>
+<p>Render the scene to a texture attached to an FBO, then draw a
+full-screen triangle/quad sampling that texture. Grayscale, blur, bloom,
+edge detection, vignette and tone mapping are examples. The included
+<code>grayscale.frag</code> gives a simple luminance conversion. The
+luminance coefficients assume linear RGB values and a Rec.709-style
+weighting; a full color-managed display path needs the correct transfer
+function. Bloom typically thresholds bright radiance, blurs the
+extracted image at one or more scales, and composites it with the scene.
+A separable blur applies a horizontal kernel then a vertical kernel; for
+a square <code>k × k</code> kernel this reduces work from roughly
+<code>k²</code> samples per output pixel to <code>2k</code>, when the
+kernel is separable.</p>
+<p><strong>Color-space rule:</strong> lighting, blending in a linear
+workflow, and physically meaningful averages should operate on
+linear-light values. Convert sRGB texture colour inputs to linear before
+lighting; encode the final display output once.
+Normal/roughness/metallic maps are data textures, not sRGB colour
+inputs.</p>
+<p><strong>Debugging shader failure:</strong> read the compile log, link
+log, bind the intended program, verify uniform locations and update
+timing, check texture-unit mapping, output a constant color first, then
+add calculations one at a time. Visualize normals as
+<code>N*0.5+0.5</code>; use wireframe and RenderDoc to isolate geometry
+vs shading.</p>
+<h3 id="api-lens-shader-lifecycle">API lens — shader lifecycle</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Shader loading, uniform setters and common material integration</td>
+<td>Match shader inputs to mesh data and inspect compile/link logs</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>GLSL compilation/linking, uniforms, texture units and framebuffer
+passes</td>
+<td>Manage interfaces, bindings, sampler state and pass ordering</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Shader modules (commonly SPIR-V), descriptor layouts, pipeline
+layouts and explicit pipeline creation</td>
+<td>Compile/validate shader binaries, keep layouts compatible and manage
+resource transitions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a textured object
+whose UVs and normal map can be visualized independently; grayscale/blur
+affects only the intended render target. Common failures: mismatched
+varyings, wrong sampler unit, sRGB treated as linear, or sampling the
+same attachment being written. Exercise: make a UV-gradient shader, then
+a separable blur. <strong>Why?</strong> A shader stage only sees
+declared inputs; resource state and colour encoding are part of the
+algorithm.</p>
+<p><strong>Module 4 acceptance:</strong> build a shader playground with
+hot reload, uniform controls, checker texture, normal map, grayscale and
+blur. Display compile/link logs in the UI.</p>
+<p><strong>Five checks:</strong> Difference between <code>in</code> and
+<code>uniform</code>? What does <code>gl_Position</code> contain? Why
+use mipmaps? Why decode a normal map? Why is <code>discard</code> not
+the same as writing alpha zero?</p>
+<p><strong>Cheat table:</strong> compile shader → inspect log → attach
+stages → link program → inspect link log → bind program → set uniforms →
+draw. Never assume compilation succeeded merely because a program object
+exists.</p>
+<p><strong>Stretch:</strong> implement separable Gaussian blur
+(horizontal then vertical) and compare it to a single large 2D
+kernel.</p>
+<h2 id="module-5-lighting">8. Module 5 — Lighting</h2>
+<p><strong>Pipeline position:</strong> mostly fragment shading; shadow
+maps add an earlier light-view depth pass.</p>
+<p>Lighting is a model of how surface orientation, material parameters,
+incoming light and view direction produce an outgoing color. Start with
+local models so the geometry is clear; move to energy-based BRDF/PBR
+models later.</p>
+<h3 id="lambert-diffuse">8.1 Lambert diffuse</h3>
+<p>For normalized normal <code>N</code> and light direction
+<code>L</code>:</p>
+<figure class="equation">
+<img alt="Lambert diffuse intensity equals diffuse coefficient times light intensity times max of normal dot light and zero" src="equations/lambert.svg"/>
+</figure>
+<p><code>N·L</code> is the cosine of the angle between the surface
+normal and incoming light direction. The max prevents negative
+contribution on the back side. This is a simple diffuse model; the
+physically based Lambert BRDF includes a <code>1/π</code> normalization
+factor.</p>
+<p><strong>Worked example.</strong> Let <code>N=(0,1,0)</code> and let
+the normalized light direction be <code>L=(0,√2/2,√2/2)</code>. Then
+<code>N·L=√2/2≈0.7071</code>; the diffuse term is 70.7% of the
+unoccluded face-on value before multiplying by material and light
+intensity. If the light moves behind the surface so
+<code>N·L&lt;0</code>, <code>max(N·L,0)</code> makes the direct diffuse
+contribution zero.</p>
+<h3 id="phong-and-blinnphong">8.2 Phong and Blinn–Phong</h3>
+<p>Phong reflection adds an ambient approximation, diffuse term and
+specular term based on reflected light direction <code>R</code> and view
+direction <code>V</code>. Blinn–Phong uses the halfway direction
+<code>H = normalize(L+V)</code> and <code>max(N·H,0)^shininess</code>.
+Increasing shininess narrows the highlight. These are convenient
+legacy/teaching models, not full physical material models.</p>
+<p><strong>Terminology:</strong> the <em>Phong reflection model</em> is
+a lighting equation; <em>Phong shading</em> describes interpolating
+normals and evaluating lighting per fragment. They are not the same
+term.</p>
+<h3 id="light-types">8.3 Light types</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Light</th>
+<th>Direction/attenuation idea</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Directional</td>
+<td>Same direction for all points; no distance attenuation in the simple
+model</td>
+<td>Sun / distant source</td>
+</tr>
+<tr class="even">
+<td>Point</td>
+<td>Direction from surface to light position; attenuation with
+distance</td>
+<td>Bulb</td>
+</tr>
+<tr class="odd">
+<td>Spot</td>
+<td>Point light with a cone/cutoff</td>
+<td>Torch / lamp</td>
+</tr>
+<tr class="even">
+<td>Area</td>
+<td>Finite emitter surface; samples/integration approximate soft
+shadows</td>
+<td>Window / panel</td>
+</tr>
+</tbody>
+</table>
+<p>A common simple point attenuation is
+<code>1/(kc + kl d + kq d²)</code>, but physical inverse-square
+attenuation is proportional to <code>1/d²</code> for point-source
+irradiance in free space.</p>
+<h3 id="shadow-mapping">8.4 Shadow mapping</h3>
+<ol type="1">
+<li>Render scene depth from the light’s point of view into a depth
+texture.</li>
+<li>Render the scene from the camera.</li>
+<li>Transform the surface point into light clip/texture
+coordinates.</li>
+<li>Compare its light-space depth against the stored depth.</li>
+<li>Apply a bias to reduce self-shadowing; filter several comparisons
+with PCF to soften aliasing.</li>
+</ol>
+<p>Shadow acne comes from self-comparison precision; peter-panning comes
+from too much bias. PCF filters comparisons, not the underlying
+geometry. Cascaded shadow maps split a camera frustum into depth ranges
+for large outdoor scenes. Screen-space ambient occlusion estimates local
+occlusion from depth/normal buffers; it is an approximation, not true
+global illumination.</p>
+<h3 id="api-lens-lighting-data-and-visibility">API lens — lighting data
+and visibility</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Basic material/light helpers can hide uniform setup and common
+shading code</td>
+<td>Understand the selected lighting model; inspect normals and
+parameters</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Executes the lighting shader and shadow passes you write</td>
+<td>Supply consistent spaces, light uniforms, shadow maps, bias and
+filtering</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Runs the same shading mathematics under explicit passes/pipelines
+and synchronization</td>
+<td>Allocate shadow resources, transition layouts, bind descriptors and
+synchronize reads</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is diffuse response
+changing with <code>max(N·L,0)</code> and a shadow edge softened by PCF.
+Common failures: unnormalized vectors, mismatched coordinate spaces,
+excessive bias and double colour conversion. Exercise: rotate the normal
+through 0°, 45° and 90° to the light with ambient terms disabled.
+<strong>Why?</strong> Lambert response measures projected incoming light
+onto a unit normal.</p>
+<p><strong>Module 5 acceptance:</strong> lit rotating model with
+directional + point + spot lights, normal visualization, a shadow map
+and PCF controls. Include a no-light/white-albedo debug view.</p>
+<p><strong>Five checks:</strong> What does <code>max(N·L,0)</code> do?
+Difference between Phong reflection and Phong shading? Why use
+light-space depth? What causes acne? Why is SSAO approximate?</p>
+<p><strong>Cheat table:</strong> normalize <code>N</code>,
+<code>L</code>, <code>V</code>; clamp diffuse cosine; keep colors linear
+while lighting; use normal matrix under non-uniform scale; check shadow
+coordinates/bias before blaming PCF.</p>
+<p><strong>Stretch:</strong> implement a simple PCF kernel and compare
+hard shadows, 3×3 PCF and 5×5 PCF with fixed capture conditions.</p>
+<h2 id="module-6-real-scenes-and-model-viewing">9. Module 6 — Real
+scenes and model viewing</h2>
+<p><strong>Pipeline position:</strong> asset ingestion and CPU scene
+preparation feed vertex input, multiple passes and final
+composition.</p>
+<p>A real scene is more than a mesh. It contains transforms, cameras,
+materials, textures, lights, hierarchy, animation and render state.</p>
+<h3 id="model-loading">9.1 Model loading</h3>
+<p>A loader such as Assimp converts multiple asset formats to a common
+scene representation. glTF 2.0 is especially useful for runtime asset
+interchange: it defines scenes/nodes, meshes, accessors/buffers,
+textures, cameras, animations and a metallic-roughness material model
+[R8].</p>
+<p><strong>glTF rules to notice:</strong> right-handed coordinates; +Y
+up; +Z forward; metres; radians; material
+<code>pbrMetallicRoughness</code>; node transforms compose through the
+hierarchy. An imported asset may still require application-specific
+conversion if your engine’s basis differs.</p>
+<h3 id="scene-graph">9.2 Scene graph</h3>
+<p>A node has a local transform and children. A child’s world transform
+depends on the parent:</p>
+<figure class="equation">
+<img alt="Child world matrix equals parent world matrix times child local matrix" src="equations/scene_graph.svg"/>
+</figure>
+<p>Use hierarchy for articulated models, camera rigs, lights attached to
+objects and object group transforms. A scene graph is a
+transform/organization structure; it is not the same thing as ECS or a
+render graph.</p>
+<h3 id="cameras-and-visibility">9.3 Cameras and visibility</h3>
+<ul>
+<li>FPS camera: yaw/pitch orientation, position and movement in camera
+basis.</li>
+<li>Orbit camera: target, radius, azimuth/elevation; useful for model
+viewers.</li>
+<li>Frustum culling: reject bounding volumes fully outside clip
+planes.</li>
+<li>Instancing: submit repeated geometry with per-instance
+transforms/attributes.</li>
+<li>Skybox: draw an environment background, usually with translation
+removed from the view transform.</li>
+<li>FBO: render to texture for post effects, mirrors, minimaps, shadow
+maps or UI composition.</li>
+<li>MSAA: use multisample attachments and resolve to a single-sample
+target before sampling normally.</li>
+</ul>
+<h3 id="api-lens-scene-and-asset-ownership">API lens — scene and asset
+ownership</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td><code>Model</code>, <code>Mesh</code>, <code>Material</code>, camera
+and render-texture helpers</td>
+<td>Choose asset conventions, update transforms and decide when to
+unload resources</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Mesh buffers, textures, samplers, FBOs and draw submission</td>
+<td>Build scene graph, import mapping, culling, instancing and
+ownership</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Explicit images/buffers, descriptors, pipeline and command-buffer
+resources</td>
+<td>Scene organization plus GPU memory/lifetime and synchronization
+policy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a loaded model with
+a controllable camera, visible hierarchy transforms and
+render-to-texture preview. Common failures: applying a parent transform
+twice, ignoring node transforms, forgetting units, or destroying an
+in-flight resource. Exercise: render each node’s local axes and bounding
+box. <strong>Why?</strong> A scene graph composes parent and local
+transforms; it does not flatten every object into unrelated world
+constants.</p>
+<p><strong>Module 6 acceptance:</strong> load one glTF model; show orbit
+camera, wireframe, bounding box, normal visualization, directional
+light, environment background, frustum-culling toggle and an instanced
+object row.</p>
+<p><strong>Five checks:</strong> Why does node hierarchy multiply parent
+and local transforms? What does a frustum culler test? What does
+instancing reduce? What does an FBO attach? Why is glTF’s coordinate
+convention important?</p>
+<p><strong>Cheat table:</strong> asset load → validate buffers/accessors
+→ build GPU mesh → build material/texture bindings → traverse nodes →
+update transforms → cull → submit draw calls.</p>
+<p><strong>Stretch:</strong> create a small asset viewer with a material
+inspector and screenshot capture; record the model’s coordinate
+conversion instead of hiding it in unexplained constants.</p>
+<h2 id="module-7-ray-tracing-and-path-tracing">10. Module 7 — Ray
+tracing and path tracing</h2>
+<p><strong>Pipeline position:</strong> an alternative visibility/shading
+path; rays intersect scene geometry and write radiance to an image,
+bypassing triangle rasterization for primary visibility.</p>
+<p>Rasterization asks which primitives cover samples; ray tracing asks
+which scene surfaces a ray intersects. It is a different visibility
+strategy, but it uses the same vectors, camera transforms, geometry and
+materials.</p>
+<figure>
+<img alt="Figure 6. Ray/path tracing loop" src="diagrams/ray_trace.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 6. Ray/path tracing
+loop</figcaption>
+</figure>
+<h3 id="camera-ray">10.1 Camera ray</h3>
+<p>For each pixel, construct a ray:</p>
+<figure class="equation">
+<img alt="Ray r of t equals origin plus t times direction, for t non-negative" src="equations/ray.svg"/>
+</figure>
+<p><code>o</code> is the ray origin; <code>d</code> is its direction.
+Test scene primitives and keep the nearest valid positive <code>t</code>
+inside the interval. Shoot multiple jittered rays per pixel and average
+them for anti-aliasing.</p>
+<h3 id="raysphere-intersection">10.2 Ray–sphere intersection</h3>
+<p>For sphere center <code>C</code>, radius <code>r</code>, ray origin
+<code>O</code>, direction <code>D</code>:</p>
+<figure class="equation">
+<img alt="Ray and sphere intersection equation: norm of O plus t D minus C squared equals radius squared" src="equations/sphere.svg"/>
+</figure>
+<p>Expanding gives <code>a t² + 2h t + c = 0</code>, where
+<code>a=D·D</code>, <code>h=(O-C)·D</code>, and
+<code>c=|O-C|²-r²</code>. A non-negative discriminant means a real
+intersection. Try the smaller root first; reject roots outside the
+allowed <code>[t_min,t_max]</code> interval.</p>
+<h3 id="materials-and-paths">10.3 Materials and paths</h3>
+<ul>
+<li>Diffuse: scatter into a hemisphere around the surface normal.</li>
+<li>Metal: reflect the incoming direction, optionally perturb it by
+roughness.</li>
+<li>Dielectric glass: choose reflection or refraction using Fresnel
+probability; total internal reflection forces reflection.</li>
+<li>Environment: if a ray misses all geometry, return
+background/environment radiance.</li>
+<li>Path throughput: multiply the sampled material response along
+bounces; for the included cosine-weighted Lambertian sampling, the BRDF
+× cosine / PDF factor reduces to the albedo. Stop at a maximum depth or
+use Russian roulette to terminate low-contribution paths.</li>
+</ul>
+<p>The rendering equation is an integral over incoming directions. A
+path tracer estimates it with Monte Carlo samples; more samples reduce
+variance but cost more time. Importance sampling makes samples more
+likely in directions that contribute strongly, but the estimator must
+divide by the sampling probability density (PDF). Russian roulette
+terminates low-throughput paths; to keep the estimator unbiased,
+surviving paths must be divided by the survival probability. Importance
+sampling and a BVH are major next steps. Peter Shirley’s freely
+available series walks through a brute-force path tracer, then BVHs and
+further features [R10, R11].</p>
+<h3 id="bvh-and-parallel-rendering">10.4 BVH and parallel rendering</h3>
+<p>A Bounding Volume Hierarchy is a tree of axis-aligned bounding boxes
+(AABBs). First test the ray against a node box; only descend to child
+boxes/objects if it intersects. The included
+<code>examples/bvh_demo.cpp</code> constructs a median-split tree over
+96 deterministic AABBs, traces 400 deterministic rays, and asserts that
+the nearest hit matches brute force. It reports node and leaf-box test
+counts. This isolates the acceleration structure from the path tracer’s
+four-sphere scene, where a hierarchy would not be meaningful. A median
+split is easier to implement; a surface-area heuristic (SAH) spends more
+build work to seek lower expected traversal cost. Neither is universally
+best: static scenes can justify a slower higher-quality build, while
+frequently moving geometry may need cheaper rebuilds or refitting.</p>
+<p>Pixels/samples can often be parallelized because each output pixel is
+independent once scene data is immutable. The included CPU tracer uses a
+small atomic tile counter: a worker claims the next 8-row tile, renders
+every pixel in that tile, and writes only to those pixel slots. Every
+pixel derives its own <code>std::mt19937</code> seed from a stable pixel
+ID, so scheduling order does not change the random sequence for that
+pixel. The atomic protects tile allocation; it does not protect image
+writes, which are safe because tiles do not overlap. Join all workers
+before writing the image to disk.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="co">// C++20 scheduling excerpt from examples/raytracer.cpp</span></span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="bu">std::</span>atomic<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> nextTile<span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb9-3"><a aria-hidden="true" href="#cb9-3" tabindex="-1"></a>workers<span class="op">.</span>emplace_back<span class="op">([&amp;]</span> <span class="op">{</span></span>
+<span id="cb9-4"><a aria-hidden="true" href="#cb9-4" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
+<span id="cb9-5"><a aria-hidden="true" href="#cb9-5" tabindex="-1"></a>        <span class="at">const</span> <span class="dt">int</span> y0 <span class="op">=</span> nextTile<span class="op">.</span>fetch_add<span class="op">(</span>tileHeight<span class="op">,</span> <span class="bu">std::</span>memory_order_relaxed<span class="op">);</span></span>
+<span id="cb9-6"><a aria-hidden="true" href="#cb9-6" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>y0 <span class="op">&gt;=</span> height<span class="op">)</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb9-7"><a aria-hidden="true" href="#cb9-7" tabindex="-1"></a>        <span class="at">const</span> <span class="dt">int</span> y1 <span class="op">=</span> <span class="bu">std::</span>min<span class="op">(</span>y0 <span class="op">+</span> tileHeight<span class="op">,</span> height<span class="op">);</span></span>
+<span id="cb9-8"><a aria-hidden="true" href="#cb9-8" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> y <span class="op">=</span> y0<span class="op">;</span> y <span class="op">&lt;</span> y1<span class="op">;</span> <span class="op">++</span>y<span class="op">)</span></span>
+<span id="cb9-9"><a aria-hidden="true" href="#cb9-9" tabindex="-1"></a>            render_disjoint_row<span class="op">(</span>y<span class="op">);</span> <span class="co">// pixel RNG seeded from stable pixel ID</span></span>
+<span id="cb9-10"><a aria-hidden="true" href="#cb9-10" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-11"><a aria-hidden="true" href="#cb9-11" tabindex="-1"></a><span class="op">});</span></span>
+<span id="cb9-12"><a aria-hidden="true" href="#cb9-12" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="kw">auto</span><span class="op">&amp;</span> worker <span class="op">:</span> workers<span class="op">)</span> worker<span class="op">.</span>join<span class="op">();</span></span></code></pre></div>
+<p>This is a scheduling excerpt; the complete, compiled rendering and
+per-pixel RNG implementation is in
+<code>examples/raytracer.cpp</code>.</p>
+<p>Use a work-stealing queue only after a simple tile split is correct;
+measure load imbalance before adding scheduling complexity. The included
+program reports worker count and elapsed time, but one run is not
+evidence of a speedup: compare repeated runs, serial and parallel
+versions, warm-up, CPU affinity, resolution and sample count before
+making a performance claim.</p>
+<p><strong>GPU-port bridge (connect this to the CUDA track):</strong>
+first flatten scene geometry/materials into device-friendly arrays; then
+port one ray–sphere or ray–AABB test; dispatch one thread per ray/pixel;
+validate against the CPU result; finally add a BVH traversal stack and
+measure divergence, memory coalescing and stack pressure. A CPU BVH and
+a GPU traversal layout may differ because SIMD/SIMT execution and memory
+traffic change the cost model. Do not start by translating every CPU
+class into a GPU class.</p>
+<figure>
+<img alt="Figure 7. Output from the included CPU path tracer" src="raytracer.png" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 7. Output from the included CPU
+path tracer</figcaption>
+</figure>
+<h3 id="api-lens-ray-generation-and-traversal">API lens — ray generation
+and traversal</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Basic drawing API does not provide a general path-tracing
+integrator</td>
+<td>Build CPU ray logic or use a dedicated ray-tracing backend</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Rasterization pipeline; compute shaders can execute custom ray
+tests</td>
+<td>Implement ray generation/traversal/shading in CPU or compute code
+and manage buffers/dispatch</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Compute/graphics queues and optional ray-tracing extensions when
+supported</td>
+<td>Choose supported features, build acceleration structures when used,
+synchronize build/trace/readback</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a repeatable
+fixed-seed image with diffuse, metal and dielectric objects
+distinguishable. Common failures: selecting a negative root, not
+offsetting the next ray origin, invalid refraction at total internal
+reflection and incorrect Russian-roulette compensation. Exercise:
+compare primitive-test counts before/after a BVH. <strong>Why?</strong>
+A BVH rejects whole bounds while preserving the closest-hit result.</p>
+<p><strong>Module 7 acceptance:</strong> render diffuse, metal and
+dielectric spheres; add anti-aliasing; verify deterministic tiled
+multithread output; run the BVH/brute-force correctness demo; then
+integrate the hierarchy into the path tracer and compare intersection
+counts.</p>
+<p><strong>Five checks:</strong> Why use nearest positive
+<code>t</code>? What is total internal reflection? Why average samples?
+What does a BVH bound? Why does path throughput multiply across
+bounces?</p>
+<p><strong>Cheat table:</strong> ray=<code>origin+ t*direction</code>;
+nearest root wins; orient normal against ray; diffuse=hemisphere;
+metal=reflect; dielectric=Fresnel reflect/refract; BVH=hierarchical
+rejection; average samples then apply display transfer/tone mapping.</p>
+<p><strong>Stretch:</strong> create a Cornell-box-like scene with an
+area-light approximation, BVH and 64+ samples/pixel; produce a
+reproducible benchmark table.</p>
+<h2 id="module-8-pbr-and-advanced-rendering">11. Module 8 — PBR and
+advanced rendering</h2>
+<p><strong>Pipeline position:</strong> fragment/material evaluation and
+environment-lighting passes, followed by HDR post-processing.</p>
+<p>Physically Based Rendering aims for consistent material behavior
+under different lighting. It does not mean every surface simulation is
+physically exact; it means the shading model uses parameters and energy
+behavior grounded in physical approximations.</p>
+<h3 id="metallicroughness-workflow">11.1 Metallic–roughness
+workflow</h3>
+<p>Common material inputs: base color, metallic factor, roughness
+factor, normal, occlusion and emissive. glTF 2.0 uses a
+metallic-roughness model for its standard PBR material representation
+[R8].</p>
+<figure>
+<img alt="Figure 8. PBR shading inputs and outputs" src="diagrams/pbr.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 8. PBR shading inputs and
+outputs</figcaption>
+</figure>
+<h3 id="cooktorrance-microfacet-brdf">11.2 Cook–Torrance microfacet
+BRDF</h3>
+<p>A common microfacet specular term is:</p>
+<figure class="equation">
+<img alt="Cook Torrance specular BRDF microfacet equation with distribution, Fresnel and geometry terms" src="equations/cook_torrance.svg"/>
+</figure>
+<ul>
+<li><code>D</code>: normal distribution function
+(e.g. GGX/Trowbridge–Reitz) describing microfacet orientation.</li>
+<li><code>F</code>: Fresnel term (often Schlick approximation)
+describing reflectance by angle.</li>
+<li><code>G</code>: geometry/masking-shadowing term describing
+microfacet visibility.</li>
+<li><code>h</code>: halfway vector between light and view
+directions.</li>
+</ul>
+<p>The common specular term is
+<code>f_spec = D·F·G / (4 (N·L)(N·V))</code>, with positive dot products
+required. For GGX, with <code>α = roughness²</code>, one common
+normal-distribution form is <code>D = α² / {π[(N·H)²(α²−1)+1]²}</code>.
+Schlick Fresnel is <code>F = F0 + (1−F0)(1−V·H)^5</code>. Exact
+geometry/visibility approximations vary; keep the chosen convention
+consistent and compare against a known reference.</p>
+<p>In the metallic-roughness workflow, dielectric <code>F0</code> is
+commonly around 0.04 in linear reflectance; metal base colour becomes
+the coloured <code>F0</code> and its diffuse lobe is suppressed. A
+common energy split is <code>kS=F</code> and
+<code>kD=(1−kS)(1−metallic)</code>. Roughness controls the microfacet
+distribution width, not simply “blur the final image”. The glTF
+specification defines the material factors and texture channels used by
+its metallic-roughness representation [R8].</p>
+<h3 id="ibl-hdr-and-tone-mapping">11.3 IBL, HDR and tone mapping</h3>
+<p>Image-Based Lighting samples an environment map for indirect
+illumination and prefiltered specular reflections. A common split-sum
+approximation stores diffuse irradiance and a roughness-dependent
+specular prefilter; a BRDF lookup texture accounts for view/roughness
+terms. HDR buffers store values above display white. Exposure scales
+scene radiance, and tone mapping compresses it to display range; then
+the correct display transfer function/sRGB conversion is applied. Do not
+gamma-correct every intermediate calculation—do lighting in linear
+space.</p>
+<h3 id="deferred-shading-ssao-and-msaa">11.4 Deferred shading, SSAO and
+MSAA</h3>
+<p>Deferred shading writes surface properties (position/depth, normal,
+albedo/material data) to a G-buffer in a geometry pass, then computes
+lighting in a later pass. It can reduce repeated light evaluation over
+hidden geometry in many-light scenes, but uses memory bandwidth and
+complicates transparency/MSAA. SSAO estimates local occlusion from
+screen-space data. Bloom usually extracts bright areas, blurs them and
+composites back; it is not a light-transport model.</p>
+<h3 id="api-lens-material-model-and-render-passes">API lens — material
+model and render passes</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Basic materials and shader loading; not a complete glTF/IBL PBR
+renderer by default</td>
+<td>Implement/select a BRDF, environment lighting and tone mapping</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Shader stages, textures, FBOs and pass execution</td>
+<td>Implement microfacet BRDF, prefiltered environment maps, HDR targets
+and pass order</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Explicit images, formats, pipelines, descriptors and barriers</td>
+<td>Manage HDR/IBL resources, attachment layouts, pass dependencies and
+formats</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a metallic/roughness
+grid whose highlight width changes with roughness and whose metals show
+coloured reflections. Common failures: lighting in sRGB, missing
+<code>1/π</code> in Lambertian diffuse BRDF, energy double-counting and
+wrong roughness remapping. Exercise: hold light/camera fixed and sweep
+roughness from 0.05 to 1.0. <strong>Why?</strong> The microfacet
+distribution changes the statistical orientation of surface facets and
+therefore the specular lobe.</p>
+<p><strong>Module 8 acceptance:</strong> render a grid of
+metallic/roughness spheres under direct lighting and an environment map;
+show HDR exposure/tone-mapping controls; compare forward and deferred
+lighting for a simple scene.</p>
+<p><strong>Five checks:</strong> What do D, F and G represent? Why does
+roughness change highlight width? What is IBL? Why tone map HDR? Why
+should lighting calculations be linear?</p>
+<p><strong>Cheat table:</strong> base color=reflectance input;
+metallic=dielectric/metal mix; roughness=microsurface distribution;
+IBL=environment illumination; HDR=scene intensity range; tone
+mapping=display mapping; sRGB=display transfer.</p>
+<p><strong>Stretch:</strong> implement GGX distribution, Schlick Fresnel
+and Smith geometry; compare your result with the glTF metallic-roughness
+reference asset.</p>
+<h2 id="module-9-modern-apis-vulkan-and-wgpu">12. Module 9 — Modern
+APIs: Vulkan and wgpu</h2>
+<p><strong>Pipeline position:</strong> API-level resource creation,
+pipeline state, command recording, submission and synchronization around
+the GPU stages.</p>
+<p>OpenGL is stateful: the application configures context/global/object
+state and submits draws. Vulkan exposes more explicit control over
+device objects, memory, command recording, queues and synchronization.
+That explicitness can improve predictability and control, but adds
+substantial responsibility. Do not jump to Vulkan before you can explain
+resource lifetime, render passes/dynamic rendering, barriers and frame
+overlap.</p>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>raylib</th>
+<th>Raw OpenGL</th>
+<th>Vulkan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Window/input</td>
+<td>Included</td>
+<td>Usually GLFW/SDL</td>
+<td>Usually GLFW/SDL surface integration</td>
+</tr>
+<tr class="even">
+<td>Buffer creation</td>
+<td>High-level mesh/model API</td>
+<td>GL object/state APIs</td>
+<td>Explicit buffer/memory objects</td>
+</tr>
+<tr class="odd">
+<td>Shaders</td>
+<td>Shader loading API; hides much setup</td>
+<td>GLSL program compile/link</td>
+<td>SPIR-V modules/pipeline state typically</td>
+</tr>
+<tr class="even">
+<td>Draw submission</td>
+<td>High-level drawing calls</td>
+<td>GL draw calls</td>
+<td>Record command buffers, submit queues</td>
+</tr>
+<tr class="odd">
+<td>Synchronization</td>
+<td>Mostly hidden</td>
+<td>Driver/context semantics; explicit sync objects when needed</td>
+<td>Explicit semaphores, fences and barriers</td>
+</tr>
+<tr class="even">
+<td>Memory control</td>
+<td>Mostly hidden</td>
+<td>Buffer/storage APIs and usage hints</td>
+<td>Explicit allocation/binding/lifetime</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img alt="Figure 9. Vulkan host-to-device submission and synchronization roles" src="diagrams/vulkan_submission.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 9. Vulkan host-to-device
+submission and synchronization roles</figcaption>
+</figure>
+<p><strong>How to read the figure:</strong> command buffers record work;
+a queue submission schedules it; semaphores express device/queue
+dependencies; a fence lets the host observe completion; a pipeline
+barrier makes an execution/memory dependency inside a queue explicit.
+These objects solve different synchronization problems; they are not
+interchangeable.</p>
+<p><strong>Vulkan concepts:</strong> instance → physical device →
+logical device/queues → surface/swapchain → images/views → render
+target/pipeline → descriptor sets → command buffers → queue submission →
+synchronization/presentation. The Vulkan 1.4 specification defines
+command buffers as recorded command sequences submitted to queues;
+barriers/synchronization specify resource dependencies. The registry
+text checked for this edition was version 1.4.372, published on 18
+December 2026 [R9].</p>
+<p><strong>Important coordinate difference:</strong> default OpenGL
+clip-depth/NDC convention is <code>z ∈ [-1,+1]</code>; Vulkan’s default
+depth clip volume maps to <code>z ∈ [0,+1]</code>. Vulkan viewport
+origin/height can also change framebuffer orientation. Do not paste an
+OpenGL projection matrix into Vulkan without accounting for the chosen
+depth and viewport convention [R1, R12].</p>
+<p><strong>wgpu route:</strong> wgpu provides a safer cross-platform
+Rust API with explicit resource/pipeline/pass concepts, but it is not
+“OpenGL with Rust syntax”. Learn <code>Instance</code>,
+<code>Adapter</code>, <code>Device</code>, <code>Queue</code>,
+buffers/textures, bind groups, render pipelines, command encoders,
+surface configuration and shader interface layout. WGSL is the common
+portable shader route. This edition uses the wgpu 31.0.1 API
+documentation as a reference point; crate APIs evolve, so pin a crate
+version in <code>Cargo.toml</code> when you start the project [R20]. The
+Rust track can connect here after ownership and async basics are
+comfortable.</p>
+<h3 id="compute-shaders-and-gpu-work">12.1 Compute shaders and GPU
+work</h3>
+<p>A compute shader is dispatched as workgroups, not as triangle
+primitives. Each invocation can identify itself with
+<code>gl_GlobalInvocationID</code>; applications must ensure writes are
+in bounds and synchronize before another GPU stage consumes the
+results.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode glsl"><code class="sourceCode glsl"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: no GLSL compiler or OpenGL context is installed.</span></span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a><span class="pp">#version 460 core</span></span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span>local_size_x <span class="op">=</span> <span class="dv">256</span><span class="op">)</span> <span class="dt">in</span><span class="op">;</span></span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a><span class="kw">layout</span><span class="op">(</span><span class="dt">std430</span><span class="op">,</span> <span class="dt">binding</span> <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="kw">buffer</span> Values <span class="op">{</span> <span class="dt">float</span> values<span class="op">[];</span> <span class="op">};</span></span>
+<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a><span class="kw">uniform</span> <span class="dt">uint</span> elementCount<span class="op">;</span></span>
+<span id="cb10-6"><a aria-hidden="true" href="#cb10-6" tabindex="-1"></a><span class="dt">void</span> <span class="fu">main</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-7"><a aria-hidden="true" href="#cb10-7" tabindex="-1"></a>    <span class="dt">uint</span> i <span class="op">=</span> <span class="bu">gl_GlobalInvocationID</span><span class="op">.</span><span class="fu">x</span><span class="op">;</span></span>
+<span id="cb10-8"><a aria-hidden="true" href="#cb10-8" tabindex="-1"></a>    <span class="kw">if</span> <span class="op">(</span>i <span class="op">&gt;=</span> elementCount<span class="op">)</span> <span class="kw">return</span><span class="op">;</span></span>
+<span id="cb10-9"><a aria-hidden="true" href="#cb10-9" tabindex="-1"></a>    values<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> values<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> <span class="fl">2.0</span><span class="op">;</span></span>
+<span id="cb10-10"><a aria-hidden="true" href="#cb10-10" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="co">// NOT EXECUTED here: requires an OpenGL 4.3+ compute-capable context.</span></span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a><span class="co">// After binding the compute program and storage buffer:</span></span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a>glDispatchCompute<span class="op">((</span>elementCount <span class="op">+</span> <span class="dv">255</span><span class="bu">u</span><span class="op">)</span> <span class="op">/</span> <span class="dv">256</span><span class="bu">u</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb11-4"><a aria-hidden="true" href="#cb11-4" tabindex="-1"></a>glMemoryBarrier<span class="op">(</span>GL_SHADER_STORAGE_BARRIER_BIT <span class="op">|</span></span>
+<span id="cb11-5"><a aria-hidden="true" href="#cb11-5" tabindex="-1"></a>                GL_VERTEX_ATTRIB_ARRAY_BARRIER_BIT<span class="op">);</span></span></code></pre></div>
+<p><code>local_size_x</code> defines the number of local invocations in
+a workgroup dimension; the dispatch count is in workgroups, not total
+invocations. For <code>N=1000</code> values and
+<code>local_size_x=256</code>, dispatch <code>ceil(1000/256)=4</code>
+workgroups, producing 1024 invocations; the
+<code>i &gt;= elementCount</code> guard safely rejects the final 24. The
+barrier bits must describe the later access path. Do not assume that
+dispatch completion makes every later access coherent without the
+required memory dependency. Vulkan expresses these dependencies through
+pipeline/access scopes and barriers rather than this OpenGL call.</p>
+<h3 id="api-lens-explicitness-gradient">API lens — explicitness
+gradient</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Hides most context, command-recording and synchronization
+details</td>
+<td>Focus on frame structure and shader/resource concepts first</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>Driver manages much scheduling/state validation; app controls
+object/state binding</td>
+<td>Track resource usage, context ownership, explicit sync where needed
+and captures</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Exposes device selection, command buffers, queues,
+semaphores/fences, barriers and memory lifetime</td>
+<td>Design synchronization and resource lifetime deliberately;
+validation layers do not prove correctness</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is a triangle with
+validation clean and no resource hazard; compute dispatch is four
+workgroups for 1,000 elements at 256 invocations each. Common failures:
+confusing fence/semaphore, dispatching elements instead of workgroups,
+or specifying the wrong consumer access in a barrier. Exercise: write a
+dependency table for upload → compute → vertex read.
+<strong>Why?</strong> Vulkan makes ordering and visibility explicit
+because independent GPU queues/stages do not inherit all implicit
+assumptions of immediate-mode drawing.</p>
+<p><strong>Module 9 acceptance:</strong> explain one frame’s resource
+and synchronization dependencies; build a triangle using Vulkan Tutorial
+or Learn Wgpu; validate with Vulkan validation layers; do not proceed
+until the frame loop is stable.</p>
+<p><strong>Five checks:</strong> Why is Vulkan explicit? What does a
+command buffer hold? Difference between semaphore and fence? Why must
+resource hazards be synchronized? What is the OpenGL/Vulkan NDC depth
+difference?</p>
+<p><strong>Cheat table:</strong> command buffer=recorded work;
+queue=execution submission endpoint; fence=host-visible completion;
+semaphore=GPU submission dependency; barrier=resource memory/execution
+dependency; descriptor set=shader resource bindings.</p>
+<p><strong>Stretch:</strong> render the same rotating triangle in raw
+OpenGL and Vulkan/wgpu; document every object and synchronization
+responsibility that the higher-level API removes or retains.</p>
+<h3 id="same-concept-across-the-three-api-levels">12.2 Same concept
+across the three API levels</h3>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>raylib</th>
+<th>Raw OpenGL</th>
+<th>Vulkan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vectors / matrices</td>
+<td><code>Vector3</code>, <code>Matrix</code>, <code>Quaternion</code>
+helpers</td>
+<td>Your math library/GLM; upload uniforms</td>
+<td>Same math, plus deliberate clip/depth convention</td>
+</tr>
+<tr class="even">
+<td>Mesh storage</td>
+<td><code>Mesh</code>, mesh upload helpers</td>
+<td>VAO + VBO + EBO</td>
+<td><code>VkBuffer</code> + memory allocation + vertex input state</td>
+</tr>
+<tr class="odd">
+<td>Shader</td>
+<td><code>LoadShader</code>, <code>SetShaderValue</code></td>
+<td>Compile/link GLSL program</td>
+<td>Shader modules (commonly SPIR-V) + pipeline layout/state</td>
+</tr>
+<tr class="even">
+<td>Texture/material</td>
+<td><code>Texture2D</code>, <code>Material</code>, maps</td>
+<td>Texture objects, units/samplers, material uniforms</td>
+<td><code>VkImage</code>, image view, sampler, descriptor binding</td>
+</tr>
+<tr class="odd">
+<td>Draw</td>
+<td><code>DrawModel</code>, <code>DrawMesh</code></td>
+<td><code>glDrawArrays</code> / <code>glDrawElements</code></td>
+<td><code>vkCmdDraw</code> / <code>vkCmdDrawIndexed</code> recorded in a
+command buffer</td>
+</tr>
+<tr class="even">
+<td>Off-screen render</td>
+<td><code>RenderTexture2D</code>, <code>BeginTextureMode</code></td>
+<td>FBO + texture/renderbuffer attachments</td>
+<td>Image attachments in a render pass/dynamic-rendering scope</td>
+</tr>
+<tr class="odd">
+<td>Depth/blend state</td>
+<td>High-level state helpers</td>
+<td>Context state such as depth func and blend func</td>
+<td>Explicit graphics pipeline/dynamic state</td>
+</tr>
+<tr class="even">
+<td>Scene organization</td>
+<td><code>Model</code> and <code>Transform</code>; higher scene logic is
+app-owned</td>
+<td>App-owned scene graph/ECS</td>
+<td>App-owned scene graph/ECS</td>
+</tr>
+<tr class="odd">
+<td>GPU synchronization</td>
+<td>Mostly hidden by the library</td>
+<td>Driver/context semantics plus GL sync objects when required</td>
+<td>Explicit semaphores, fences and barriers</td>
+</tr>
+<tr class="even">
+<td>Debugging</td>
+<td>Logs, helper inspection and frame capture</td>
+<td>GL debug output + RenderDoc</td>
+<td>Validation layers + RenderDoc</td>
+</tr>
+</tbody>
+</table>
+<p>raylib reduces setup and keeps the learning loop short. Raw OpenGL
+exposes more of the rendering state and resource binding. Vulkan exposes
+lower-level ownership/submission/synchronization responsibilities. The
+API abstraction changes; the underlying vector, transform, shading and
+visibility mathematics does not. Raylib’s public cheatsheet documents
+its mesh/model/shader abstractions [R13].</p>
+<h2 id="module-10-engine-thinking">13. Module 10 — Engine thinking</h2>
+<p><strong>Pipeline position:</strong> CPU-side orchestration of the
+frame, resource lifetime and dependencies between render passes.</p>
+<p>A renderer becomes an engine when it manages many systems and their
+lifetimes, not merely because it has a window and a cube.</p>
+<h3 id="frame-loop-responsibilities">13.1 Frame loop
+responsibilities</h3>
+<pre class="text"><code>poll input/events
+  -&gt; update time and simulation
+  -&gt; update transforms/animation
+  -&gt; build visible set / cull
+  -&gt; prepare render graph passes
+  -&gt; submit geometry and lighting
+  -&gt; post-process / UI / text
+  -&gt; present</code></pre>
+<p>Keep simulation time independent from frame rate. A fixed timestep
+can stabilize physics/simulation; rendering can interpolate between
+simulation states.</p>
+<figure>
+<img alt="Figure 10. Render-graph dependencies in a deferred frame" src="diagrams/render_graph.svg" style="width:100.0%"/>
+<figcaption aria-hidden="true">Figure 10. Render-graph dependencies in a
+deferred frame</figcaption>
+</figure>
+<p>The graph is a dependency description, not necessarily a fixed
+sequence of CPU function calls. A geometry pass writes the G-buffer and
+depth; lighting reads them and writes HDR colour; later passes load that
+HDR result; tone mapping writes the display image. A real render graph
+also records resource formats, subresource ranges, load/store
+operations, aliasing opportunities and synchronization/barrier
+requirements.</p>
+<h3 id="architecture-vocabulary">13.2 Architecture vocabulary</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ECS</td>
+<td>Separates entities/identity from components/data and
+systems/behavior</td>
+</tr>
+<tr class="even">
+<td>Resource manager</td>
+<td>Loads, caches, tracks and releases GPU/CPU resources</td>
+</tr>
+<tr class="odd">
+<td>Render graph</td>
+<td>Describes passes, dependencies and resource reads/writes</td>
+</tr>
+<tr class="even">
+<td>Render queue</td>
+<td>Sorts draw items by pipeline/material/depth policy</td>
+</tr>
+<tr class="odd">
+<td>Particle system</td>
+<td>Updates many small instances with lifetime/velocity/emission
+rules</td>
+</tr>
+<tr class="even">
+<td>Text renderer</td>
+<td>Glyph atlas, metrics, shaping/layout and draw batching</td>
+</tr>
+<tr class="odd">
+<td>Dear ImGui</td>
+<td>Immediate-mode tools/debug UI; useful for renderer controls</td>
+</tr>
+</tbody>
+</table>
+<p>Do not make an ECS solely because it is fashionable. Use it when
+object composition, system iteration or data-oriented processing becomes
+clearer than a simpler scene representation.</p>
+<h3 id="resource-lifetime">13.3 Resource lifetime</h3>
+<p>A texture used by a draw must remain alive until the GPU is done
+reading it. In explicit APIs, this is controlled with fences/timeline
+synchronization and allocation policy; in OpenGL, driver/context
+semantics still mean deleting/reusing resources carelessly can cause
+stalls or invalid access patterns. Track ownership and destruction
+deliberately.</p>
+<h3 id="api-lens-where-the-engine-sits">API lens — where the engine
+sits</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it handles</th>
+<th>What remains yours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raylib</td>
+<td>Window/input, high-level drawing helpers and common resource
+wrappers</td>
+<td>Application architecture, ownership discipline, scene update and
+render ordering</td>
+</tr>
+<tr class="even">
+<td>Raw OpenGL</td>
+<td>GPU object/state and draw execution</td>
+<td>Build engine abstractions, scene representation, resource cache and
+pass dependencies</td>
+</tr>
+<tr class="odd">
+<td>Vulkan</td>
+<td>Explicit device/resource/command execution</td>
+<td>Same engine responsibilities plus explicit allocation,
+synchronization and lifetime management</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build check:</strong> expected result is fixed-step
+simulation, interpolated rendering, a non-duplicating resource cache and
+explicit render-graph dependencies. Common failures: unbounded variable
+timestep, destroying in-flight resources and sorting transparent objects
+like opaque ones. Exercise: render one scene to screen and to an
+off-screen texture through the same submission path.
+<strong>Why?</strong> The engine separates game state/render intent from
+backend commands, so one layer can change without rewriting all
+others.</p>
+<p><strong>Module 10 acceptance:</strong> implement a fixed
+update/render loop, resource cache, debug UI, draw sorting, particle
+emitter and a simple render pass dependency graph.</p>
+<p><strong>Five checks:</strong> What is an entity vs component vs
+system? Why track resource lifetime? What does a render graph represent?
+Why sort draw calls? Why can variable timestep affect simulation?</p>
+<p><strong>Cheat table:</strong> update=simulation; cull=visibility;
+sort=state efficiency; render graph=pass/resource dependency; resource
+manager=ownership/cache; UI=observability/control.</p>
+<p><strong>Stretch:</strong> build a mini engine where one scene can
+render to the screen and to an off-screen texture without duplicating
+scene submission code.</p>
+<h2 id="module-11-capstone-choices-and-acceptance-criteria">14. Module
+11 — Capstone choices and acceptance criteria</h2>
+<p><strong>Pipeline position:</strong> end-to-end - integrate the stages
+and systems selected for the capstone.</p>
+<p>Pick one capstone. Do not attempt all four at once.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capstone</th>
+<th>Required features</th>
+<th>Acceptance criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PBR renderer</td>
+<td>glTF loading, metallic-roughness, IBL, HDR, tone mapping</td>
+<td>Material grid; adjustable light/exposure; stable camera; capture of
+frame and RenderDoc inspection</td>
+</tr>
+<tr class="even">
+<td>Software rasterizer + BVH ray tracer</td>
+<td>OBJ mesh, clipping, z-buffer, texture interpolation,
+ray/AABB/BVH</td>
+<td>Correct depth/texture, reference images, brute-force vs BVH
+benchmark, deterministic output</td>
+</tr>
+<tr class="odd">
+<td>Voxel / Minecraft-like renderer</td>
+<td>chunk mesh, greedy meshing or face culling, camera,
+frustum/occlusion strategy</td>
+<td>Stable chunk streaming, no face cracks, measured draw/triangle
+counts</td>
+</tr>
+<tr class="even">
+<td>3D game / engine demo</td>
+<td>scene graph/ECS, input, collision/physics, materials, particles,
+UI/audio</td>
+<td>Polished playable loop, debug overlay, stable frame time and
+reproducible build</td>
+</tr>
+<tr class="odd">
+<td>GPU compute / fluid or particle simulation</td>
+<td>compute shader, buffers, synchronization, stable integration and
+visualization</td>
+<td>Measured CPU vs GPU timings, numerical stability checks, bounded
+particle counts and no hidden readback stalls</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-lens-choosing-a-capstone-backend">API lens — choosing a
+capstone backend</h3>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capstone</th>
+<th>raylib route</th>
+<th>Raw OpenGL route</th>
+<th>Vulkan / wgpu route</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PBR viewer</td>
+<td>Fast asset viewing and controls; custom PBR still needs
+shaders/resources</td>
+<td>Full control over BRDF, IBL and render targets</td>
+<td>Explicit resource/synchronization learning; highest setup cost</td>
+</tr>
+<tr class="even">
+<td>CPU rasterizer / BVH tracer</td>
+<td>Display the CPU-produced image</td>
+<td>Texture upload/display or compute/GPU port</td>
+<td>Upload result or port traversal/compute with explicit memory
+flow</td>
+</tr>
+<tr class="odd">
+<td>Voxel renderer / 3D game</td>
+<td>Fast gameplay iteration</td>
+<td>Custom batching, culling, materials and passes</td>
+<td>Explicit scheduling/resource experiments</td>
+</tr>
+<tr class="even">
+<td>Compute simulation</td>
+<td>CPU update + raylib visualization is simplest</td>
+<td>Compute shader + SSBO and barriers</td>
+<td>Compute pipeline + explicit synchronization</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Capstone review — five questions:</strong> Can a clean
+checkout build without absolute paths? Can you explain coordinate/depth
+convention? Are CPU/GPU ownership and resource lifetime explicit? Are
+benchmarks reproducible with hardware/resolution/settings? Can another
+person reproduce the demo from the README?</p>
+<p><strong>Cheat table:</strong> quickest iteration = raylib; expose GL
+state = raw OpenGL; explicit scheduling/memory = Vulkan; cross-platform
+Rust API = wgpu; numerical ground truth = CPU reference; evidence =
+tests + captures + reproducible build.</p>
+<p><strong>Stretch:</strong> implement one small scene through two
+backends and compare resource lifecycle, not only source-line count.</p>
+<p><strong>Repository deliverables:</strong> architecture note; build
+instructions; dependency/version record; controls; two or more
+screenshots; demo video; test output; profiling capture; known
+limitations; license/asset attribution; release build. Record
+resolution, GPU/driver, compiler, build mode and scene/sample settings
+next to every performance comparison.</p>
+<p><strong>Quality gates:</strong> clean build on a fresh directory; no
+hard-coded absolute asset paths; warnings reviewed; deterministic tests
+where possible; shader errors surfaced; frame capture checked;
+measurable performance claims accompanied by benchmark
+method/hardware/resolution.</p>
+<p><strong>Current pilot boundary:</strong> the included C++ project
+implements a small math library, screen-space rasterizer, tiled CPU
+sphere path tracer and a separate median-split AABB/BVH correctness
+demo. The BVH is not integrated into the sphere tracer. The project does
+not yet implement the full PBR renderer, model loader, Vulkan/wgpu
+backend or GPU particle/fluid simulation. The table is a capstone
+specification, not a claim that those completed projects are
+included.</p>
+<p><strong>Five checks:</strong> What is the chosen capstone’s minimum
+demonstrable result? Which coordinate/depth convention does it use?
+Which resources can outlive a frame? What benchmark variables must be
+recorded? Can another person reproduce the build and capture?</p>
+<p><strong>Cheat table:</strong> correctness = tests; visual proof =
+captures; repeatability = pinned dependencies and settings; performance
+= measured workload + hardware; delivery = README + licence +
+limitations.</p>
+<p><strong>Stretch:</strong> publish a tagged release with a clean-build
+log, demo video, profiling capture and one-page architecture decision
+record.</p>
+<h2 id="debugging-checklist">15. Debugging checklist</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Likely causes</th>
+<th>First tests</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Black screen</td>
+<td>No current context, invalid shader, empty VAO, wrong draw count,
+viewport 0×0</td>
+<td>Print GL version; clear to bright color; inspect compile/link logs;
+draw a known triangle</td>
+</tr>
+<tr class="even">
+<td>Object disappears at an angle</td>
+<td>Back-face culling/winding mismatch, clip plane, wrong transform</td>
+<td>Disable culling temporarily; draw wireframe; visualize
+positions</td>
+</tr>
+<tr class="odd">
+<td>Inside-out lighting</td>
+<td>Flipped winding or wrong normal transform</td>
+<td>Show normals as RGB; recompute cross product order; check
+determinant/negative scale</td>
+</tr>
+<tr class="even">
+<td>Flicker / z-fight</td>
+<td>Near/far precision, overlapping coplanar surfaces, wrong depth
+func</td>
+<td>Inspect depth; move near plane; avoid duplicate surfaces; verify
+depth clear/write</td>
+</tr>
+<tr class="odd">
+<td>Everything too dark</td>
+<td>Gamma/sRGB mismatch, normal direction, missing light, wrong color
+space</td>
+<td>Set constant white shader; visualize N; disable tone map; inspect
+linear output</td>
+</tr>
+<tr class="even">
+<td>NaN pixels</td>
+<td>Normalize zero, bad matrix inverse, divide by zero, invalid
+sqrt</td>
+<td>Add finite checks at CPU boundaries; output magenta where
+<code>isnan/isinf</code>; guard denominators</td>
+</tr>
+<tr class="odd">
+<td>Texture upside down</td>
+<td>UV/image origin convention mismatch</td>
+<td>Inspect UV gradient; flip exactly once at asset boundary if
+needed</td>
+</tr>
+<tr class="even">
+<td>Model huge/tiny</td>
+<td>Units, import scale, node transforms, camera clipping</td>
+<td>Inspect bounding box; check metres/unit scale; print node
+transforms</td>
+</tr>
+<tr class="odd">
+<td>Shadows detached</td>
+<td>Excessive depth bias</td>
+<td>Reduce bias; visualize light depth; adjust slope-scale bias</td>
+</tr>
+<tr class="even">
+<td>GPU frame stalls</td>
+<td>Sync/readback, resource upload in frame, too many state changes</td>
+<td>Profile GPU/CPU separately; inspect waits; stage uploads</td>
+</tr>
+</tbody>
+</table>
+<h3 id="debug-views-every-renderer-should-have">Debug views every
+renderer should have</h3>
+<ul>
+<li>Wireframe and back-face culling toggle.</li>
+<li>Normals as RGB.</li>
+<li>UVs as RGB/gradient.</li>
+<li>Depth grayscale.</li>
+<li>Albedo-only and roughness/metallic-only.</li>
+<li>Bounding boxes and frustum planes.</li>
+<li>Light-space shadow depth.</li>
+<li>Overdraw or draw-call/triangle counters.</li>
+<li>Frame capture with event and resource inspection.</li>
+</ul>
+<h2 id="core-api-math-cheat-sheet">16. Core API / math cheat sheet</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Call / symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>glCreateShader</code> / <code>glShaderSource</code> /
+<code>glCompileShader</code></td>
+<td>Create, set source and compile one shader stage</td>
+</tr>
+<tr class="even">
+<td><code>glCreateProgram</code> / <code>glAttachShader</code> /
+<code>glLinkProgram</code></td>
+<td>Create and link shader stages into a program</td>
+</tr>
+<tr class="odd">
+<td><code>glGenVertexArrays</code> / <code>glBindVertexArray</code></td>
+<td>Create/bind vertex-input state</td>
+</tr>
+<tr class="even">
+<td><code>glGenBuffers</code> / <code>glBindBuffer</code> /
+<code>glBufferData</code></td>
+<td>Create/bind/upload buffer storage</td>
+</tr>
+<tr class="odd">
+<td><code>glVertexAttribPointer</code></td>
+<td>Define attribute format/stride/offset for floating-point input
+conversion</td>
+</tr>
+<tr class="even">
+<td><code>glEnableVertexAttribArray</code></td>
+<td>Enable a vertex attribute array</td>
+</tr>
+<tr class="odd">
+<td><code>glDrawArrays</code> / <code>glDrawElements</code></td>
+<td>Submit sequential or indexed primitives</td>
+</tr>
+<tr class="even">
+<td><code>glUniform*</code></td>
+<td>Update uniform values on the current program (or use
+direct-state-access variants)</td>
+</tr>
+<tr class="odd">
+<td><code>glEnable(GL_DEPTH_TEST)</code></td>
+<td>Enable depth testing; it does not allocate the attachment</td>
+</tr>
+<tr class="even">
+<td><code>glFramebufferTexture*</code></td>
+<td>Attach texture images to an FBO</td>
+</tr>
+<tr class="odd">
+<td><code>glViewport</code></td>
+<td>Set NDC-to-window viewport transform</td>
+</tr>
+<tr class="even">
+<td><code>glm::lookAt</code></td>
+<td>Construct view transform from eye/target/up</td>
+</tr>
+<tr class="odd">
+<td><code>glm::perspective</code></td>
+<td>Construct perspective projection; pass radians</td>
+</tr>
+<tr class="even">
+<td><code>normalize</code>, <code>dot</code>, <code>cross</code></td>
+<td>Core vector operations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="execution-log-and-supplied-examples">17. Execution log and
+supplied examples</h2>
+<p>The dependency-free C++ examples in <code>examples/</code> were
+compiled and run in this build environment. Their actual output
+follows:</p>
+<h3 id="math-tests">Math tests</h3>
+<pre class="text"><code>dot(x,y) = 0
+cross(x,y) = (0, 0, 1)
+normalize(0,3,4) length = 1
+M * (1,1,1,1) = (4, 5, 6, 1)
+T*R*S * (1,1,0,1) = (1, 2, 0, 1)
+OpenGL perspective near/far NDC z = -1, 1
+All math checks: PASS</code></pre>
+<h3 id="independent-worked-example-calculations">Independent
+worked-example calculations</h3>
+<p><code>examples/verify_math_worked_examples.py</code> independently
+recomputes the numerical examples used in the explanations; it uses only
+the Python standard library and asserts the derived answers:</p>
+<pre class="text"><code>vector dot=3; cross=(8.0, -4.0, -6.0); angle=74.43519 degrees
+T*R*S point=(1.0, 2.0, 0.0, 1.0)
+barycentric weights=(0.5, 0.25, 0.25)
+perspective-correct UV=(0.181818, 0.090909)
+ray-sphere roots=(4.0, 6.0)
+Lambert N.L=0.707107
+compute dispatch=4 groups, 1024 invocations, 24 guarded
+All worked-example calculations: PASS</code></pre>
+<h3 id="software-rasterizer">Software rasterizer</h3>
+<pre class="text"><code>Rasterized triangle: 640x420, bounding box [105,65]-[555,365]
+Bresenham triangle outline: enabled
+Perspective-correct UV interpolation: enabled
+Wrote rasterizer.ppm</code></pre>
+<h3 id="cpu-path-tracer">CPU path tracer</h3>
+<pre class="text"><code>Path-traced spheres: 320x180 @ 32 samples/pixel
+Materials: diffuse, metal, dielectric glass
+Tile scheduler: 3 worker threads, 8 rows/tile (runtime-dependent)
+Deterministic per-pixel RNG seed: 0xC0FFEE
+Wrote raytracer.ppm</code></pre>
+<p>Two consecutive runs in the same build environment produced identical
+PPM hashes. This checks repeatability for that build/settings, not
+bitwise portability across compilers or architectures.</p>
+<h3 id="bvh-correctness-demonstration">BVH correctness
+demonstration</h3>
+<p><code>examples/bvh_demo.cpp</code> builds a median-split AABB
+hierarchy and checks every nearest-hit result against brute force for
+the same deterministic ray set:</p>
+<pre class="text keep-together"><code>BVH median-split correctness: PASS (96 AABBs, 400 rays, 152 hits)
+Brute-force object-box tests: 38400
+BVH node tests: 8464; leaf object-box tests: 939
+Total BVH box tests: 9403 vs 38400 brute-force tests
+Note: deterministic synthetic AABB benchmark, not a universal speedup claim.</code></pre>
+<p>This verifies hierarchy traversal on a synthetic AABB scene. The
+four-sphere path tracer still uses its simple linear object loop; the
+BVH demo is not integrated into that tracer.</p>
+<p>The included output conversion uses <code>sqrt(linear)</code> as a
+compact gamma-2 approximation. It is not the exact piecewise sRGB
+transfer function; a colour-managed renderer should encode to sRGB
+correctly and only once.</p>
+<h3 id="output-image-verification">Output-image verification</h3>
+<pre class="text"><code>rasterizer.png: RGB 640x420; 4 colours; content check PASS
+raytracer.png: RGB 320x180; 3151 colours; content check PASS
+Image output checks: PASS</code></pre>
+<p><strong>Not executed here:</strong> the GLFW/OpenGL interactive
+starter, GLM sample, OpenGL API snippets and GLSL shader/compute
+examples. The environment used to build this document has no GLFW/OpenGL
+development headers, GLAD loader or GLSL compiler. The startup code is
+provided as an integration example and must be built on your Arch
+workstation after generating GLAD and installing the GPU development
+packages.</p>
+<h2 id="changelog-and-known-limitations">18. Changelog and known
+limitations</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0 · 21 Dec 2026</td>
+<td>Initial guide, CPU demos and six diagrams.</td>
+</tr>
+<tr class="even">
+<td>2.0 · 21 Dec 2026</td>
+<td>Educational-PDF skill rebuild; traceable 54-item coverage matrix,
+expanded derivations and API comparisons, revised diagrams and skill
+QA.</td>
+</tr>
+<tr class="odd">
+<td>2.1 · 21 Dec 2026</td>
+<td>Added executed tiled multithreaded path tracing and AABB/BVH
+correctness demo; improved print diagrams, contents and page
+evidence.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The CPU rasterizer begins with a screen-space triangle; a full
+implementation still needs clipping, top-left fill rules, indexed mesh
+loading, robust interpolation, texture filtering and optimized
+tiling.</li>
+<li>The path tracer uses spheres and a simple material model with an
+atomic tiled scheduler and per-pixel deterministic RNG. The separate BVH
+demo verifies median-split AABB traversal against brute force; the BVH
+is not yet integrated into the path tracer. Area-light sampling, motion
+blur and textures are also future work.</li>
+<li><strong>Graphics backend limits:</strong> the OpenGL starter assumes
+GLAD 2 and OpenGL 4.6 Core, but was not compiled here because GLFW/GL
+development headers and GLAD were absent. Vulkan/wgpu are roadmap topics
+only; no backend project is included. Check API/driver capability on the
+target workstation—the PDF build does not claim access to the user’s
+GPU.</li>
+</ul>
+<h2 id="references-primary-and-learning-sources">References — primary
+and learning sources</h2>
+<ul>
+<li>[R1] Khronos Group, <em>OpenGL 4.6 Core Profile Specification</em>,
+especially vertex post-processing, rasterization and fragment
+operations. <a class="uri" href="https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf">https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf</a></li>
+<li>[R2] Khronos OpenGL Wiki, <em>Rendering Pipeline Overview</em>. <a class="uri" href="https://wikis.khronos.org/opengl/Rendering_Pipeline_Overview">https://wikis.khronos.org/opengl/Rendering_Pipeline_Overview</a></li>
+<li>[R3] Khronos OpenGL Wiki, <em>Vertex Specification</em>. <a class="uri" href="https://wikis.khronos.org/opengl/Vertex_Format">https://wikis.khronos.org/opengl/Vertex_Format</a></li>
+<li>[R4] Khronos Group, <em>OpenGL Shading Language 4.60
+Specification</em>. <a class="uri" href="https://github.com/KhronosGroup/OpenGL-Registry/blob/main/specs/gl/GLSLangSpec.4.60.pdf">https://github.com/KhronosGroup/OpenGL-Registry/blob/main/specs/gl/GLSLangSpec.4.60.pdf</a></li>
+<li>[R5] GLFW 3.4 Documentation, <em>Introduction to the API</em>. <a class="uri" href="https://www.glfw.org/docs/3.4/intro_guide.html">https://www.glfw.org/docs/3.4/intro_guide.html</a></li>
+<li>[R6] GLFW 3.4 Documentation, <em>Getting Started</em>. <a class="uri" href="https://www.glfw.org/docs/3.4/quick.html">https://www.glfw.org/docs/3.4/quick.html</a></li>
+<li>[R7] G-Truc Creation, <em>OpenGL Mathematics (GLM) Manual</em>. <a class="uri" href="https://github.com/g-truc/glm/blob/master/manual.md">https://github.com/g-truc/glm/blob/master/manual.md</a></li>
+<li>[R8] Khronos Group, <em>glTF 2.0 Specification</em>, coordinate
+system, scenes, textures and metallic-roughness material model. <a class="uri" href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html</a></li>
+<li>[R9] Khronos Group, <em>Vulkan 1.4 Specification</em>, version
+1.4.372 (18 December 2026), including queues, command buffers and
+synchronization. <a class="uri" href="https://registry.khronos.org/Vulkan/specs/latest/html/vkspec.html">https://registry.khronos.org/Vulkan/specs/latest/html/vkspec.html</a></li>
+<li>[R10] Peter Shirley et al., <em>Ray Tracing in One Weekend
+Series</em>. <a class="uri" href="https://raytracing.github.io/">https://raytracing.github.io/</a></li>
+<li>[R11] Peter Shirley et al., <em>Ray Tracing: The Next Week</em>, BVH
+and additional ray-tracing topics. <a class="uri" href="https://raytracing.github.io/books/RayTracingTheNextWeek.html">https://raytracing.github.io/books/RayTracingTheNextWeek.html</a></li>
+<li>[R12] Khronos Vulkan Guide, <em>Depth</em>. <a class="uri" href="https://github.com/KhronosGroup/Vulkan-Guide/blob/main/chapters/depth.adoc">https://github.com/KhronosGroup/Vulkan-Guide/blob/main/chapters/depth.adoc</a></li>
+<li>[R13] raylib, <em>5.5 Cheatsheet</em>. <a class="uri" href="https://www.raylib.com/cheatsheet/raylib_cheatsheet_v5.5.pdf">https://www.raylib.com/cheatsheet/raylib_cheatsheet_v5.5.pdf</a></li>
+<li>[R14] Arch Linux, <code>glfw</code> package record. <a class="uri" href="https://security.archlinux.org/package/glfw">https://security.archlinux.org/package/glfw</a></li>
+<li>[R15] Arch Linux, <code>glm</code> package record. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/glm/">https://archlinux.org/packages/extra/x86_64/glm/</a></li>
+<li>[R16] Arch Linux, <code>assimp</code> package record. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/assimp/">https://archlinux.org/packages/extra/x86_64/assimp/</a></li>
+<li>[R17] Arch Linux, <code>renderdoc</code> package record. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/renderdoc/">https://archlinux.org/packages/extra/x86_64/renderdoc/</a></li>
+<li>[R18] Arch Linux, <code>vulkan-tools</code> package record. <a class="uri" href="https://archlinux.org/packages/extra/x86_64/vulkan-tools/">https://archlinux.org/packages/extra/x86_64/vulkan-tools/</a></li>
+<li>[R19] Rust GPU project, <em>wgpu 31.0.1 API documentation</em>,
+including <code>Instance</code>, <code>Adapter</code>,
+<code>Device</code>, <code>Queue</code>, <code>RenderPipeline</code> and
+<code>CommandEncoder</code>. <a class="uri" href="https://docs.rs/wgpu/31.0.1/wgpu/">https://docs.rs/wgpu/31.0.1/wgpu/</a></li>
+<li>[R20] Matt Pharr, Wenzel Jakob and Greg Humphreys, <em>Physically
+Based Rendering: From Theory to Implementation</em>, 4th ed., MIT Press,
+2023. <a class="uri" href="https://pbr-book.org/4ed/">https://pbr-book.org/4ed/</a></li>
+<li>[R21] Khronos Group, <em>Vulkan Guide: Synchronization</em>. <a class="uri" href="https://docs.vulkan.org/guide/latest/synchronization.html">https://docs.vulkan.org/guide/latest/synchronization.html</a></li>
+</ul>
+<hr/>
+</body>
+</html>
