@@ -28,7 +28,7 @@ Books, research papers, articles, PDFs, images, excerpts, diagrams, and other th
 
 The repository maintainer does not claim authorship of those works and does not grant any license or additional permission to use, reproduce, modify, distribute, host, sell, or otherwise exploit them.
 
-Any copyright notice or license supplied by the original author, publisher, or rights holder applies to that specific material. A file being present in this repository does **not** mean that it is public domain, open source, freely redistributable, or licensed under the terms of this repository.
+Any copyright notice or license supplied by the original author, publisher, or rights holder applies to that specific material. A file being present in this repository does **not** mean that it is public domain, open source, freely redistributable, or licensed under the terms of this repository. Also note that GitHub's [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) allow other users to view and fork public repository content through GitHub's functionality. The repository maintainer is responsible for ensuring they have the necessary rights to post content they did not create or own.
 
 Any original organization, index entries, descriptions, or notes created for this repository are separate from the third-party works. No blanket license is granted to third-party content.
 
